@@ -1,0 +1,95 @@
+{
+  "page": 1,
+  "products": [
+    {
+      "id": 1,
+      "title": "Casque Nova ANC",
+      "brand": "Soniq",
+      "price": 129.9,
+      "currency": "EUR",
+      "rating": 4.5,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/1-1.png"
+    },
+    {
+      "id": 2,
+      "title": "Enceinte Pulse Mini",
+      "brand": "Soniq",
+      "price": 59,
+      "currency": "EUR",
+      "rating": 4.2,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/2-1.png"
+    },
+    {
+      "id": 3,
+      "title": "Écouteurs Drift Air",
+      "brand": "Soniq",
+      "price": 89.9,
+      "currency": "EUR",
+      "rating": 4.4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/3-1.png"
+    },
+    {
+      "id": 4,
+      "title": "Montre Orbit S2",
+      "brand": "Chronex",
+      "price": 199,
+      "currency": "EUR",
+      "rating": 4.1,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/4-1.png"
+    },
+    {
+      "id": 5,
+      "title": "Bracelet Fit Loop",
+      "brand": "Chronex",
+      "price": 49.9,
+      "currency": "EUR",
+      "rating": 3.9,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/5-1.png"
+    },
+    {
+      "id": 6,
+      "title": "Tablette Slate 10",
+      "brand": "Lumio",
+      "price": 329,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/6-1.png"
+    },
+    {
+      "id": 7,
+      "title": "Liseuse Page Light",
+      "brand": "Lumio",
+      "price": 119,
+      "currency": "EUR",
+      "rating": 4.6,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/7-1.png"
+    },
+    {
+      "id": 8,
+      "title": "Clavier Mécanique Kairo",
+      "brand": "Keyra",
+      "price": 99,
+      "currency": "EUR",
+      "rating": 4.7,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/8-1.png"
+    },
+    {
+      "id": 9,
+      "title": "Souris Glide Pro",
+      "brand": "Keyra",
+      "price": 45.5,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/9-1.png"
+    },
+    {
+      "id": 10,
+      "title": "Hub USB-C Nexus 7",
+      "brand": "Keyra",
+      "price": 39.9,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/10-1.png"
+    }
+  ]
+}

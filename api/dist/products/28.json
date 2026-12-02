@@ -1,0 +1,17 @@
+{
+  "id": 28,
+  "title": "Lampe Bureau Halo",
+  "brand": "Lumio",
+  "price": 64,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 52,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/28-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/28-2.png"
+  ],
+  "seller": {
+    "id": "sel-3",
+    "name": "Lumio Direct"
+  }
+}

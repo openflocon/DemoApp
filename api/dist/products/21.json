@@ -1,0 +1,16 @@
+{
+  "id": 21,
+  "title": "Purificateur Brise",
+  "brand": "Aeris",
+  "price": 159,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 36,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/21-1.png"
+  ],
+  "seller": {
+    "id": "sel-8",
+    "name": "Aeris Maison"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": 20,
+  "title": "Aspirateur Robot Nimbus",
+  "brand": "Hexa Home",
+  "price": 249,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 20,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/20-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/20-2.png"
+  ],
+  "seller": {
+    "id": "sel-7",
+    "name": "Hexa Home"
+  }
+}

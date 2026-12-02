@@ -1,0 +1,16 @@
+{
+  "id": 15,
+  "title": "Batterie Reserve 20K",
+  "brand": "Voltaic",
+  "price": 44,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 180,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/15-1.png"
+  ],
+  "seller": {
+    "id": "sel-6",
+    "name": "Voltaic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": 14,
+  "title": "Chargeur Volt 65W",
+  "brand": "Voltaic",
+  "price": 34.9,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 400,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/14-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/14-2.png"
+  ],
+  "seller": {
+    "id": "sel-6",
+    "name": "Voltaic"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 17,
+  "title": "Ampoule Prisme RGB",
+  "brand": "Hexa Home",
+  "price": 14.9,
+  "currency": "EUR",
+  "rating": 4.1,
+  "stock": 350,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/17-1.png"
+  ],
+  "seller": {
+    "id": "sel-7",
+    "name": "Hexa Home"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": 16,
+  "title": "Prise Connectée Spark",
+  "brand": "Voltaic",
+  "price": 19.9,
+  "currency": "EUR",
+  "rating": 4,
+  "stock": 500,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/16-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/16-2.png"
+  ],
+  "seller": {
+    "id": "sel-6",
+    "name": "Voltaic"
+  }
+}

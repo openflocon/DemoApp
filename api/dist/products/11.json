@@ -1,0 +1,16 @@
+{
+  "id": 11,
+  "title": "Webcam Clarity 4K",
+  "brand": "Optia",
+  "price": 109,
+  "currency": "EUR",
+  "rating": 4.2,
+  "stock": 28,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/11-1.png"
+  ],
+  "seller": {
+    "id": "sel-5",
+    "name": "Optia Pro"
+  }
+}

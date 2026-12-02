@@ -1,0 +1,17 @@
+{
+  "id": 8,
+  "title": "Clavier Mécanique Kairo",
+  "brand": "Keyra",
+  "price": 99,
+  "currency": "EUR",
+  "rating": 4.7,
+  "stock": 54,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/8-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/8-2.png"
+  ],
+  "seller": {
+    "id": "sel-4",
+    "name": "Keyra Shop"
+  }
+}

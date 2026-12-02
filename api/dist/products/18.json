@@ -1,0 +1,17 @@
+{
+  "id": 18,
+  "title": "Thermostat Zen",
+  "brand": "Hexa Home",
+  "price": 89,
+  "currency": "EUR",
+  "rating": 4.4,
+  "stock": 47,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/18-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/18-2.png"
+  ],
+  "seller": {
+    "id": "sel-7",
+    "name": "Hexa Home"
+  }
+}

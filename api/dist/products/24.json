@@ -1,0 +1,17 @@
+{
+  "id": 24,
+  "title": "Cafetière Barista One",
+  "brand": "Fornelo",
+  "price": 139,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 29,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/24-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/24-2.png"
+  ],
+  "seller": {
+    "id": "sel-9",
+    "name": "Fornelo Cuisine"
+  }
+}

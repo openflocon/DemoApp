@@ -1,0 +1,17 @@
+{
+  "id": 22,
+  "title": "Humidificateur Brume",
+  "brand": "Aeris",
+  "price": 54.9,
+  "currency": "EUR",
+  "rating": 4,
+  "stock": 88,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/22-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/22-2.png"
+  ],
+  "seller": {
+    "id": "sel-8",
+    "name": "Aeris Maison"
+  }
+}

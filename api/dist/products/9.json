@@ -1,0 +1,16 @@
+{
+  "id": 9,
+  "title": "Souris Glide Pro",
+  "brand": "Keyra",
+  "price": 45.5,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 140,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/9-1.png"
+  ],
+  "seller": {
+    "id": "sel-4",
+    "name": "Keyra Shop"
+  }
+}

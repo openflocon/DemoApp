@@ -1,0 +1,17 @@
+{
+  "id": 26,
+  "title": "Blender Tourbillon",
+  "brand": "Fornelo",
+  "price": 69.9,
+  "currency": "EUR",
+  "rating": 4.4,
+  "stock": 70,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/26-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/26-2.png"
+  ],
+  "seller": {
+    "id": "sel-9",
+    "name": "Fornelo Cuisine"
+  }
+}

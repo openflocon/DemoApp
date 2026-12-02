@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "title": "Casque Nova ANC",
+  "brand": "Soniq",
+  "price": 129.9,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 42,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/1-1.png"
+  ],
+  "seller": {
+    "id": "sel-1",
+    "name": "Soniq Store"
+  }
+}

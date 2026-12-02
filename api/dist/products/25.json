@@ -1,0 +1,16 @@
+{
+  "id": 25,
+  "title": "Bouilloire Ember",
+  "brand": "Fornelo",
+  "price": 49,
+  "currency": "EUR",
+  "rating": 4.2,
+  "stock": 110,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/25-1.png"
+  ],
+  "seller": {
+    "id": "sel-9",
+    "name": "Fornelo Cuisine"
+  }
+}

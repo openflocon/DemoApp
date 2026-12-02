@@ -1,0 +1,16 @@
+{
+  "id": 7,
+  "title": "Liseuse Page Light",
+  "brand": "Lumio",
+  "price": 119,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 60,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/7-1.png"
+  ],
+  "seller": {
+    "id": "sel-3",
+    "name": "Lumio Direct"
+  }
+}

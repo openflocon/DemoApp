@@ -1,0 +1,17 @@
+{
+  "id": 4,
+  "title": "Montre Orbit S2",
+  "brand": "Chronex",
+  "price": 199,
+  "currency": "EUR",
+  "rating": 4.1,
+  "stock": 33,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/4-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/4-2.png"
+  ],
+  "seller": {
+    "id": "sel-2",
+    "name": "Chronex Officiel"
+  }
+}

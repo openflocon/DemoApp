@@ -1,0 +1,17 @@
+{
+  "id": 12,
+  "title": "Micro Studio Echo",
+  "brand": "Optia",
+  "price": 149,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 22,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/12-1.png",
+    "https://openflocon.github.io/DemoApp/api/dist/images/12-2.png"
+  ],
+  "seller": {
+    "id": "sel-5",
+    "name": "Optia Pro"
+  }
+}

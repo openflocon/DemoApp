@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ord-5001",
+    "date": "2026-10-04",
+    "status": "DELIVERED",
+    "total": 129.9,
+    "currency": "EUR",
+    "productIds": [
+      1
+    ]
+  },
+  {
+    "id": "ord-5002",
+    "date": "2026-11-18",
+    "status": "SHIPPED",
+    "total": 94.4,
+    "currency": "EUR",
+    "productIds": [
+      9,
+      14
+    ]
+  },
+  {
+    "id": "ord-5003",
+    "date": "2026-11-29",
+    "status": "PROCESSING",
+    "total": 139,
+    "currency": "EUR",
+    "productIds": [
+      24
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "page": 3,
+  "products": [
+    {
+      "id": 21,
+      "title": "Purificateur Brise",
+      "brand": "Aeris",
+      "price": 159,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/21-1.png"
+    },
+    {
+      "id": 22,
+      "title": "Humidificateur Brume",
+      "brand": "Aeris",
+      "price": 54.9,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/22-1.png"
+    },
+    {
+      "id": 23,
+      "title": "Ventilateur Tour Calme",
+      "brand": "Aeris",
+      "price": 79,
+      "currency": "EUR",
+      "rating": 4.1,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/23-1.png"
+    },
+    {
+      "id": 24,
+      "title": "Cafetière Barista One",
+      "brand": "Fornelo",
+      "price": 139,
+      "currency": "EUR",
+      "rating": 4.6,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/24-1.png"
+    },
+    {
+      "id": 25,
+      "title": "Bouilloire Ember",
+      "brand": "Fornelo",
+      "price": 49,
+      "currency": "EUR",
+      "rating": 4.2,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/25-1.png"
+    },
+    {
+      "id": 26,
+      "title": "Blender Tourbillon",
+      "brand": "Fornelo",
+      "price": 69.9,
+      "currency": "EUR",
+      "rating": 4.4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/26-1.png"
+    },
+    {
+      "id": 27,
+      "title": "Aurora Lamp",
+      "brand": "Lumio",
+      "price": null,
+      "currency": "EUR",
+      "rating": 4.8,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/27-1.png"
+    },
+    {
+      "id": 28,
+      "title": "Lampe Bureau Halo",
+      "brand": "Lumio",
+      "price": 64,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/28-1.png"
+    },
+    {
+      "id": 29,
+      "title": "Enceinte Murale Cadre",
+      "brand": "Soniq",
+      "price": 189,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/29-1.png"
+    },
+    {
+      "id": 30,
+      "title": "Station Charge Dock 3-en-1",
+      "brand": "Voltaic",
+      "price": 79.9,
+      "currency": "EUR",
+      "rating": 4.5,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/30-1.png"
+    }
+  ]
+}
