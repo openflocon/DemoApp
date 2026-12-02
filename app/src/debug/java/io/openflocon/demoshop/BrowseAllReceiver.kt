@@ -16,7 +16,7 @@ import kotlinx.coroutines.sync.withPermit
 
 /**
  * Debug only. Loads the 3 catalog pages, the 30 product sheets with their recommendations and
- * every image: well over 100 HTTP calls, for demos.
+ * every full image and thumbnail: well over 100 HTTP calls, for demos.
  * adb shell am broadcast -a io.openflocon.demoshop.BROWSE_ALL
  */
 class BrowseAllReceiver : BroadcastReceiver() {
@@ -40,7 +40,7 @@ class BrowseAllReceiver : BroadcastReceiver() {
                     }
                 }.awaitAll().filterNotNull()
                 launch { call { api.me() } }
-                details.flatMap { it.images }.map { url ->
+                (details.flatMap { it.images } + pages.flatMap { pg -> pg.products.map { it.thumbnail } }).map { url ->
                     async {
                         call {
                             Graph.imageLoader.execute(

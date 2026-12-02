@@ -7,8 +7,7 @@
   "rating": 4.2,
   "stock": 120,
   "images": [
-    "https://openflocon.github.io/DemoApp/api/dist/images/2-1.png",
-    "https://openflocon.github.io/DemoApp/api/dist/images/2-2.png"
+    "https://openflocon.github.io/DemoApp/api/dist/images/2.jpg"
   ],
   "seller": {
     "id": "sel-soniq",

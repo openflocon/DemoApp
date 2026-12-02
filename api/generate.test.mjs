@@ -44,6 +44,17 @@ test('product shape, images and extra endpoints', () => {
     }
   }
   assert.ok(readJson('user/me.json').email);
+  for (const n of [1, 2, 3])
+    for (const s of readJson(`products/page-${n}.json`).products) {
+      assert.equal(s.thumbnail, `${BASE}images/${s.id}-thumb.jpg`);
+      assert.ok(existsSync(join(out, 'images', `${s.id}-thumb.jpg`)), s.thumbnail);
+      assert.deepEqual(readJson(`products/${s.id}.json`).images, [`${BASE}images/${s.id}.jpg`]);
+    }
+  const files = readdirSync(join(out, 'images'));
+  assert.equal(files.length, 60);
+  assert.ok(files.every((f) => f.endsWith('.jpg')), 'only JPEG images in dist');
+  assert.ok(!files.some((f) => f.endsWith('.png')));
+  assert.ok(existsSync(join(out, 'sync.json')));
   assert.equal(readJson('orders.json').length ?? readJson('orders.json').orders.length, 3);
   for (let i = 1; i <= 30; i++) assert.equal(readJson(`recommendations/${i}.json`).productIds.length, 4);
 });

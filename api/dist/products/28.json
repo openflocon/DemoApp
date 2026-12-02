@@ -7,8 +7,7 @@
   "rating": 4.3,
   "stock": 52,
   "images": [
-    "https://openflocon.github.io/DemoApp/api/dist/images/28-1.png",
-    "https://openflocon.github.io/DemoApp/api/dist/images/28-2.png"
+    "https://openflocon.github.io/DemoApp/api/dist/images/28.jpg"
   ],
   "seller": {
     "id": "sel-lumio",

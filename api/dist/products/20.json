@@ -7,8 +7,7 @@
   "rating": 4.5,
   "stock": 20,
   "images": [
-    "https://openflocon.github.io/DemoApp/api/dist/images/20-1.png",
-    "https://openflocon.github.io/DemoApp/api/dist/images/20-2.png"
+    "https://openflocon.github.io/DemoApp/api/dist/images/20.jpg"
   ],
   "seller": {
     "id": "sel-hexa-home",

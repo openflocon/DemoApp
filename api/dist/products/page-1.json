@@ -8,7 +8,7 @@
       "price": 129.9,
       "currency": "EUR",
       "rating": 4.5,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/1-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/1-thumb.jpg"
     },
     {
       "id": 2,
@@ -17,7 +17,7 @@
       "price": 59,
       "currency": "EUR",
       "rating": 4.2,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/2-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/2-thumb.jpg"
     },
     {
       "id": 3,
@@ -26,7 +26,7 @@
       "price": 89.9,
       "currency": "EUR",
       "rating": 4.4,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/3-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/3-thumb.jpg"
     },
     {
       "id": 4,
@@ -35,7 +35,7 @@
       "price": 199,
       "currency": "EUR",
       "rating": 4.1,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/4-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/4-thumb.jpg"
     },
     {
       "id": 5,
@@ -44,7 +44,7 @@
       "price": 49.9,
       "currency": "EUR",
       "rating": 3.9,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/5-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/5-thumb.jpg"
     },
     {
       "id": 6,
@@ -53,7 +53,7 @@
       "price": 329,
       "currency": "EUR",
       "rating": 4.3,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/6-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/6-thumb.jpg"
     },
     {
       "id": 7,
@@ -62,7 +62,7 @@
       "price": 119,
       "currency": "EUR",
       "rating": 4.6,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/7-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/7-thumb.jpg"
     },
     {
       "id": 8,
@@ -71,7 +71,7 @@
       "price": 99,
       "currency": "EUR",
       "rating": 4.7,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/8-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/8-thumb.jpg"
     },
     {
       "id": 9,
@@ -80,7 +80,7 @@
       "price": 45.5,
       "currency": "EUR",
       "rating": 4.3,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/9-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/9-thumb.jpg"
     },
     {
       "id": 10,
@@ -89,7 +89,7 @@
       "price": 39.9,
       "currency": "EUR",
       "rating": 4,
-      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/10-1.png"
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/10-thumb.jpg"
     }
   ]
 }

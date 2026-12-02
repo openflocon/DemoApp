@@ -7,8 +7,7 @@
   "rating": 4.6,
   "stock": 22,
   "images": [
-    "https://openflocon.github.io/DemoApp/api/dist/images/12-1.png",
-    "https://openflocon.github.io/DemoApp/api/dist/images/12-2.png"
+    "https://openflocon.github.io/DemoApp/api/dist/images/12.jpg"
   ],
   "seller": {
     "id": "sel-optia",
