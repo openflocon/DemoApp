@@ -30,5 +30,18 @@
                 <data android:scheme="floconshop" android:host="account" />
             </intent-filter>
         </activity>
+        <!-- Sync marker for filming (white flash + GET sync.json). -->
+        <activity
+            android:name=".SyncActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.FloconShop">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="floconshop" android:host="sync" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

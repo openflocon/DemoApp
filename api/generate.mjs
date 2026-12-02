@@ -250,6 +250,7 @@ export function generate(outDir) {
     id, date, status, currency: 'EUR', items: lines,
     total: Math.round(lines.reduce((sum, l) => sum + l.quantity * l.unitPrice, 0) * 100) / 100,
   });
+  writeJson(outDir, 'sync.json', { ok: true });
   writeJson(outDir, 'orders.json', [
     order('ord-5001', '2026-10-04', 'DELIVERED', [line(1, 1)]),
     order('ord-5002', '2026-11-18', 'SHIPPED', [line(9, 1), line(14, 2)]),
