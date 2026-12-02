@@ -1,7 +1,7 @@
 {
   "id": 6,
   "title": "Tablette Slate 10",
-  "brand": "Lumio",
+  "brand": "Tabula",
   "price": 329,
   "currency": "EUR",
   "rating": 4.3,
@@ -11,7 +11,7 @@
     "https://openflocon.github.io/DemoApp/api/dist/images/6-2.png"
   ],
   "seller": {
-    "id": "sel-3",
-    "name": "Lumio Direct"
+    "id": "sel-tabula",
+    "name": "Tabula Officiel"
   }
 }

@@ -47,3 +47,30 @@ test('product shape, images and extra endpoints', () => {
   assert.equal(readJson('orders.json').length ?? readJson('orders.json').orders.length, 3);
   for (let i = 1; i <= 30; i++) assert.equal(readJson(`recommendations/${i}.json`).productIds.length, 4);
 });
+
+test('assertOrderTotalsMatchCatalog', () => {
+  const orders = readJson('orders.json');
+  assert.equal(orders.length, 3);
+  for (const o of orders) {
+    let sum = 0;
+    for (const l of o.items) {
+      const price = readJson(`products/${l.productId}.json`).price;
+      assert.notEqual(price, null);
+      assert.equal(l.unitPrice, price);
+      sum += l.quantity * price;
+    }
+    assert.equal(o.total, Math.round(sum * 100) / 100, o.id);
+  }
+});
+
+test('brands are coherent and sellers follow one scheme', () => {
+  const prods = productFiles().map((f) => readJson(`products/${f}`));
+  const sellerByBrand = new Map();
+  for (const p of prods) {
+    assert.equal(p.seller.name, `${p.brand} Officiel`);
+    assert.equal(sellerByBrand.get(p.brand) ?? p.seller.id, p.seller.id);
+    sellerByBrand.set(p.brand, p.seller.id);
+  }
+  const lighting = prods.filter((p) => p.brand === 'Lumio').map((p) => p.id);
+  assert.deepEqual(lighting, [17, 27, 28]);
+});

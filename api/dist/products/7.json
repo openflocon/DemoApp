@@ -1,7 +1,7 @@
 {
   "id": 7,
   "title": "Liseuse Page Light",
-  "brand": "Lumio",
+  "brand": "Tabula",
   "price": 119,
   "currency": "EUR",
   "rating": 4.6,
@@ -10,7 +10,7 @@
     "https://openflocon.github.io/DemoApp/api/dist/images/7-1.png"
   ],
   "seller": {
-    "id": "sel-3",
-    "name": "Lumio Direct"
+    "id": "sel-tabula",
+    "name": "Tabula Officiel"
   }
 }

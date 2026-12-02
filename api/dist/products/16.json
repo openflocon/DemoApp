@@ -1,7 +1,7 @@
 {
   "id": 16,
   "title": "Prise Connectée Spark",
-  "brand": "Voltaic",
+  "brand": "Hexa Home",
   "price": 19.9,
   "currency": "EUR",
   "rating": 4,
@@ -11,7 +11,7 @@
     "https://openflocon.github.io/DemoApp/api/dist/images/16-2.png"
   ],
   "seller": {
-    "id": "sel-6",
-    "name": "Voltaic"
+    "id": "sel-hexa-home",
+    "name": "Hexa Home Officiel"
   }
 }

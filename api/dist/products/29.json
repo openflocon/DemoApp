@@ -1,6 +1,6 @@
 {
   "id": 29,
-  "title": "Enceinte Murale Cadre",
+  "title": "Cadre Sonore Murale",
   "brand": "Soniq",
   "price": 189,
   "currency": "EUR",
@@ -10,7 +10,7 @@
     "https://openflocon.github.io/DemoApp/api/dist/images/29-1.png"
   ],
   "seller": {
-    "id": "sel-1",
-    "name": "Soniq Store"
+    "id": "sel-soniq",
+    "name": "Soniq Officiel"
   }
 }
