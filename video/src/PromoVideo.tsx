@@ -12,7 +12,6 @@ export const DIMENSIONS: Record<Format, {width: number; height: number}> = {
   "16x9": {width: 1920, height: 1080},
 };
 
-const DESKTOP_PX = {w: 2880, h: 1800}; // placeholder/Retina rush size
 const DEVICE_W = 380;
 const DEVICE_H = Math.round((DEVICE_W * 2400) / 1080);
 const MARGIN = 30;
@@ -25,7 +24,8 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
   const is45 = format === "4x5";
   // Desktop area: top 1080x900 in 4:5; left 1440x900 (+ caption band below) in 16:9.
   const area = is45 ? {w: 1080, h: 900} : {w: 1440, h: 900};
-  const full: Rect = {x: 0, y: 0, w: DESKTOP_PX.w, h: DESKTOP_PX.h};
+  const desktopPx = {w: 1440 * spec.rushScale, h: 900 * spec.rushScale};
+  const full: Rect = {x: 0, y: 0, w: desktopPx.w, h: desktopPx.h};
   const r = zoomAt(frame, spec.zooms, full);
   const k = Math.min(area.w / r.w, area.h / r.h);
   const left = (area.w - r.w * k) / 2 - r.x * k;
@@ -38,12 +38,13 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
     position: "absolute",
     width: DEVICE_W,
     height: DEVICE_H,
+    boxSizing: "border-box",
     borderRadius: 40,
     overflow: "hidden",
     boxShadow: "0 12px 40px rgba(0,0,0,0.5)",
     border: "4px solid #1f2430",
     right: MARGIN,
-    bottom: is45 ? MARGIN : (height - 180 - DEVICE_H) / 2 + 0,
+    bottom: is45 ? MARGIN : 180 + (900 - DEVICE_H) / 2,
   };
 
   const captionStyle: React.CSSProperties = {
@@ -73,7 +74,7 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
         <OffthreadVideo
           src={staticFile(`rushes/${spec.shot}/desktop.mov`)}
           muted
-          style={{position: "absolute", left, top, width: DESKTOP_PX.w * k, height: DESKTOP_PX.h * k, maxWidth: "none"}}
+          style={{position: "absolute", left, top, width: desktopPx.w * k, height: desktopPx.h * k, maxWidth: "none"}}
         />
       </div>
       <div style={deviceStyle}>
@@ -84,7 +85,7 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
         ) : (
           <OffthreadVideo
             src={deviceSrc}
-            startFrom={-offsetFrames}
+            trimBefore={-offsetFrames}
             muted
             style={{width: "100%", height: "100%", objectFit: "cover"}}
           />
