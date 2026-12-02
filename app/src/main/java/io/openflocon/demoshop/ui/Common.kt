@@ -28,7 +28,7 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(Icons.Outlined.CloudOff, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.secondary)
-        Text("Oups, un souci de connexion", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
+        Text("Oops, something went wrong", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
         Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(vertical = 8.dp))
         Button(onClick = onRetry) { Text("Retry") }
     }
@@ -38,6 +38,6 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
 fun RatingRow(rating: Double) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Filled.Star, null, Modifier.size(14.dp), tint = Color(0xFFF5A623))
-        Text(String.format(Locale.FRANCE, "%.1f", rating), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(start = 2.dp))
+        Text(String.format(Locale.US, "%.1f", rating), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(start = 2.dp))
     }
 }
