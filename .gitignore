@@ -1,0 +1,7 @@
+.superpowers/
+video/rushes/
+out/
+build/
+.gradle/
+local.properties
+node_modules/
