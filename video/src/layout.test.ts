@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {captionAt, fullRect, zoomAt, type Rect} from "./layout";
+import {captionAt, fullRect, layoutSegments, rushMsAt, segmentsDuration, zoomAt, type Rect} from "./layout";
 import {v1} from "./videos/v1";
 import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
@@ -51,5 +51,33 @@ describe("fullRect", () => {
   });
   it("every spec declares its window size", () => {
     for (const s of [v1, v2, v3]) expect(fullRect(s).w).toBe(s.desktopPt.w * s.rushScale);
+  });
+});
+
+describe("segments", () => {
+  const segs = [
+    {fromMs: 1000, toMs: 2000},
+    {fromMs: 5000, toMs: 5500, deviceHoldMs: 300},
+  ];
+  it("lays segments back to back in output frames", () => {
+    expect(layoutSegments(segs).map((s) => [s.startFrame, s.frames, s.rushFrame])).toEqual([
+      [0, 30, 30],
+      [30, 15, 150],
+    ]);
+    expect(segmentsDuration(segs)).toBe(45);
+  });
+  it("maps output frames to rush time across a cut", () => {
+    expect(rushMsAt(0, segs)).toBe(1000);
+    expect(rushMsAt(29, segs)).toBe(1967);
+    expect(rushMsAt(30, segs)).toBe(5000);
+  });
+  it("rejects empty segments", () => {
+    expect(() => layoutSegments([{fromMs: 10, toMs: 10}])).toThrow();
+  });
+  it("v1 duration follows its segments (30-45 s with the 2 s end card)", () => {
+    expect(v1.durationInFrames).toBe(segmentsDuration(v1.segments!));
+    const s = (v1.durationInFrames + 60) / 30;
+    expect(s).toBeGreaterThanOrEqual(30);
+    expect(s).toBeLessThanOrEqual(45);
   });
 });

@@ -3,6 +3,11 @@ import {spring} from "remotion";
 export type Rect = {x: number; y: number; w: number; h: number};
 export type Zoom = {fromFrame: number; toFrame: number; rect: Rect};
 export type Caption = {fromFrame: number; toFrame: number; text: string};
+/**
+ * A cut of the rushes: desktop rush time [fromMs, toMs[ played at 1x. Segments are played back to back.
+ * The device rush follows (desktop time - deviceOffsetMs) unless deviceHoldMs freezes it on that device-rush time.
+ */
+export type Segment = {fromMs: number; toMs: number; deviceHoldMs?: number};
 export type VideoSpec = {
   id: "v1" | "v2" | "v3";
   shot: string;
@@ -15,6 +20,8 @@ export type VideoSpec = {
   rushScale: number;
   /** Captured window size in points (t0.json windowPt); rush pixels = desktopPt x rushScale. */
   desktopPt: {w: number; h: number};
+  /** Optional edit list; without it the rushes play from 0. */
+  segments?: Segment[];
 };
 
 /** Full desktop rush rect in pixels. */
@@ -26,6 +33,30 @@ export const fullRect = (spec: Pick<VideoSpec, "desktopPt" | "rushScale">): Rect
 });
 
 export const FPS = 30;
+
+const msToFrames = (ms: number) => Math.round((ms / 1000) * FPS);
+
+/** Output frame ranges of each segment (back to back from frame 0). */
+export const layoutSegments = (segments: Segment[]) => {
+  let start = 0;
+  return segments.map((s) => {
+    const frames = msToFrames(s.toMs) - msToFrames(s.fromMs);
+    if (frames <= 0) throw new Error(`empty segment ${s.fromMs}-${s.toMs}`);
+    const out = {...s, startFrame: start, frames, rushFrame: msToFrames(s.fromMs)};
+    start += frames;
+    return out;
+  });
+};
+
+export const segmentsDuration = (segments: Segment[]) =>
+  layoutSegments(segments).reduce((n, s) => n + s.frames, 0);
+
+/** Desktop rush time (ms) shown at an output frame. */
+export const rushMsAt = (frame: number, segments: Segment[]): number => {
+  const laid = layoutSegments(segments);
+  const s = laid.find((x) => frame >= x.startFrame && frame < x.startFrame + x.frames) ?? laid[laid.length - 1];
+  return Math.round(((s.rushFrame + (frame - s.startFrame)) / FPS) * 1000);
+};
 export const TRANSITION = 15;
 
 const mix = (a: Rect, b: Rect, t: number): Rect => ({

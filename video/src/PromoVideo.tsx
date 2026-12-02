@@ -1,7 +1,7 @@
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {loadFont} from "@remotion/google-fonts/Inter";
 import {EndCard, END_CARD_FRAMES} from "./EndCard";
-import {FPS, captionAt, fullRect, zoomAt, type Rect, type VideoSpec} from "./layout";
+import {FPS, captionAt, fullRect, layoutSegments, zoomAt, type Rect, type VideoSpec} from "./layout";
 
 const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
 
@@ -15,6 +15,8 @@ export const DIMENSIONS: Record<Format, {width: number; height: number}> = {
 const DEVICE_W = 380;
 const DEVICE_H = Math.round((DEVICE_W * 2400) / 1080);
 const MARGIN = 30;
+/** Device playback rate for held segments: < 1 frame of drift over a 10 s hold. */
+const HOLD_RATE = 0.002;
 
 export const totalFrames = (spec: VideoSpec) => spec.durationInFrames + END_CARD_FRAMES;
 
@@ -67,29 +69,56 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
   };
 
   const deviceSrc = staticFile(`rushes/${spec.shot}/device.mp4`);
-  return (
-    <AbsoluteFill style={{backgroundColor: "#0f1115"}}>
+  const desktopSrc = staticFile(`rushes/${spec.shot}/desktop.mov`);
+  const desktopStyle: React.CSSProperties = {position: "absolute", left, top, width: full.w * k, height: full.h * k, maxWidth: "none"};
+  const deviceVideoStyle: React.CSSProperties = {width: "100%", height: "100%", objectFit: "cover"};
+
+  // Without segments: both rushes play from 0 (device shifted by deviceOffsetMs).
+  const unsegmented = (
+    <>
       <div style={{position: "absolute", left: 0, top: 0, width: area.w, height: area.h, overflow: "hidden"}}>
-        <OffthreadVideo
-          src={staticFile(`rushes/${spec.shot}/desktop.mov`)}
-          muted
-          style={{position: "absolute", left, top, width: full.w * k, height: full.h * k, maxWidth: "none"}}
-        />
+        <OffthreadVideo src={desktopSrc} muted style={desktopStyle} />
       </div>
       <div style={deviceStyle}>
         {offsetFrames >= 0 ? (
           <Sequence from={offsetFrames} layout="none">
-            <OffthreadVideo src={deviceSrc} muted style={{width: "100%", height: "100%", objectFit: "cover"}} />
+            <OffthreadVideo src={deviceSrc} muted style={deviceVideoStyle} />
           </Sequence>
         ) : (
-          <OffthreadVideo
-            src={deviceSrc}
-            trimBefore={-offsetFrames}
-            muted
-            style={{width: "100%", height: "100%", objectFit: "cover"}}
-          />
+          <OffthreadVideo src={deviceSrc} trimBefore={-offsetFrames} muted style={deviceVideoStyle} />
         )}
       </div>
+    </>
+  );
+
+  // With segments: each cut maps desktop rush time to output frames; the device follows (rush - offset) or holds a frame.
+  const segmented = spec.segments
+    ? layoutSegments(spec.segments).map((s) => (
+        <Sequence key={s.startFrame} from={s.startFrame} durationInFrames={s.frames} layout="none">
+          <div style={{position: "absolute", left: 0, top: 0, width: area.w, height: area.h, overflow: "hidden"}}>
+            <OffthreadVideo src={desktopSrc} trimBefore={s.rushFrame} muted style={desktopStyle} />
+          </div>
+          <div style={deviceStyle}>
+            {s.deviceHoldMs !== undefined ? (
+              // Hold: start at the held device time and (practically) do not advance.
+              <OffthreadVideo
+                src={deviceSrc}
+                trimBefore={Math.round((s.deviceHoldMs / 1000) * FPS)}
+                playbackRate={HOLD_RATE}
+                muted
+                style={deviceVideoStyle}
+              />
+            ) : (
+              <OffthreadVideo src={deviceSrc} trimBefore={Math.max(0, s.rushFrame - offsetFrames)} muted style={deviceVideoStyle} />
+            )}
+          </div>
+        </Sequence>
+      ))
+    : null;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: "#0f1115"}}>
+      {segmented ?? unsegmented}
       {caption && <div style={captionStyle}>{caption}</div>}
     </AbsoluteFill>
   );
