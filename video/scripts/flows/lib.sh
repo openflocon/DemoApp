@@ -45,5 +45,12 @@ for m in re.finditer(r"<node[^>]*>",s):
         x1,y1,x2,y2=map(int,b.groups()); print((x1+x2)//2,(y1+y2)//2); break
 ' "$1" "$2"
 }
-# tap_node <text|desc> <value>
-tap_node() { local c; c=$(find_center "$1" "$2"); [[ -n "$c" ]] && adb shell input tap ${=c} || print -u2 "WARN: node not found: $2"; }
+# Coordinates are resolved BEFORE the cue (uiautomator dump takes 1-2 s); taps then use coordinates.
+typeset -A COORDS
+# resolve <key> <text|desc> <value>  (run before sync_marker or well before the cue)
+resolve() {
+  local c; c=$(find_center "$2" "$3")
+  [[ -n "$c" ]] && COORDS[$1]=$c || print -u2 "WARN: node not found: $3"
+}
+# tap_at <key>  (instant)
+tap_at() { [[ -n "${COORDS[$1]:-}" ]] && adb shell input tap ${=COORDS[$1]} || print -u2 "WARN: no coords for $1"; }

@@ -10,7 +10,7 @@ else
   echo "AppleScript needs Accessibility permission (denied): window NOT resized."
   echo "Resize it manually to ${W}x${H} pt (or grant Accessibility to your terminal and re-run)."
 fi
-echo "current Flocon window rect (x,y,w,h in points): $(osascript -l JavaScript "$HERE/window-rect.js")"
+echo "current Flocon window rect (x,y,w,h in points): $(osascript -l JavaScript "$HERE/window-rect.js" rect)"
 
 echo "== Reminder: enable Do Not Disturb (Focus) manually before filming =="
 

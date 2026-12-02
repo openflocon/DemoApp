@@ -6,6 +6,7 @@ export const v3: VideoSpec = {
   shot: "placeholder",
   durationInFrames: 270,
   rushScale: 2,
+  desktopPt: {w: 1708, h: 1064}, // t0.json windowPt of the recorded Flocon window
   deviceOffsetMs: 0,
   zooms: [
     {fromFrame: 60, toFrame: 140, rect: {x: 300, y: 200, w: 900, h: 750}},

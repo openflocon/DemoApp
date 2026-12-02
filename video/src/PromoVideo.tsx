@@ -1,7 +1,7 @@
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {loadFont} from "@remotion/google-fonts/Inter";
 import {EndCard, END_CARD_FRAMES} from "./EndCard";
-import {FPS, captionAt, zoomAt, type Rect, type VideoSpec} from "./layout";
+import {FPS, captionAt, fullRect, zoomAt, type Rect, type VideoSpec} from "./layout";
 
 const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
 
@@ -24,8 +24,7 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
   const is45 = format === "4x5";
   // Desktop area: top 1080x900 in 4:5; left 1440x900 (+ caption band below) in 16:9.
   const area = is45 ? {w: 1080, h: 900} : {w: 1440, h: 900};
-  const desktopPx = {w: 1440 * spec.rushScale, h: 900 * spec.rushScale};
-  const full: Rect = {x: 0, y: 0, w: desktopPx.w, h: desktopPx.h};
+  const full: Rect = fullRect(spec);
   const r = zoomAt(frame, spec.zooms, full);
   const k = Math.min(area.w / r.w, area.h / r.h);
   const left = (area.w - r.w * k) / 2 - r.x * k;
@@ -74,7 +73,7 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
         <OffthreadVideo
           src={staticFile(`rushes/${spec.shot}/desktop.mov`)}
           muted
-          style={{position: "absolute", left, top, width: desktopPx.w * k, height: desktopPx.h * k, maxWidth: "none"}}
+          style={{position: "absolute", left, top, width: full.w * k, height: full.h * k, maxWidth: "none"}}
         />
       </div>
       <div style={deviceStyle}>

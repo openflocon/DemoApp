@@ -13,7 +13,17 @@ export type VideoSpec = {
   deviceOffsetMs: number;
   /** Pixel density of the desktop rush (2 for Retina). */
   rushScale: number;
+  /** Captured window size in points (t0.json windowPt); rush pixels = desktopPt x rushScale. */
+  desktopPt: {w: number; h: number};
 };
+
+/** Full desktop rush rect in pixels. */
+export const fullRect = (spec: Pick<VideoSpec, "desktopPt" | "rushScale">): Rect => ({
+  x: 0,
+  y: 0,
+  w: spec.desktopPt.w * spec.rushScale,
+  h: spec.desktopPt.h * spec.rushScale,
+});
 
 export const FPS = 30;
 export const TRANSITION = 15;

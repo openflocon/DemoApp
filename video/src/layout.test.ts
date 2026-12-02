@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {captionAt, zoomAt, type Rect} from "./layout";
+import {captionAt, fullRect, zoomAt, type Rect} from "./layout";
 import {v1} from "./videos/v1";
 import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
@@ -41,4 +41,15 @@ describe("readability", () => {
       }
     });
   }
+});
+
+describe("fullRect", () => {
+  it("follows desktopPt x rushScale", () => {
+    expect(fullRect({desktopPt: {w: 1708, h: 1064}, rushScale: 2})).toEqual({x: 0, y: 0, w: 3416, h: 2128});
+    const f = fullRect({desktopPt: {w: 1440, h: 900}, rushScale: 2});
+    expect(zoomAt(0, zooms, f)).toEqual(f);
+  });
+  it("every spec declares its window size", () => {
+    for (const s of [v1, v2, v3]) expect(fullRect(s).w).toBe(s.desktopPt.w * s.rushScale);
+  });
 });
