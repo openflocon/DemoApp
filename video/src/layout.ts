@@ -1,0 +1,64 @@
+import {spring} from "remotion";
+
+export type Rect = {x: number; y: number; w: number; h: number};
+export type Zoom = {fromFrame: number; toFrame: number; rect: Rect};
+export type Caption = {fromFrame: number; toFrame: number; text: string};
+export type VideoSpec = {
+  id: "v1" | "v2" | "v3";
+  shot: string;
+  durationInFrames: number;
+  zooms: Zoom[];
+  captions: Caption[];
+  /** Positive = device video starts later than desktop. */
+  deviceOffsetMs: number;
+  /** Pixel density of the desktop rush (2 for Retina). */
+  rushScale: number;
+};
+
+export const FPS = 30;
+export const TRANSITION = 15;
+
+const mix = (a: Rect, b: Rect, t: number): Rect => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+  w: a.w + (b.w - a.w) * t,
+  h: a.h + (b.h - a.h) * t,
+});
+
+const ease = (frame: number): number =>
+  frame >= TRANSITION
+    ? 1
+    : spring({frame, fps: FPS, durationInFrames: TRANSITION, config: {damping: 200}});
+
+/** Spring interpolation between zooms; `full` outside any zoom. */
+export const zoomAt = (frame: number, zooms: Zoom[], full: Rect): Rect => {
+  const sorted = [...zooms].sort((a, b) => a.fromFrame - b.fromFrame);
+  let current = full;
+  let prevEnd = -Infinity;
+  for (let i = 0; i < sorted.length; i++) {
+    const z = sorted[i];
+    const next = sorted[i + 1];
+    // Zoom in (from full, or from the previous zoom if it just ended).
+    if (frame < z.fromFrame) return current;
+    if (frame <= z.toFrame) {
+      const origin = z.fromFrame - prevEnd <= TRANSITION && i > 0 ? sorted[i - 1].rect : full;
+      return mix(origin, z.rect, ease(frame - z.fromFrame));
+    }
+    // After the zoom: zoom out to full unless the next one starts first.
+    const outEnd = next ? Math.min(z.toFrame + TRANSITION, next.fromFrame) : z.toFrame + TRANSITION;
+    if (frame < (next ? next.fromFrame : Infinity)) {
+      if (next && next.fromFrame - z.toFrame <= TRANSITION) {
+        // handled by the next zoom's zoom-in (origin = this rect)
+        return z.rect;
+      }
+      current = mix(z.rect, full, ease(frame - z.toFrame));
+      if (frame < outEnd) return current;
+      current = full;
+    }
+    prevEnd = z.toFrame;
+  }
+  return current;
+};
+
+export const captionAt = (frame: number, captions: Caption[]): string | null =>
+  captions.find((c) => frame >= c.fromFrame && frame < c.toFrame)?.text ?? null;

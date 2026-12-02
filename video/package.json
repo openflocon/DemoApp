@@ -1,0 +1,22 @@
+{
+  "name": "flocon-promo-videos",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "test": "vitest run",
+    "placeholders": "mkdir -p public/rushes/placeholder && ffmpeg -y -f lavfi -i testsrc2=size=2880x1800:rate=30:duration=10 -pix_fmt yuv420p public/rushes/placeholder/desktop.mov && ffmpeg -y -f lavfi -i testsrc2=size=1080x2400:rate=30:duration=10 -pix_fmt yuv420p public/rushes/placeholder/device.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4"
+  }
+}

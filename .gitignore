@@ -5,3 +5,5 @@ build/
 .gradle/
 local.properties
 node_modules/
+video/public/rushes/
+video/node_modules/
