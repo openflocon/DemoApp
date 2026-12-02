@@ -1,6 +1,6 @@
 {
   "id": 10,
-  "title": "Hub USB-C Nexus 7",
+  "title": "Nexus 7 USB-C Hub",
   "brand": "Keyra",
   "price": 39.9,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-keyra",
-    "name": "Keyra Officiel"
+    "name": "Keyra Official"
   }
 }

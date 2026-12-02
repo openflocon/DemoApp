@@ -1,6 +1,6 @@
 {
   "id": 6,
-  "title": "Tablette Slate 10",
+  "title": "Slate 10 Tablet",
   "brand": "Tabula",
   "price": 329,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-tabula",
-    "name": "Tabula Officiel"
+    "name": "Tabula Official"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": 19,
-  "title": "Caméra Cocon Indoor",
+  "title": "Cocoon Indoor Camera",
   "brand": "Hexa Home",
   "price": 59.9,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-hexa-home",
-    "name": "Hexa Home Officiel"
+    "name": "Hexa Home Official"
   }
 }

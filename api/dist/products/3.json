@@ -1,6 +1,6 @@
 {
   "id": 3,
-  "title": "Écouteurs Drift Air",
+  "title": "Drift Air Earbuds",
   "brand": "Soniq",
   "price": 89.9,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-soniq",
-    "name": "Soniq Officiel"
+    "name": "Soniq Official"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": 18,
-  "title": "Thermostat Zen",
+  "title": "Zen Thermostat",
   "brand": "Hexa Home",
   "price": 89,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-hexa-home",
-    "name": "Hexa Home Officiel"
+    "name": "Hexa Home Official"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": 23,
-  "title": "Ventilateur Tour Calme",
+  "title": "Calm Tower Fan",
   "brand": "Aeris",
   "price": 79,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-aeris",
-    "name": "Aeris Officiel"
+    "name": "Aeris Official"
   }
 }

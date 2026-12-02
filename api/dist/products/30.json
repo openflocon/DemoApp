@@ -1,6 +1,6 @@
 {
   "id": 30,
-  "title": "Station Charge Dock 3-en-1",
+  "title": "Dock 3-in-1 Charging Station",
   "brand": "Voltaic",
   "price": 79.9,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-voltaic",
-    "name": "Voltaic Officiel"
+    "name": "Voltaic Official"
   }
 }

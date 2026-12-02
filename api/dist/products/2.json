@@ -1,6 +1,6 @@
 {
   "id": 2,
-  "title": "Enceinte Pulse Mini",
+  "title": "Pulse Mini Speaker",
   "brand": "Soniq",
   "price": 59,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-soniq",
-    "name": "Soniq Officiel"
+    "name": "Soniq Official"
   }
 }

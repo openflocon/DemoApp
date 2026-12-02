@@ -64,8 +64,8 @@ abstract class ShopDatabase : RoomDatabase() {
                 db.execSQL("INSERT INTO orders (id, date, total, status) VALUES ('ord-5001', '2026-10-04', 129.9, 'DELIVERED')")
                 db.execSQL("INSERT INTO orders (id, date, total, status) VALUES ('ord-5002', '2026-11-18', 115.3, 'SHIPPED')")
                 db.execSQL("INSERT INTO orders (id, date, total, status) VALUES ('ord-5003', '2026-11-29', 139.0, 'PROCESSING')")
-                db.execSQL("INSERT INTO cart_items (productId, title, qty, unitPrice) VALUES (2, 'Enceinte Pulse Mini', 1, 59.0)")
-                db.execSQL("INSERT INTO cart_items (productId, title, qty, unitPrice) VALUES (14, 'Chargeur Volt 65W', 2, 34.9)")
+                db.execSQL("INSERT INTO cart_items (productId, title, qty, unitPrice) VALUES (2, 'Pulse Mini Speaker', 1, 59.0)")
+                db.execSQL("INSERT INTO cart_items (productId, title, qty, unitPrice) VALUES (14, 'Volt 65W Charger', 2, 34.9)")
             }
         }
     }

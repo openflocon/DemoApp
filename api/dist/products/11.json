@@ -1,6 +1,6 @@
 {
   "id": 11,
-  "title": "Webcam Clarity 4K",
+  "title": "Clarity 4K Webcam",
   "brand": "Optia",
   "price": 109,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-optia",
-    "name": "Optia Officiel"
+    "name": "Optia Official"
   }
 }

@@ -67,7 +67,7 @@ test('brands are coherent and sellers follow one scheme', () => {
   const prods = productFiles().map((f) => readJson(`products/${f}`));
   const sellerByBrand = new Map();
   for (const p of prods) {
-    assert.equal(p.seller.name, `${p.brand} Officiel`);
+    assert.equal(p.seller.name, `${p.brand} Official`);
     assert.equal(sellerByBrand.get(p.brand) ?? p.seller.id, p.seller.id);
     sellerByBrand.set(p.brand, p.seller.id);
   }

@@ -1,6 +1,6 @@
 {
   "id": 16,
-  "title": "Prise Connectée Spark",
+  "title": "Spark Smart Plug",
   "brand": "Hexa Home",
   "price": 19.9,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-hexa-home",
-    "name": "Hexa Home Officiel"
+    "name": "Hexa Home Official"
   }
 }

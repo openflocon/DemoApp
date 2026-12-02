@@ -8,42 +8,42 @@ import { fileURLToPath } from 'node:url';
 export const BASE_URL = 'https://openflocon.github.io/DemoApp/api/dist/';
 
 // [title, brand, price (EUR), rating, stock, kind (silhouette)]
-// One brand per product category; one seller ("<Brand> Officiel") per brand.
+// One brand per product category; one seller ("<Brand> Official") per brand.
 const CATALOG = [
-  ['Casque Nova ANC', 'Soniq', 129.9, 4.5, 42, 'headphones'],
-  ['Enceinte Pulse Mini', 'Soniq', 59.0, 4.2, 120, 'speaker'],
-  ['Écouteurs Drift Air', 'Soniq', 89.9, 4.4, 75, 'earbuds'],
-  ['Montre Orbit S2', 'Chronex', 199.0, 4.1, 33, 'watch'],
-  ['Bracelet Fit Loop', 'Chronex', 49.9, 3.9, 210, 'band'],
-  ['Tablette Slate 10', 'Tabula', 329.0, 4.3, 18, 'tablet'],
-  ['Liseuse Page Light', 'Tabula', 119.0, 4.6, 60, 'ereader'],
-  ['Clavier Mécanique Kairo', 'Keyra', 99.0, 4.7, 54, 'keyboard'],
-  ['Souris Glide Pro', 'Keyra', 45.5, 4.3, 140, 'mouse'],
-  ['Hub USB-C Nexus 7', 'Keyra', 39.9, 4.0, 300, 'hub'],
-  ['Webcam Clarity 4K', 'Optia', 109.0, 4.2, 28, 'webcam'],
-  ['Micro Studio Echo', 'Optia', 149.0, 4.6, 22, 'mic'],
-  ['Écran Vista 27"', 'Optia', 279.0, 4.4, 15, 'monitor'],
-  ['Chargeur Volt 65W', 'Voltaic', 34.9, 4.5, 400, 'charger'],
-  ['Batterie Reserve 20K', 'Voltaic', 44.0, 4.3, 180, 'battery'],
-  ['Prise Connectée Spark', 'Hexa Home', 19.9, 4.0, 500, 'plug'],
-  ['Ampoule Prisme RGB', 'Lumio', 14.9, 4.1, 350, 'bulb'],
-  ['Thermostat Zen', 'Hexa Home', 89.0, 4.4, 47, 'thermostat'],
-  ['Caméra Cocon Indoor', 'Hexa Home', 59.9, 4.2, 95, 'camera'],
-  ['Aspirateur Robot Nimbus', 'Hexa Home', 249.0, 4.5, 20, 'robot'],
-  ['Purificateur Brise', 'Aeris', 159.0, 4.3, 36, 'purifier'],
-  ['Humidificateur Brume', 'Aeris', 54.9, 4.0, 88, 'humidifier'],
-  ['Ventilateur Tour Calme', 'Aeris', 79.0, 4.1, 64, 'fan'],
-  ['Cafetière Barista One', 'Fornelo', 139.0, 4.6, 29, 'coffee'],
-  ['Bouilloire Ember', 'Fornelo', 49.0, 4.2, 110, 'kettle'],
-  ['Blender Tourbillon', 'Fornelo', 69.9, 4.4, 70, 'blender'],
-  ['Aurora Lamp', 'Lumio', null, 4.8, 12, 'lamp'], // anomalie maîtrisée : prix nul
-  ['Lampe Bureau Halo', 'Lumio', 64.0, 4.3, 52, 'desklamp'],
-  ['Cadre Sonore Murale', 'Soniq', 189.0, 4.0, 14, 'frame'],
-  ['Station Charge Dock 3-en-1', 'Voltaic', 79.9, 4.5, 66, 'dock'],
+  ['Nova ANC Headphones', 'Soniq', 129.9, 4.5, 42, 'headphones'],
+  ['Pulse Mini Speaker', 'Soniq', 59.0, 4.2, 120, 'speaker'],
+  ['Drift Air Earbuds', 'Soniq', 89.9, 4.4, 75, 'earbuds'],
+  ['Orbit S2 Watch', 'Chronex', 199.0, 4.1, 33, 'watch'],
+  ['Fit Loop Band', 'Chronex', 49.9, 3.9, 210, 'band'],
+  ['Slate 10 Tablet', 'Tabula', 329.0, 4.3, 18, 'tablet'],
+  ['Page Light E-Reader', 'Tabula', 119.0, 4.6, 60, 'ereader'],
+  ['Kairo Mechanical Keyboard', 'Keyra', 99.0, 4.7, 54, 'keyboard'],
+  ['Glide Pro Mouse', 'Keyra', 45.5, 4.3, 140, 'mouse'],
+  ['Nexus 7 USB-C Hub', 'Keyra', 39.9, 4.0, 300, 'hub'],
+  ['Clarity 4K Webcam', 'Optia', 109.0, 4.2, 28, 'webcam'],
+  ['Echo Studio Microphone', 'Optia', 149.0, 4.6, 22, 'mic'],
+  ['Vista 27" Monitor', 'Optia', 279.0, 4.4, 15, 'monitor'],
+  ['Volt 65W Charger', 'Voltaic', 34.9, 4.5, 400, 'charger'],
+  ['Reserve 20K Power Bank', 'Voltaic', 44.0, 4.3, 180, 'battery'],
+  ['Spark Smart Plug', 'Hexa Home', 19.9, 4.0, 500, 'plug'],
+  ['Prism RGB Bulb', 'Lumio', 14.9, 4.1, 350, 'bulb'],
+  ['Zen Thermostat', 'Hexa Home', 89.0, 4.4, 47, 'thermostat'],
+  ['Cocoon Indoor Camera', 'Hexa Home', 59.9, 4.2, 95, 'camera'],
+  ['Nimbus Robot Vacuum', 'Hexa Home', 249.0, 4.5, 20, 'robot'],
+  ['Breeze Air Purifier', 'Aeris', 159.0, 4.3, 36, 'purifier'],
+  ['Mist Humidifier', 'Aeris', 54.9, 4.0, 88, 'humidifier'],
+  ['Calm Tower Fan', 'Aeris', 79.0, 4.1, 64, 'fan'],
+  ['Barista One Coffee Maker', 'Fornelo', 139.0, 4.6, 29, 'coffee'],
+  ['Ember Kettle', 'Fornelo', 49.0, 4.2, 110, 'kettle'],
+  ['Whirlwind Blender', 'Fornelo', 69.9, 4.4, 70, 'blender'],
+  ['Aurora Lamp', 'Lumio', null, 4.8, 12, 'lamp'], // controlled anomaly: null price
+  ['Halo Desk Lamp', 'Lumio', 64.0, 4.3, 52, 'desklamp'],
+  ['Wall Sound Frame', 'Soniq', 189.0, 4.0, 14, 'frame'],
+  ['Dock 3-in-1 Charging Station', 'Voltaic', 79.9, 4.5, 66, 'dock'],
 ];
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const sellerOf = (brand) => ({ id: `sel-${slug(brand)}`, name: `${brand} Officiel` });
+const sellerOf = (brand) => ({ id: `sel-${slug(brand)}`, name: `${brand} Official` });
 
 // ---------- minimal PNG encoder ----------
 const CRC_TABLE = (() => {

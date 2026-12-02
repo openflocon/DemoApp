@@ -1,6 +1,6 @@
 {
   "id": 14,
-  "title": "Chargeur Volt 65W",
+  "title": "Volt 65W Charger",
   "brand": "Voltaic",
   "price": 34.9,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-voltaic",
-    "name": "Voltaic Officiel"
+    "name": "Voltaic Official"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": 8,
-  "title": "Clavier Mécanique Kairo",
+  "title": "Kairo Mechanical Keyboard",
   "brand": "Keyra",
   "price": 99,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-keyra",
-    "name": "Keyra Officiel"
+    "name": "Keyra Official"
   }
 }

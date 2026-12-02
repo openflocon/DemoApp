@@ -1,6 +1,6 @@
 {
   "id": 1,
-  "title": "Casque Nova ANC",
+  "title": "Nova ANC Headphones",
   "brand": "Soniq",
   "price": 129.9,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-soniq",
-    "name": "Soniq Officiel"
+    "name": "Soniq Official"
   }
 }

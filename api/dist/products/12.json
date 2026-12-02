@@ -1,6 +1,6 @@
 {
   "id": 12,
-  "title": "Micro Studio Echo",
+  "title": "Echo Studio Microphone",
   "brand": "Optia",
   "price": 149,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-optia",
-    "name": "Optia Officiel"
+    "name": "Optia Official"
   }
 }

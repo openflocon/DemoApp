@@ -1,6 +1,6 @@
 {
   "id": 28,
-  "title": "Lampe Bureau Halo",
+  "title": "Halo Desk Lamp",
   "brand": "Lumio",
   "price": 64,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-lumio",
-    "name": "Lumio Officiel"
+    "name": "Lumio Official"
   }
 }

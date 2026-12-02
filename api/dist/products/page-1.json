@@ -3,7 +3,7 @@
   "products": [
     {
       "id": 1,
-      "title": "Casque Nova ANC",
+      "title": "Nova ANC Headphones",
       "brand": "Soniq",
       "price": 129.9,
       "currency": "EUR",
@@ -12,7 +12,7 @@
     },
     {
       "id": 2,
-      "title": "Enceinte Pulse Mini",
+      "title": "Pulse Mini Speaker",
       "brand": "Soniq",
       "price": 59,
       "currency": "EUR",
@@ -21,7 +21,7 @@
     },
     {
       "id": 3,
-      "title": "Écouteurs Drift Air",
+      "title": "Drift Air Earbuds",
       "brand": "Soniq",
       "price": 89.9,
       "currency": "EUR",
@@ -30,7 +30,7 @@
     },
     {
       "id": 4,
-      "title": "Montre Orbit S2",
+      "title": "Orbit S2 Watch",
       "brand": "Chronex",
       "price": 199,
       "currency": "EUR",
@@ -39,7 +39,7 @@
     },
     {
       "id": 5,
-      "title": "Bracelet Fit Loop",
+      "title": "Fit Loop Band",
       "brand": "Chronex",
       "price": 49.9,
       "currency": "EUR",
@@ -48,7 +48,7 @@
     },
     {
       "id": 6,
-      "title": "Tablette Slate 10",
+      "title": "Slate 10 Tablet",
       "brand": "Tabula",
       "price": 329,
       "currency": "EUR",
@@ -57,7 +57,7 @@
     },
     {
       "id": 7,
-      "title": "Liseuse Page Light",
+      "title": "Page Light E-Reader",
       "brand": "Tabula",
       "price": 119,
       "currency": "EUR",
@@ -66,7 +66,7 @@
     },
     {
       "id": 8,
-      "title": "Clavier Mécanique Kairo",
+      "title": "Kairo Mechanical Keyboard",
       "brand": "Keyra",
       "price": 99,
       "currency": "EUR",
@@ -75,7 +75,7 @@
     },
     {
       "id": 9,
-      "title": "Souris Glide Pro",
+      "title": "Glide Pro Mouse",
       "brand": "Keyra",
       "price": 45.5,
       "currency": "EUR",
@@ -84,7 +84,7 @@
     },
     {
       "id": 10,
-      "title": "Hub USB-C Nexus 7",
+      "title": "Nexus 7 USB-C Hub",
       "brand": "Keyra",
       "price": 39.9,
       "currency": "EUR",

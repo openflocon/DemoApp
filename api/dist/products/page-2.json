@@ -3,7 +3,7 @@
   "products": [
     {
       "id": 11,
-      "title": "Webcam Clarity 4K",
+      "title": "Clarity 4K Webcam",
       "brand": "Optia",
       "price": 109,
       "currency": "EUR",
@@ -12,7 +12,7 @@
     },
     {
       "id": 12,
-      "title": "Micro Studio Echo",
+      "title": "Echo Studio Microphone",
       "brand": "Optia",
       "price": 149,
       "currency": "EUR",
@@ -21,7 +21,7 @@
     },
     {
       "id": 13,
-      "title": "Écran Vista 27\"",
+      "title": "Vista 27\" Monitor",
       "brand": "Optia",
       "price": 279,
       "currency": "EUR",
@@ -30,7 +30,7 @@
     },
     {
       "id": 14,
-      "title": "Chargeur Volt 65W",
+      "title": "Volt 65W Charger",
       "brand": "Voltaic",
       "price": 34.9,
       "currency": "EUR",
@@ -39,7 +39,7 @@
     },
     {
       "id": 15,
-      "title": "Batterie Reserve 20K",
+      "title": "Reserve 20K Power Bank",
       "brand": "Voltaic",
       "price": 44,
       "currency": "EUR",
@@ -48,7 +48,7 @@
     },
     {
       "id": 16,
-      "title": "Prise Connectée Spark",
+      "title": "Spark Smart Plug",
       "brand": "Hexa Home",
       "price": 19.9,
       "currency": "EUR",
@@ -57,7 +57,7 @@
     },
     {
       "id": 17,
-      "title": "Ampoule Prisme RGB",
+      "title": "Prism RGB Bulb",
       "brand": "Lumio",
       "price": 14.9,
       "currency": "EUR",
@@ -66,7 +66,7 @@
     },
     {
       "id": 18,
-      "title": "Thermostat Zen",
+      "title": "Zen Thermostat",
       "brand": "Hexa Home",
       "price": 89,
       "currency": "EUR",
@@ -75,7 +75,7 @@
     },
     {
       "id": 19,
-      "title": "Caméra Cocon Indoor",
+      "title": "Cocoon Indoor Camera",
       "brand": "Hexa Home",
       "price": 59.9,
       "currency": "EUR",
@@ -84,7 +84,7 @@
     },
     {
       "id": 20,
-      "title": "Aspirateur Robot Nimbus",
+      "title": "Nimbus Robot Vacuum",
       "brand": "Hexa Home",
       "price": 249,
       "currency": "EUR",

@@ -1,6 +1,6 @@
 {
   "id": 25,
-  "title": "Bouilloire Ember",
+  "title": "Ember Kettle",
   "brand": "Fornelo",
   "price": 49,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-fornelo",
-    "name": "Fornelo Officiel"
+    "name": "Fornelo Official"
   }
 }

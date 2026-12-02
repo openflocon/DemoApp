@@ -45,10 +45,10 @@ fun CartScreen() {
     val scope = rememberCoroutineScope()
     val total = items.sumOf { it.unitPrice * it.qty }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Mon panier", fontWeight = FontWeight.Bold) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("My cart", fontWeight = FontWeight.Bold) }) }) { padding ->
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("Votre panier est vide", color = MaterialTheme.colorScheme.secondary)
+                Text("Your cart is empty", color = MaterialTheme.colorScheme.secondary)
             }
         } else Column(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(Modifier.weight(1f), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -73,7 +73,7 @@ fun CartScreen() {
                         }
                     },
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                ) { Text("Commander") }
+                ) { Text("Check out") }
             }
         }
     }
@@ -87,10 +87,10 @@ private fun CartRow(item: CartItem, onQty: (Int) -> Unit, onRemove: () -> Unit) 
                 Text(item.title, style = MaterialTheme.typography.titleSmall)
                 Text(formatPrice(item.unitPrice, "EUR"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
-            IconButton({ onQty(item.qty - 1) }) { Icon(Icons.Filled.Remove, "Moins") }
+            IconButton({ onQty(item.qty - 1) }) { Icon(Icons.Filled.Remove, "Decrease") }
             Text("${item.qty}", fontWeight = FontWeight.Bold)
-            IconButton({ onQty(item.qty + 1) }) { Icon(Icons.Filled.Add, "Plus") }
-            IconButton(onRemove) { Icon(Icons.Filled.Delete, "Supprimer") }
+            IconButton({ onQty(item.qty + 1) }) { Icon(Icons.Filled.Add, "Increase") }
+            IconButton(onRemove) { Icon(Icons.Filled.Delete, "Remove") }
         }
     }
 }

@@ -6,12 +6,12 @@ import org.junit.Test
 
 class PriceFormatterTest {
     @Test
-    fun formatsEuroWithFrenchDecimalComma() {
-        assertEquals("19,90 €", formatPrice(19.9, "EUR"))
+    fun formatsEuroSymbolBeforeAmount() {
+        assertEquals("€19.90", formatPrice(19.9, "EUR"))
     }
 
     @Test
     fun nullPriceRendersAsZero_visibleBugOfProduct27() {
-        assertEquals("0,00 €", formatPrice(null, "EUR"))
+        assertEquals("€0.00", formatPrice(null, "EUR"))
     }
 }

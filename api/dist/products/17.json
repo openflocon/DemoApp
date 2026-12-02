@@ -1,6 +1,6 @@
 {
   "id": 17,
-  "title": "Ampoule Prisme RGB",
+  "title": "Prism RGB Bulb",
   "brand": "Lumio",
   "price": 14.9,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-lumio",
-    "name": "Lumio Officiel"
+    "name": "Lumio Official"
   }
 }

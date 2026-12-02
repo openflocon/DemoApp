@@ -1,6 +1,6 @@
 {
   "id": 20,
-  "title": "Aspirateur Robot Nimbus",
+  "title": "Nimbus Robot Vacuum",
   "brand": "Hexa Home",
   "price": 249,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-hexa-home",
-    "name": "Hexa Home Officiel"
+    "name": "Hexa Home Official"
   }
 }

@@ -116,7 +116,7 @@ fun ProductScreen(id: Int, onBack: () -> Unit, onProduct: (Int) -> Unit) {
         topBar = {
             TopAppBar(
                 title = {},
-                navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour") } },
+                navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -125,7 +125,7 @@ fun ProductScreen(id: Int, onBack: () -> Unit, onProduct: (Int) -> Unit) {
             val p = state.product
             when {
                 state.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                p == null || state.error -> ErrorState("Impossible de charger ce produit.", vm::load)
+                p == null || state.error -> ErrorState("Unable to load this product.", vm::load)
                 else -> Column(Modifier.verticalScroll(rememberScrollState())) {
                     val pager = rememberPagerState { p.images.size.coerceAtLeast(1) }
                     HorizontalPager(pager, Modifier.fillMaxWidth().aspectRatio(1f)) { page ->
@@ -137,22 +137,22 @@ fun ProductScreen(id: Int, onBack: () -> Unit, onProduct: (Int) -> Unit) {
                         RatingRow(p.rating)
                         Text(formatPrice(p.price, p.currency), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         Text(
-                            if (p.stock > 0) "En stock (${p.stock} disponibles)" else "Rupture de stock",
+                            if (p.stock > 0) "In stock (${p.stock} available)" else "Out of stock",
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (p.stock > 0) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
                         )
-                        p.seller?.let { Text("Vendu par ${it.name}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary) }
+                        p.seller?.let { Text("Sold by ${it.name}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary) }
                         Button(
-                            onClick = { vm.addToCart(p); scope.launch { snackbar.showSnackbar("Ajouté au panier") } },
+                            onClick = { vm.addToCart(p); scope.launch { snackbar.showSnackbar("Added to cart") } },
                             enabled = p.stock > 0,
                             modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                         ) {
                             Icon(Icons.Filled.AddShoppingCart, null)
-                            Text("Ajouter au panier", Modifier.padding(start = 8.dp))
+                            Text("Add to cart", Modifier.padding(start = 8.dp))
                         }
                     }
                     if (state.recommended.isNotEmpty()) {
-                        Text("Vous aimerez aussi", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp))
+                        Text("You may also like", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp))
                         LazyRow(
                             contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),

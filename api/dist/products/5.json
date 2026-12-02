@@ -1,6 +1,6 @@
 {
   "id": 5,
-  "title": "Bracelet Fit Loop",
+  "title": "Fit Loop Band",
   "brand": "Chronex",
   "price": 49.9,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-chronex",
-    "name": "Chronex Officiel"
+    "name": "Chronex Official"
   }
 }

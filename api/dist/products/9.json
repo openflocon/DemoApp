@@ -1,6 +1,6 @@
 {
   "id": 9,
-  "title": "Souris Glide Pro",
+  "title": "Glide Pro Mouse",
   "brand": "Keyra",
   "price": 45.5,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-keyra",
-    "name": "Keyra Officiel"
+    "name": "Keyra Official"
   }
 }

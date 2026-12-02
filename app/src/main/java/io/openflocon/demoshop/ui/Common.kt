@@ -30,7 +30,7 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
         Icon(Icons.Outlined.CloudOff, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.secondary)
         Text("Oups, un souci de connexion", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
         Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(vertical = 8.dp))
-        Button(onClick = onRetry) { Text("Réessayer") }
+        Button(onClick = onRetry) { Text("Retry") }
     }
 }
 

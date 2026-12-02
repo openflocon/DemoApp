@@ -1,6 +1,6 @@
 {
   "id": 22,
-  "title": "Humidificateur Brume",
+  "title": "Mist Humidifier",
   "brand": "Aeris",
   "price": 54.9,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-aeris",
-    "name": "Aeris Officiel"
+    "name": "Aeris Official"
   }
 }

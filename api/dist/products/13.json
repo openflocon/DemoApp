@@ -1,6 +1,6 @@
 {
   "id": 13,
-  "title": "Écran Vista 27\"",
+  "title": "Vista 27\" Monitor",
   "brand": "Optia",
   "price": 279,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-optia",
-    "name": "Optia Officiel"
+    "name": "Optia Official"
   }
 }

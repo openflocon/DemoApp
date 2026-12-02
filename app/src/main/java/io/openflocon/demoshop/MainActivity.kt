@@ -36,9 +36,9 @@ import io.openflocon.demoshop.ui.product.ProductScreen
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab("catalog", "Catalogue", Icons.Filled.Storefront),
-    Tab("cart", "Panier", Icons.Filled.ShoppingCart),
-    Tab("account", "Compte", Icons.Filled.Person),
+    Tab("catalog", "Catalog", Icons.Filled.Storefront),
+    Tab("cart", "Cart", Icons.Filled.ShoppingCart),
+    Tab("account", "Account", Icons.Filled.Person),
 )
 
 class MainActivity : ComponentActivity() {

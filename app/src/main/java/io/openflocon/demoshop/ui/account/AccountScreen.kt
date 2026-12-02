@@ -51,7 +51,7 @@ fun AccountScreen() {
     LaunchedEffect(Unit) { user = runCatching { Graph.api.me() }.getOrNull() }
     val currency = Graph.prefs.getString(KEY_CURRENCY, "EUR") ?: "EUR"
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Mon compte", fontWeight = FontWeight.Bold) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("My account", fontWeight = FontWeight.Bold) }) }) { padding ->
         LazyColumn(
             Modifier.padding(padding),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
@@ -59,10 +59,10 @@ fun AccountScreen() {
         ) {
             item { Header(user, isPremium) }
             item { if (isPremium) PremiumBenefits() else PaywallCard() }
-            item { Text("Mes commandes", style = MaterialTheme.typography.titleMedium) }
+            item { Text("My orders", style = MaterialTheme.typography.titleMedium) }
             items(orders, key = { it.id }) { OrderRow(it, currency) }
             item {
-                Text("Devise : $currency", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                Text("Currency: $currency", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
             }
         }
     }
@@ -98,12 +98,12 @@ private fun Header(user: User?, premium: Boolean) {
 private fun PaywallCard() {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Go Premium — 4,99 €/month", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Color.White)
-            Text("Livraison offerte, retours 60 jours et ventes privées.", color = Color.White.copy(alpha = 0.85f))
+            Text("Go Premium — €4.99/month", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Color.White)
+            Text("Free delivery, 60-day returns and private sales.", color = Color.White.copy(alpha = 0.85f))
             Button(
                 onClick = { Graph.prefs.edit().putBoolean(KEY_IS_PREMIUM, true).apply() },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Essayer Premium") }
+            ) { Text("Try Premium") }
         }
     }
 }
@@ -113,9 +113,9 @@ private fun PremiumBenefits() {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Premium ✓", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("✓ Livraison offerte sur toutes vos commandes")
-            Text("✓ Retours gratuits sous 60 jours")
-            Text("✓ Accès anticipé aux ventes privées")
+            Text("✓ Free delivery on all your orders")
+            Text("✓ Free returns within 60 days")
+            Text("✓ Early access to private sales")
         }
     }
 }
@@ -134,8 +134,8 @@ private fun OrderRow(o: OrderEntity, currency: String) {
 }
 
 private fun statusLabel(s: String) = when (s) {
-    "DELIVERED" -> "Livrée"
-    "SHIPPED" -> "Expédiée"
-    "PROCESSING" -> "En préparation"
+    "DELIVERED" -> "Delivered"
+    "SHIPPED" -> "Shipped"
+    "PROCESSING" -> "Processing"
     else -> s
 }

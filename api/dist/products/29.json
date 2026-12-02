@@ -1,6 +1,6 @@
 {
   "id": 29,
-  "title": "Cadre Sonore Murale",
+  "title": "Wall Sound Frame",
   "brand": "Soniq",
   "price": 189,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-soniq",
-    "name": "Soniq Officiel"
+    "name": "Soniq Official"
   }
 }

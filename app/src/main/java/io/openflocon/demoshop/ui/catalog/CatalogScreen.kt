@@ -82,7 +82,7 @@ class CatalogViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 android.util.Log.w("Catalog", "page load failed", e)
-                _state.update { it.copy(loading = false, error = "Vérifiez votre connexion puis réessayez.") }
+                _state.update { it.copy(loading = false, error = "Check your connection and try again.") }
             }
         }
     }

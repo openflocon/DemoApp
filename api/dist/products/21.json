@@ -1,6 +1,6 @@
 {
   "id": 21,
-  "title": "Purificateur Brise",
+  "title": "Breeze Air Purifier",
   "brand": "Aeris",
   "price": 159,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-aeris",
-    "name": "Aeris Officiel"
+    "name": "Aeris Official"
   }
 }

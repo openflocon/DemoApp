@@ -3,7 +3,7 @@
   "products": [
     {
       "id": 21,
-      "title": "Purificateur Brise",
+      "title": "Breeze Air Purifier",
       "brand": "Aeris",
       "price": 159,
       "currency": "EUR",
@@ -12,7 +12,7 @@
     },
     {
       "id": 22,
-      "title": "Humidificateur Brume",
+      "title": "Mist Humidifier",
       "brand": "Aeris",
       "price": 54.9,
       "currency": "EUR",
@@ -21,7 +21,7 @@
     },
     {
       "id": 23,
-      "title": "Ventilateur Tour Calme",
+      "title": "Calm Tower Fan",
       "brand": "Aeris",
       "price": 79,
       "currency": "EUR",
@@ -30,7 +30,7 @@
     },
     {
       "id": 24,
-      "title": "Cafetière Barista One",
+      "title": "Barista One Coffee Maker",
       "brand": "Fornelo",
       "price": 139,
       "currency": "EUR",
@@ -39,7 +39,7 @@
     },
     {
       "id": 25,
-      "title": "Bouilloire Ember",
+      "title": "Ember Kettle",
       "brand": "Fornelo",
       "price": 49,
       "currency": "EUR",
@@ -48,7 +48,7 @@
     },
     {
       "id": 26,
-      "title": "Blender Tourbillon",
+      "title": "Whirlwind Blender",
       "brand": "Fornelo",
       "price": 69.9,
       "currency": "EUR",
@@ -66,7 +66,7 @@
     },
     {
       "id": 28,
-      "title": "Lampe Bureau Halo",
+      "title": "Halo Desk Lamp",
       "brand": "Lumio",
       "price": 64,
       "currency": "EUR",
@@ -75,7 +75,7 @@
     },
     {
       "id": 29,
-      "title": "Cadre Sonore Murale",
+      "title": "Wall Sound Frame",
       "brand": "Soniq",
       "price": 189,
       "currency": "EUR",
@@ -84,7 +84,7 @@
     },
     {
       "id": 30,
-      "title": "Station Charge Dock 3-en-1",
+      "title": "Dock 3-in-1 Charging Station",
       "brand": "Voltaic",
       "price": 79.9,
       "currency": "EUR",

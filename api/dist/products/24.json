@@ -1,6 +1,6 @@
 {
   "id": 24,
-  "title": "Cafetière Barista One",
+  "title": "Barista One Coffee Maker",
   "brand": "Fornelo",
   "price": 139,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-fornelo",
-    "name": "Fornelo Officiel"
+    "name": "Fornelo Official"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": 7,
-  "title": "Liseuse Page Light",
+  "title": "Page Light E-Reader",
   "brand": "Tabula",
   "price": 119,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-tabula",
-    "name": "Tabula Officiel"
+    "name": "Tabula Official"
   }
 }

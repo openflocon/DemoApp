@@ -1,6 +1,6 @@
 {
   "id": 4,
-  "title": "Montre Orbit S2",
+  "title": "Orbit S2 Watch",
   "brand": "Chronex",
   "price": 199,
   "currency": "EUR",
@@ -12,6 +12,6 @@
   ],
   "seller": {
     "id": "sel-chronex",
-    "name": "Chronex Officiel"
+    "name": "Chronex Official"
   }
 }

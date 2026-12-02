@@ -1,6 +1,6 @@
 {
   "id": 15,
-  "title": "Batterie Reserve 20K",
+  "title": "Reserve 20K Power Bank",
   "brand": "Voltaic",
   "price": 44,
   "currency": "EUR",
@@ -11,6 +11,6 @@
   ],
   "seller": {
     "id": "sel-voltaic",
-    "name": "Voltaic Officiel"
+    "name": "Voltaic Official"
   }
 }
