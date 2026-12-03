@@ -66,6 +66,7 @@ Render: `cd video && npx remotion render v1-4x5 out/v1-4x5.mp4`. Tests: `npx vit
 - `screencapture -R` captured overlapping windows → `record.sh` uses `-l<windowID>` (window only).
 - Flocon's network list fills late with page-1 calls: clear it twice before starting a take.
 - Resolve device coordinates (`resolve` in `flows/lib.sh`, uiautomator dump ≈1–2 s) **before** the cue, and re-resolve after scrolling back to a known position.
+- Emulator lost DNS once ("Oops, something went wrong", `ping` unknown host): restart it with `emulator -avd FloconDemo -no-audio -dns-server 8.8.8.8`.
 - `show_touches` is turned on by `prepare-stage.sh` so taps are visible on the device rush.
 
 ## State (2026-12-03)
