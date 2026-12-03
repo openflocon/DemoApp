@@ -35,7 +35,7 @@ Each video: 4:5 (1080×1350), 30–45 s, burned-in English captions, no voice-ov
 | `app/src/debug/` | Debug-only helpers: `SyncActivity` (deeplink `floconshop://sync`, white flash + GET `sync.json`), broadcast `io.openflocon.demoshop.BROWSE_ALL` (≈124 calls, app process must be running) |
 | `video/` | Remotion 4 project. `src/videos/v{1,2,3}.ts` are the specs; `PromoVideo.tsx` the template; `layout.ts` (+ vitest) zoom/caption math |
 | `video/scripts/` | Capture: `prepare-stage.sh`, `record.sh`, `sync-check.mjs`, `flows/*.sh` |
-| `video/public/rushes/<shot>/` | Raw takes (git-ignored): `desktop.mov`, `device.mp4`, `t0.json` |
+| `video/public/rushes/<shot>/` | Raw takes: `desktop.mov`, `device.mp4` (30 fps CFR), `t0.json`. The rushes a final cut uses are versioned (un-ignored one by one in `.gitignore`, plain git, files < 25 MB); backups and `device-vfr.mp4` stay local |
 | `video/out/` | Working renders and stills (git-ignored) |
 | `video/renders/` | Validated final MP4s, versioned (copy from `video/out/` once the user approves a video) |
 
