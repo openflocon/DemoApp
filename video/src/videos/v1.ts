@@ -36,7 +36,7 @@ export const v1: VideoSpec = {
     {fromFrame: 222, toFrame: 300, rect: {x: 2400, y: 240, w: W, h: H}}, // panel header: GET, 200, 261ms, URL
     {fromFrame: 300, toFrame: 438, rect: {x: 2420, y: 940, w: W, h: H}}, // "price": 129.9 ... seller "Soniq Official"
     {fromFrame: 438, toFrame: 573, rect: {x: 2410, y: 1210, w: W, h: H}}, // pickup: Headers 21 + rows (cache-control, content-type...)
-    {fromFrame: 580, toFrame: 834, rect: {x: 800, y: 1120, w: W, h: H}}, // new rows: page-2, products/3, recommendations/3
+    {fromFrame: 580, toFrame: 834, rect: {x: 0, y: 0, w: 1708 * 2, h: 1064 * 2}}, // zoom out: the whole Flocon UI while rows fill up
     {fromFrame: 834, toFrame: 921, rect: {x: 524, y: 200, w: W, h: H}}, // Filter field "recommendations"
     {fromFrame: 921, toFrame: 1008, rect: {x: 910, y: 200, w: W, h: H}}, // recommendations/1.json + /3.json
   ],
