@@ -3,7 +3,7 @@ import {loadFont} from "@remotion/google-fonts/Inter";
 
 const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
 
-export const END_CARD_FRAMES = 60; // 2 s at 30 fps
+export const END_CARD_FRAMES = 105; // 3.5 s at 30 fps
 export const REPO_URL = "github.com/openflocon/Flocon";
 
 export const EndCard: React.FC = () => {

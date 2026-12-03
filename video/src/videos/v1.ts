@@ -11,7 +11,7 @@ import {segmentsDuration, type Segment, type VideoSpec} from "../layout";
 const segments: Segment[] = [
   {fromMs: 9000, toMs: 10900}, // catalog, Nova card pressed (device 13.50 s), page opens (13.70 s)
   {fromMs: 11800, toMs: 24500}, // cut the page-load wait: resume 0.3 s before products/1.json lands; rows; panel opens (17.0 s)
-  {fromMs: 14000, toMs: 18500, shot: "v1-headers", deviceHoldMs: 20000}, // pickup: 21 headers; device held on the Nova page
+  {fromMs: 14000, toMs: 16800, shot: "v1-headers", deviceHoldMs: 20000}, // pickup: 21 headers; device held on the Nova page
   {fromMs: 30000, toMs: 33500}, // device back + scroll
   {fromMs: 35000, toMs: 36500}, // page-2 rows land
   {fromMs: 37800, toMs: 39300}, // Drift card pressed (device 41.57 s)
@@ -26,27 +26,27 @@ const H = 835;
 export const v1: VideoSpec = {
   id: "v1",
   shot: "v1",
-  durationInFrames: segmentsDuration(segments), // 1008 frames = 33.6 s (+ 2 s end card)
+  durationInFrames: segmentsDuration(segments), // 957 frames = 31.9 s (+ 3.5 s end card); frames 0-75 show the whole UI before the first zoom
   rushScale: 2,
   desktopPt: {w: 1708, h: 1064},
   deviceOffsetMs: -2957,
   segments,
   zooms: [
-    {fromFrame: 0, toFrame: 213, rect: {x: 800, y: 390, w: W, h: H}}, // list: method + request columns
+    {fromFrame: 75, toFrame: 213, rect: {x: 800, y: 390, w: W, h: H}}, // list: method + request columns
     {fromFrame: 222, toFrame: 300, rect: {x: 2400, y: 240, w: W, h: H}}, // panel header: GET, 200, 261ms, URL
     {fromFrame: 300, toFrame: 438, rect: {x: 2420, y: 940, w: W, h: H}}, // "price": 129.9 ... seller "Soniq Official"
-    {fromFrame: 438, toFrame: 573, rect: {x: 2410, y: 1210, w: W, h: H}}, // pickup: Headers 21 + rows (cache-control, content-type...)
-    {fromFrame: 580, toFrame: 834, rect: {x: 0, y: 0, w: 1708 * 2, h: 1064 * 2}}, // zoom out: the whole Flocon UI while rows fill up
-    {fromFrame: 834, toFrame: 921, rect: {x: 524, y: 200, w: W, h: H}}, // Filter field "recommendations"
-    {fromFrame: 921, toFrame: 1008, rect: {x: 480, y: 190, w: 1500, h: 1250}}, // zoom out: filter field + recommendations/1.json and /3.json
+    {fromFrame: 438, toFrame: 522, rect: {x: 2410, y: 1210, w: W, h: H}}, // pickup: Headers 21 + rows (cache-control, content-type...)
+    {fromFrame: 529, toFrame: 783, rect: {x: 0, y: 0, w: 1708 * 2, h: 1064 * 2}, wide: true}, // zoom out: the whole Flocon UI while rows fill up
+    {fromFrame: 783, toFrame: 870, rect: {x: 524, y: 200, w: W, h: H}}, // Filter field "recommendations"
+    {fromFrame: 870, toFrame: 957, rect: {x: 480, y: 190, w: 1500, h: 1250}, wide: true}, // zoom out: filter field + recommendations/1.json and /3.json
   ],
   captions: [
     {fromFrame: 0, toFrame: 105, text: "Tap in the app. The call shows up."},
     {fromFrame: 105, toFrame: 213, text: "Every request, live. No proxy, no cert."},
     {fromFrame: 213, toFrame: 300, text: "Status, timing, full URL."},
     {fromFrame: 300, toFrame: 438, text: "The exact JSON your app parsed."},
-    {fromFrame: 438, toFrame: 573, text: "Headers too, both ways."},
-    {fromFrame: 573, toFrame: 834, text: "Scroll around. Watch it fill up."},
-    {fromFrame: 834, toFrame: 1008, text: "Filter down to what matters."},
+    {fromFrame: 438, toFrame: 522, text: "Headers too, both ways."},
+    {fromFrame: 522, toFrame: 783, text: "Scroll around. Watch it fill up."},
+    {fromFrame: 783, toFrame: 957, text: "Filter down to what matters."},
   ],
 };

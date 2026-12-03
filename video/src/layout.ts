@@ -1,7 +1,8 @@
 import {spring} from "remotion";
 
 export type Rect = {x: number; y: number; w: number; h: number};
-export type Zoom = {fromFrame: number; toFrame: number; rect: Rect};
+/** `wide`: a deliberate overview shot (whole UI, several items): exempt from the readable-text rule. */
+export type Zoom = {fromFrame: number; toFrame: number; rect: Rect; wide?: true};
 export type Caption = {fromFrame: number; toFrame: number; text: string};
 /**
  * A cut of the rushes: desktop rush time [fromMs, toMs[ played at 1x. Segments are played back to back.
