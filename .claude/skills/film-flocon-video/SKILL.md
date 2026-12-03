@@ -43,4 +43,4 @@ Same for `device.mp4`. Look for: missed taps (`WARN: node not found` in the take
 
 ## 5. Commit
 
-Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md` and the ledger. **Ask before pushing or releasing.**
+Once the user approves, copy the render to `video/renders/<shot>-4x5.mp4` (versioned). Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md` and the ledger. **Ask before pushing or releasing.**

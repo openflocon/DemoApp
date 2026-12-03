@@ -36,7 +36,8 @@ Each video: 4:5 (1080×1350), 30–45 s, burned-in English captions, no voice-ov
 | `video/` | Remotion 4 project. `src/videos/v{1,2,3}.ts` are the specs; `PromoVideo.tsx` the template; `layout.ts` (+ vitest) zoom/caption math |
 | `video/scripts/` | Capture: `prepare-stage.sh`, `record.sh`, `sync-check.mjs`, `flows/*.sh` |
 | `video/public/rushes/<shot>/` | Raw takes (git-ignored): `desktop.mov`, `device.mp4`, `t0.json` |
-| `video/out/` | Renders (git-ignored) |
+| `video/out/` | Working renders and stills (git-ignored) |
+| `video/renders/` | Validated final MP4s, versioned (copy from `video/out/` once the user approves a video) |
 
 Deeplinks: `floconshop://catalog | product/{id} | cart | account | sync`.
 
@@ -74,7 +75,7 @@ Render: `cd video && npx remotion render v1-4x5 out/v1-4x5.mp4`. Tests: `npx vit
 | Task | State |
 |---|---|
 | 0–6 | Done: prerequisites, API (live on Pages), app, capture scripts, storyboard, template, English UI, real photos |
-| 7 — V1 | Re-shot (rushes `v1` + desktop pickup `v1-headers`) and re-edited: `out/v1-4x5.mp4` 35.6 s (33.6 s + 2 s end card), tap→row ≈0.7 s, Drift tap + 2 filtered rows, headers pickup zoom; stills in `video/out/stills/`. Not pushed. **Waiting for user validation** |
+| 7 — V1 | **Validated by the user.** Rushes `v1` + desktop pickup `v1-headers`; final cut `video/renders/v1-4x5.mp4` (35.6 s), zoom-outs on the scroll and filter shots. Known limit: the show-taps dot is not visible (adb taps last < 1 frame) |
 | 8 — V2 | Not started (`flows/v2.sh` exists) |
 | 9 — V3 | Not started (`flows/v3.sh` terminal take, `flows/v3-flocon.sh`) |
 | 10 — Delivery | 16:9 renders, README, push, GitHub release `videos-v1` with final MP4s **after user OK** |
