@@ -9,8 +9,8 @@ import {segmentsDuration, type Segment, type VideoSpec} from "../layout";
 // 41.57 s, Drift page 42.50 s; the device rush ends at 44.9 s.
 // Pickup: Headers expanded ~12.5 s, scrolled to the 21 headers 13.7 s, static to 22 s.
 const segments: Segment[] = [
-  {fromMs: 9000, toMs: 10900}, // catalog, Nova card pressed (device 13.50 s), page opens (13.70 s)
-  {fromMs: 11800, toMs: 24500}, // cut the page-load wait: resume 0.3 s before products/1.json lands; rows; panel opens (17.0 s)
+  {fromMs: 9400, toMs: 11500}, // catalog, Nova card pressed (device 13.50 s = desktop 10.94), page opens (13.70 s)
+  {fromMs: 12000, toMs: 24500}, // cut the page-load wait: resume 0.3 s before products/1.json lands; rows; panel opens (17.0 s)
   {fromMs: 14000, toMs: 16800, shot: "v1-headers", deviceHoldMs: 20000}, // pickup: 21 headers; device held on the Nova page
   {fromMs: 30000, toMs: 33500}, // device back + scroll
   {fromMs: 35000, toMs: 36500}, // page-2 rows land
@@ -29,7 +29,7 @@ export const v1: VideoSpec = {
   durationInFrames: segmentsDuration(segments), // 957 frames = 31.9 s (+ 3.5 s end card); frames 0-75 show the whole UI before the first zoom
   rushScale: 2,
   desktopPt: {w: 1708, h: 1064},
-  deviceOffsetMs: -2957,
+  deviceOffsetMs: -2557, // measured -2957; device delayed 0.4 s so JSON rows land with the screen (user call)
   segments,
   zooms: [
     {fromFrame: 75, toFrame: 213, rect: {x: 800, y: 390, w: W, h: H}}, // list: method + request columns
