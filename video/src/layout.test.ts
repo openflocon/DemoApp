@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {captionAt, fullRect, layoutSegments, rushMsAt, segmentsDuration, zoomAt, type Rect} from "./layout";
+import {captionAt, fullRect, layoutSegments, rushMsAt, segmentShot, segmentsDuration, zoomAt, type Rect} from "./layout";
 import {v1} from "./videos/v1";
 import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
@@ -79,5 +79,18 @@ describe("segments", () => {
     const s = (v1.durationInFrames + 60) / 30;
     expect(s).toBeGreaterThanOrEqual(30);
     expect(s).toBeLessThanOrEqual(45);
+  });
+});
+
+describe("pickup segments", () => {
+  it("play another shot's desktop rush", () => {
+    expect(segmentShot({shot: "v1"}, {fromMs: 0, toMs: 1000})).toBe("v1");
+    expect(segmentShot({shot: "v1"}, {fromMs: 0, toMs: 1000, shot: "v1-headers", deviceHoldMs: 0})).toBe("v1-headers");
+  });
+  it("require a device hold", () => {
+    expect(() => layoutSegments([{fromMs: 0, toMs: 1000, shot: "v1-headers"}])).toThrow(/deviceHoldMs/);
+  });
+  it("v1 uses the headers pickup", () => {
+    expect(v1.segments!.some((s) => s.shot === "v1-headers")).toBe(true);
   });
 });

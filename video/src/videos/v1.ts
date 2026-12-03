@@ -1,17 +1,22 @@
 import {segmentsDuration, type Segment, type VideoSpec} from "../layout";
 
-// V1 "See what your app really sends" — take video/public/rushes/v1 (t0.json: windowPt 1708x1064, scale 2,
-// deviceOffsetMs -2984). Times below are desktop-rush ms; rects are desktop-rush pixels (pt x 2).
-// Device rush: catalog until 6.3 s, sync flash 7.4 s, Nova product page from 8.6 s (tap), back 29.2 s,
-// catalog scroll 30-32.9 s (then static; the rush ends at 35.8 s, hence the holds).
+// V1 "See what your app really sends" — main take video/public/rushes/v1 (t0.json: windowPt 1708x1064, scale 2,
+// deviceOffsetMs -2957) + desktop pickup rushes/v1-headers (Headers expanded). Times = desktop-rush ms; rects = rush px (pt x 2).
+// Main desktop beats: sync row 6.7 s, products/1.json 12.1 s, more rows to 14.1 s, row clicked -> panel 17.0 s,
+// panel nudged 25.8 s, page-2 rows 35.4-36.1 s, products/3 + recommendations/3 41.1-42.6 s, Filter typed 44.6 s.
+// Device (desktop = device - 2.957; scene changes on the 30 fps CFR device.mp4): catalog 11.43 s, Nova card pressed 13.50 s,
+// Nova page 13.70 s (image 14.2 s), back 33.93 s, scroll 34.6-35.7 s, flings to the top 37.03/38.20 s, Drift card pressed
+// 41.57 s, Drift page 42.50 s; the device rush ends at 44.9 s.
+// Pickup: Headers expanded ~12.5 s, scrolled to the 21 headers 13.7 s, static to 22 s.
 const segments: Segment[] = [
-  {fromMs: 4500, toMs: 5600, deviceHoldMs: 5000}, // catalog before the tap (scrcpy did not encode it after the flash)
-  {fromMs: 5600, toMs: 13700}, // tap Nova -> products/1.json (8.4 s), recommendations, images, products/N
-  {fromMs: 13900, toMs: 20100}, // click products/1.json row (14.5 s): detail panel, Response body
-  {fromMs: 23300, toMs: 26100}, // panel scrolled, Headers (21) expanded
-  {fromMs: 26100, toMs: 29500}, // device back + scroll
-  {fromMs: 29500, toMs: 33000, deviceHoldMs: 33500}, // page-2 rows land (30.5 s)
-  {fromMs: 37700, toMs: 44700, deviceHoldMs: 33500}, // Filter "recommendations" typed (38.5-39 s)
+  {fromMs: 9000, toMs: 10900}, // catalog, Nova card pressed (device 13.50 s), page opens (13.70 s)
+  {fromMs: 11800, toMs: 24500}, // cut the page-load wait: resume 0.3 s before products/1.json lands; rows; panel opens (17.0 s)
+  {fromMs: 14000, toMs: 18500, shot: "v1-headers", deviceHoldMs: 20000}, // pickup: 21 headers; device held on the Nova page
+  {fromMs: 30000, toMs: 33500}, // device back + scroll
+  {fromMs: 35000, toMs: 36500}, // page-2 rows land
+  {fromMs: 37800, toMs: 39300}, // Drift card pressed (device 41.57 s)
+  {fromMs: 40800, toMs: 43000, deviceHoldMs: 44000}, // products/3, recommendations/3 land; device on the Drift page
+  {fromMs: 44200, toMs: 50000, deviceHoldMs: 44000}, // Filter "recommendations" -> 2 rows
 ];
 
 // Max readable zoom (text >= 28 px): 1002 x 835 rush px. Key content kept out of the lower-right device inset.
@@ -21,27 +26,27 @@ const H = 835;
 export const v1: VideoSpec = {
   id: "v1",
   shot: "v1",
-  durationInFrames: segmentsDuration(segments), // 963 frames = 32.1 s (+ 2 s end card)
+  durationInFrames: segmentsDuration(segments), // 1008 frames = 33.6 s (+ 2 s end card)
   rushScale: 2,
   desktopPt: {w: 1708, h: 1064},
-  deviceOffsetMs: -2984,
+  deviceOffsetMs: -2957,
   segments,
   zooms: [
-    {fromFrame: 0, toFrame: 276, rect: {x: 800, y: 390, w: W, h: H}}, // list: method + request columns
-    {fromFrame: 294, toFrame: 370, rect: {x: 2400, y: 240, w: W, h: H}}, // panel header: GET, 200, 418ms, URL
-    {fromFrame: 370, toFrame: 462, rect: {x: 2420, y: 940, w: W, h: H}}, // "price": 129.9 ... seller Soniq Official
-    {fromFrame: 462, toFrame: 546, rect: {x: 2410, y: 1700, w: W, h: H}}, // Headers block
-    {fromFrame: 560, toFrame: 753, rect: {x: 800, y: 1120, w: W, h: H}}, // new rows (page-2, thumbs)
-    {fromFrame: 753, toFrame: 850, rect: {x: 524, y: 200, w: W, h: H}}, // Filter field "recommendations"
-    {fromFrame: 850, toFrame: 963, rect: {x: 910, y: 200, w: W, h: H}}, // filtered row recommendations/1.json
+    {fromFrame: 0, toFrame: 213, rect: {x: 800, y: 390, w: W, h: H}}, // list: method + request columns
+    {fromFrame: 222, toFrame: 300, rect: {x: 2400, y: 240, w: W, h: H}}, // panel header: GET, 200, 261ms, URL
+    {fromFrame: 300, toFrame: 438, rect: {x: 2420, y: 940, w: W, h: H}}, // "price": 129.9 ... seller "Soniq Official"
+    {fromFrame: 438, toFrame: 573, rect: {x: 2410, y: 1210, w: W, h: H}}, // pickup: Headers 21 + rows (cache-control, content-type...)
+    {fromFrame: 580, toFrame: 834, rect: {x: 800, y: 1120, w: W, h: H}}, // new rows: page-2, products/3, recommendations/3
+    {fromFrame: 834, toFrame: 921, rect: {x: 524, y: 200, w: W, h: H}}, // Filter field "recommendations"
+    {fromFrame: 921, toFrame: 1008, rect: {x: 910, y: 200, w: W, h: H}}, // recommendations/1.json + /3.json
   ],
   captions: [
-    {fromFrame: 0, toFrame: 150, text: "Tap in the app. The call shows up."},
-    {fromFrame: 150, toFrame: 276, text: "Every request, live. No proxy, no cert."},
-    {fromFrame: 276, toFrame: 370, text: "Status, timing, full URL."},
-    {fromFrame: 370, toFrame: 462, text: "The exact JSON your app parsed."},
-    {fromFrame: 462, toFrame: 546, text: "Headers too, both ways."},
-    {fromFrame: 546, toFrame: 753, text: "Scroll around. Watch it fill up."},
-    {fromFrame: 753, toFrame: 963, text: "Filter down to what matters."},
+    {fromFrame: 0, toFrame: 105, text: "Tap in the app. The call shows up."},
+    {fromFrame: 105, toFrame: 213, text: "Every request, live. No proxy, no cert."},
+    {fromFrame: 213, toFrame: 300, text: "Status, timing, full URL."},
+    {fromFrame: 300, toFrame: 438, text: "The exact JSON your app parsed."},
+    {fromFrame: 438, toFrame: 573, text: "Headers too, both ways."},
+    {fromFrame: 573, toFrame: 834, text: "Scroll around. Watch it fill up."},
+    {fromFrame: 834, toFrame: 1008, text: "Filter down to what matters."},
   ],
 };

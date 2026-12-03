@@ -74,7 +74,7 @@ Render: `cd video && npx remotion render v1-4x5 out/v1-4x5.mp4`. Tests: `npx vit
 | Task | State |
 |---|---|
 | 0–6 | Done: prerequisites, API (live on Pages), app, capture scripts, storyboard, template, English UI, real photos |
-| 7 — V1 | First cut rendered (`5f80928`, not pushed). User asked for: visible taps, reliable Drift Air tap (filter showed one row), shorter tap→row wait, tighter headers zoom. Flow fix in progress → **re-shoot and re-edit needed** |
+| 7 — V1 | Re-shot (rushes `v1` + desktop pickup `v1-headers`) and re-edited: `out/v1-4x5.mp4` 35.6 s (33.6 s + 2 s end card), tap→row ≈0.7 s, Drift tap + 2 filtered rows, headers pickup zoom; stills in `video/out/stills/`. Not pushed. **Waiting for user validation** |
 | 8 — V2 | Not started (`flows/v2.sh` exists) |
 | 9 — V3 | Not started (`flows/v3.sh` terminal take, `flows/v3-flocon.sh`) |
 | 10 — Delivery | 16:9 renders, README, push, GitHub release `videos-v1` with final MP4s **after user OK** |

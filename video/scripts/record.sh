@@ -7,7 +7,7 @@
 # Writes video/public/rushes/<shot>/{desktop.mov,device.mp4,t0.json}.
 #  - desktop.mov : ONLY the chosen window (screencapture -v -o -l<windowID>: that window alone, even if
 #                  other apps overlap it; Retina = 2x pixels)
-#  - device.mp4  : scrcpy --no-window --no-audio --record
+#  - device.mp4  : scrcpy --no-window --no-audio --record, converted to 30 fps CFR (original kept as device-vfr.mp4)
 #  - t0.json     : {desktopStartMs, deviceStartMs, rect, windowPt:{w,h}, scale}  (epoch ms; points; px/pt)
 # Ctrl-C / kill / flow failure all end in cleanup (files finalized, background processes stopped).
 set -u
@@ -37,6 +37,13 @@ cleanup() {
   [[ -n "$SCAP" ]] && wait $SCAP 2>/dev/null
   [[ -n "$SCRCPY" ]] && wait $SCRCPY 2>/dev/null
   rm -f "$OUT/scrcpy.log" "$OUT/stop"
+  # scrcpy writes variable frame rate (only changed frames); Remotion seeks it inaccurately (~1 s off on static stretches).
+  # Keep the original as device-vfr.mp4 and give the template a 30 fps CFR copy (same timestamps).
+  if [[ -s "$OUT/device.mp4" ]]; then
+    mv "$OUT/device.mp4" "$OUT/device-vfr.mp4"
+    ffmpeg -v error -y -i "$OUT/device-vfr.mp4" -vf fps=30 -fps_mode cfr -c:v libx264 -crf 16 -preset fast -pix_fmt yuv420p "$OUT/device.mp4" \
+      || mv "$OUT/device-vfr.mp4" "$OUT/device.mp4"
+  fi
   if [[ -s "$OUT/desktop.mov" && -s "$OUT/t0.json" ]]; then
     local pxw; pxw=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT/desktop.mov" 2>/dev/null)
     node -e '

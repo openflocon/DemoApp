@@ -1,7 +1,7 @@
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {loadFont} from "@remotion/google-fonts/Inter";
 import {EndCard, END_CARD_FRAMES} from "./EndCard";
-import {FPS, captionAt, fullRect, layoutSegments, zoomAt, type Rect, type VideoSpec} from "./layout";
+import {FPS, captionAt, fullRect, layoutSegments, segmentShot, zoomAt, type Rect, type VideoSpec} from "./layout";
 
 const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
 
@@ -91,12 +91,17 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
     </>
   );
 
-  // With segments: each cut maps desktop rush time to output frames; the device follows (rush - offset) or holds a frame.
+  // With segments: each cut maps desktop rush time (of spec.shot, or of a pickup shot) to output frames; the device follows (rush - offset) or holds a frame.
   const segmented = spec.segments
     ? layoutSegments(spec.segments).map((s) => (
         <Sequence key={s.startFrame} from={s.startFrame} durationInFrames={s.frames} layout="none">
           <div style={{position: "absolute", left: 0, top: 0, width: area.w, height: area.h, overflow: "hidden"}}>
-            <OffthreadVideo src={desktopSrc} trimBefore={s.rushFrame} muted style={desktopStyle} />
+            <OffthreadVideo
+              src={staticFile(`rushes/${segmentShot(spec, s)}/desktop.mov`)}
+              trimBefore={s.rushFrame}
+              muted
+              style={desktopStyle}
+            />
           </div>
           <div style={deviceStyle}>
             {s.deviceHoldMs !== undefined ? (

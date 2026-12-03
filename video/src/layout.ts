@@ -7,7 +7,16 @@ export type Caption = {fromFrame: number; toFrame: number; text: string};
  * A cut of the rushes: desktop rush time [fromMs, toMs[ played at 1x. Segments are played back to back.
  * The device rush follows (desktop time - deviceOffsetMs) unless deviceHoldMs freezes it on that device-rush time.
  */
-export type Segment = {fromMs: number; toMs: number; deviceHoldMs?: number};
+export type Segment = {
+  fromMs: number;
+  toMs: number;
+  deviceHoldMs?: number;
+  /** Desktop rush of another shot (pickup, same window size); its device rush is ignored, so set deviceHoldMs. */
+  shot?: string;
+};
+
+/** Shot whose desktop rush a segment plays. */
+export const segmentShot = (spec: Pick<VideoSpec, "shot">, seg: Segment): string => seg.shot ?? spec.shot;
 export type VideoSpec = {
   id: "v1" | "v2" | "v3";
   shot: string;
@@ -42,6 +51,8 @@ export const layoutSegments = (segments: Segment[]) => {
   return segments.map((s) => {
     const frames = msToFrames(s.toMs) - msToFrames(s.fromMs);
     if (frames <= 0) throw new Error(`empty segment ${s.fromMs}-${s.toMs}`);
+    if (s.shot !== undefined && s.deviceHoldMs === undefined)
+      throw new Error(`pickup segment ${s.shot} ${s.fromMs}-${s.toMs} needs deviceHoldMs (its device rush is not used)`);
     const out = {...s, startFrame: start, frames, rushFrame: msToFrames(s.fromMs)};
     start += frames;
     return out;
