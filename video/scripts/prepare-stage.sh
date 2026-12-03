@@ -25,4 +25,6 @@ bc -e command network -e mobile hide -e sims 0
 bc -e command notifications -e visible false
 bc -e command status -e volume hidden -e bluetooth hide -e location hide
 adb shell cmd uimode night no
+adb shell settings put system show_touches 1
+echo "emulator: show taps = $(adb shell settings get system show_touches | tr -d '\r') (1 = on)"
 echo "emulator: demo mode on (09:41), light theme"

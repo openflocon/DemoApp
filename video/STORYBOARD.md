@@ -42,7 +42,7 @@ Préparation (hors caméra) :
 2. Flocon Desktop : onglet Network, liste vidée (bouton corbeille), panneau de détail fermé.
 3. `adb shell am start -a android.intent.action.VIEW -d floconshop://catalog` ; attendre le chargement de `page-1.json`, puis vider à nouveau la liste réseau du desktop.
 
-Prise :
+Prise (« Afficher les appuis » activé sur l'émulateur par `prepare-stage.sh` et `flows/v1.sh`) :
 | t (s) | Action |
 |---|---|
 | 0.5 | Tap sur la carte « Nova ANC Headphones » (coordonnées à relever sur l'émulateur ; fallback : `floconshop://product/1`, mais un tap réel est préférable pour l'accroche). |
@@ -50,8 +50,9 @@ Prise :
 | 12.0 | Desktop : onglet Response, scroll jusqu'au body. |
 | 19.0 | Desktop : scroll jusqu'aux headers. |
 | 23.0 | `adb shell input keyevent KEYCODE_BACK`. |
-| 24.0–27.5 | 3 à 4 `adb shell input swipe 540 1800 540 600 300` (chargement de page-2 et page-3). |
-| 28.0 | Tap sur « Drift Air Earbuds » (ou `floconshop://product/3`). |
+| 23.4–26.0 | 4 `adb shell input swipe 540 1800 540 600 200` (chargement de page-2 et page-3). |
+| 26.5–28.0 | Retour en haut du catalogue (4 flings `swipe 540 700 540 2000 80`) : « Drift Air Earbuds » (produit 3) est sur le premier écran. |
+| 28.5 | Tap sur « Drift Air Earbuds » (coordonnées relevées avant la prise, valides une fois revenu en haut). |
 | 30.5 | Desktop : clic dans Filter, saisie de `recommendations`. |
 
 ---
