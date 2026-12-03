@@ -10,6 +10,13 @@ now() { print -r -- $EPOCHREALTIME; }
 sync_marker() {
   adb shell am start -a android.intent.action.VIEW -d floconshop://sync $PKG >/dev/null
   sleep 1.5   # request + flash (200 ms) + activity teardown
+  # teardown time varies: taps sent while SyncActivity still has focus are lost
+  local i
+  for i in {1..25}; do
+    adb shell dumpsys window | grep -q 'mCurrentFocus=.*demoshop.MainActivity' && break
+    sleep 0.2
+  done
+  sleep 1.0   # close transition still swallows input right after focus returns
   FLOW_T0=$(now)
   print "t=0.0 SYNC marker done, flow clock started"
 }
