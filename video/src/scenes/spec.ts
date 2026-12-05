@@ -23,13 +23,16 @@ export type SituationScene = {
 export type WindowScene = {kind: "window"; clips: WindowClip[]; camera: CameraKey[]; headlines: TimedText[]; phone?: true};
 /**
  * card = desktop crop (rush px), top; screen = phone snippet (`crop`, device px) or the whole phone (no `crop`), below.
+ * `layout: "side"`: card on the left, the whole phone on the right (`screen.crop` unused).
+ * `card.wide`: a crop with no text to read (an image preview), exempt from the readable-text rule.
  * Omitted `screen.shot` / `fromMs` = synced to the card. `highlight` in crop px, `circle` in device px.
  */
 export type ProofScene = {
   kind: "proof";
   frames: number;
   headline: string;
-  card: {shot: ShotId; fromMs: number; hold?: true; crop: Rect; highlight?: Rect};
+  layout?: "side";
+  card: {shot: ShotId; fromMs: number; hold?: true; crop: Rect; highlight?: Rect; wide?: true};
   screen: {shot?: ShotId; fromMs?: number; hold?: true; crop?: Rect; circle?: Rect};
   arrow?: true;
 };

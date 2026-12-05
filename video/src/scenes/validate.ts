@@ -2,7 +2,7 @@ import {fitRect, type Rect} from "./camera";
 import {DEVICE_RECT, SHOTS, fullRectOf, type ShotId} from "./shots";
 import {clipFrames, framesToMs, proofScreen, sceneFrames, type ScenesSpec} from "./spec";
 import {wordCount} from "./text";
-import {MIN_TEXT_PX, PROOF_CARD_W, RUSH_TEXT_PT, WINDOW_VIEWPORT, XRAY_CARD_W} from "./theme";
+import {MIN_TEXT_PX, PROOF_CARD_W, PROOF_SIDE_CARD_W, RUSH_TEXT_PT, WINDOW_VIEWPORT, XRAY_CARD_W} from "./theme";
 
 type Span = [number, number];
 
@@ -80,7 +80,7 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
         const {card} = scene;
         desktop("card", card.shot, span(card.fromMs, card.hold));
         if (shotOf(card.shot)) inside("card crop", card.crop, fullRectOf(card.shot));
-        readable("card", card.shot, PROOF_CARD_W / card.crop.w);
+        if (!card.wide) readable("card", card.shot, (scene.layout === "side" ? PROOF_SIDE_CARD_W : PROOF_CARD_W) / card.crop.w);
         if (card.highlight) inside("highlight", card.highlight, {x: 0, y: 0, w: card.crop.w, h: card.crop.h});
         const screen = proofScreen(scene);
         device("screen", screen.shot, span(screen.fromMs, screen.hold));

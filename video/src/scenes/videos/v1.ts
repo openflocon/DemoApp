@@ -21,7 +21,7 @@ export const v1: ScenesSpec = {
       kind: "situation",
       frames: 120,
       phone: {shot: "v1b", fromMs: 11900}, // the loaded page, then the scroll to "You may also like"
-      message: {author: "Alex · Backend", text: "Which endpoints feed the product page?", atFrame: 18},
+      message: {author: "Alex · Backend", text: "Which calls feed the product page?", atFrame: 18},
     },
     {
       kind: "xray",
@@ -64,12 +64,14 @@ export const v1: ScenesSpec = {
     },
     {
       kind: "proof",
-      frames: 105,
-      headline: "Images too.",
-      // images/1.jpg preview, the 600 px square at (2592, 960). No highlight / arrow: the highlight's tint turns the grey photo olive.
-      card: {shot: "v1b", fromMs: 38000, hold: true, crop: {x: 2457, y: 945, w: 869, h: 630}},
-      // the same photo on the phone, a strip as tall as fits under the card: the ear cups and their shadow
-      screen: {shot: PAGE.shot, fromMs: PAGE.atMs, hold: true, crop: {x: 0, y: 1150, w: 1080, h: 318}},
+      frames: 120,
+      headline: "*Images* too.",
+      layout: "side",
+      // the images/1.jpg preview (600 px square at 2592, 960) and a 15 px margin; no highlight, its tint turns the grey photo olive
+      card: {shot: "v1b", fromMs: 38000, hold: true, crop: {x: 2577, y: 945, w: 630, h: 630}, wide: true},
+      // the whole phone on the product page top, the photo circled
+      screen: {shot: PAGE.shot, fromMs: PAGE.atMs, hold: true, circle: {x: 60, y: 430, w: 1010, h: 1090}},
+      arrow: true,
     },
     {kind: "title", frames: 60, text: "No proxy. No certificate."},
     {kind: "end", frames: 105},

@@ -31,6 +31,22 @@ describe("validateSpec", () => {
   it("readability: a camera rect too wide to read", () =>
     expectOnly(spec(window("v3-flocon", 10000, 12000, [{frame: 30, rect: {x: 0, y: 0, w: 3000, h: 1800}}])), "readability"));
 
+  // a 500 px crop reads at 48.7 px on the stacked card (936 px) but at 25 px on the side card (480 px)
+  const proof = (layout?: "side", wide?: true): Scene => ({
+    kind: "proof",
+    frames: 90,
+    headline: "Images too.",
+    layout,
+    card: {shot: "v3-flocon", fromMs: 20000, hold: true, crop: {x: 2470, y: 1015, w: 500, h: 285}, wide},
+    screen: {shot: "v3-terminal", fromMs: 1000, hold: true},
+  });
+
+  it("readability: a side proof card too wide to read", () => expectOnly(spec(proof("side")), "readability"));
+
+  it("readability: a wide side proof card has no text to read", () => expect(validateSpec(spec(proof("side", true)))).toEqual([]));
+
+  it("readability: a stacked proof card reads at the full card width", () => expect(validateSpec(spec(proof()))).toEqual([]));
+
   it("bounds: a clip past the end of its rush", () => expectOnly(spec(window("v3-flocon", 10000, 99000)), "bounds"));
 
   it("flash: a device time inside the sync flash", () =>
