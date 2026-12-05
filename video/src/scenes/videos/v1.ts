@@ -16,12 +16,12 @@ const row = (i: number, x = 1368) => ({x, y: 503 + 72 * i, w: 520, h: 62});
 export const v1: ScenesSpec = {
   id: "v1",
   scenes: [
-    {kind: "title", frames: 54, text: "What's *behind* this screen?"},
+    {kind: "title", frames: 54, text: "Which *calls* does this screen make?"},
     {
       kind: "situation",
       frames: 120,
       phone: {shot: "v1b", fromMs: 11900}, // the loaded page, then the scroll to "You may also like"
-      message: {author: "Alex · Backend", text: "Which calls feed the product page?", atFrame: 18},
+      message: {author: "Alex · Backend", text: "Can you list the product page calls?", atFrame: 18},
     },
     {
       kind: "xray",
