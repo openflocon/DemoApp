@@ -3,6 +3,7 @@ import {sample} from "./sample";
 import {videoFrames, type Scene, type ScenesSpec} from "./spec";
 import {validateSpec} from "./validate";
 import {v1} from "./videos/v1";
+import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
 
 const END: Scene = {kind: "end", frames: 105};
@@ -25,6 +26,8 @@ describe("validateSpec", () => {
   it("accepts the sample", () => expect(validateSpec(sample)).toEqual([]));
 
   it("accepts v1", () => expect(validateSpec(v1)).toEqual([]));
+
+  it("accepts v2", () => expect(validateSpec(v2)).toEqual([]));
 
   it("accepts v3", () => expect(validateSpec(v3)).toEqual([]));
 

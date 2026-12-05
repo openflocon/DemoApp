@@ -7,6 +7,7 @@ import {v3} from "./videos/v3";
 import {ScenesVideo} from "./scenes/ScenesVideo";
 import {sample} from "./scenes/sample";
 import {v1 as v1Scenes} from "./scenes/videos/v1";
+import {v2 as v2Scenes} from "./scenes/videos/v2";
 import {v3 as v3Scenes} from "./scenes/videos/v3";
 import {videoFrames, type ScenesSpec} from "./scenes/spec";
 import {FPS as SCENES_FPS, FRAME} from "./scenes/theme";
@@ -14,7 +15,7 @@ import {FPS as SCENES_FPS, FRAME} from "./scenes/theme";
 const formats: Format[] = ["4x5", "16x9"];
 
 /** Scene-template cuts, registered as `<id>-scenes`. */
-const SCENE_SPECS: ScenesSpec[] = [v1Scenes, v3Scenes];
+const SCENE_SPECS: ScenesSpec[] = [v1Scenes, v2Scenes, v3Scenes];
 
 export const Root: React.FC = () => (
   <>

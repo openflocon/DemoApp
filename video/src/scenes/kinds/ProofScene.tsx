@@ -29,6 +29,7 @@ export const ProofScene: React.FC<{scene: Spec}> = ({scene}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = (from: number): React.CSSProperties => {
+    if (scene.continues) return {};
     const s = spring({frame: frame - from, fps, durationInFrames: 20, config: {damping: 200}});
     return {opacity: s, transform: `translateY(${(1 - s) * 40}px)`};
   };

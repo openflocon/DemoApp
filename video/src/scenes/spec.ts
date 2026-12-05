@@ -26,12 +26,14 @@ export type WindowScene = {kind: "window"; clips: WindowClip[]; camera: CameraKe
  * `layout: "side"`: card on the left, the whole phone on the right (`screen.crop` unused).
  * `card.wide`: a crop with no text to read (an image preview), exempt from the readable-text rule.
  * Omitted `screen.shot` / `fromMs` = synced to the card. `highlight` in crop px, `circle` in device px.
+ * `continues`: same layout as the proof before it, later in the rush: no entrance, so the cross-fade reads as a time cut.
  */
 export type ProofScene = {
   kind: "proof";
   frames: number;
   headline: string;
   layout?: "side";
+  continues?: true;
   card: {shot: ShotId; fromMs: number; hold?: true; crop: Rect; highlight?: Rect; wide?: true};
   screen: {shot?: ShotId; fromMs?: number; hold?: true; crop?: Rect; circle?: Rect};
   arrow?: true;
