@@ -15,8 +15,12 @@ export type Shot = {
   cleanFromMs?: number;
 };
 
+// v1b, v2-cart and v2: sync-check measures ~2 s too negative on these takes; offsets set by hand from causal events
+// (v1b: Nova tap → products/1.json row; v2-cart: + tap → qty cell, within Auto Update's 3 s poll).
 export const SHOTS: Partial<Record<ShotId, Shot>> = {
-  v2: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 62633, deviceMs: 51167, flashMs: [5967, 7533]},
+  v1b: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -600, desktopMs: 42417, deviceMs: 16067, flashMs: [7133, 8700]},
+  "v2-cart": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 45965, deviceMs: 23800, flashMs: [5767, 6600]},
+  v2:{pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 62633, deviceMs: 51167, flashMs: [5967, 7533]},
   "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [1267, 4133], cleanFromMs: 1850},
   "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [1700, 6967]},
 };
