@@ -73,13 +73,13 @@ Render: `cd video && npx remotion render v1-4x5 out/v1-4x5.mp4`. Tests: `npx vit
 - Flocon closes the open DB tabs when you leave the Database screen: reopen the table after coming back.
 - A macOS notification pop-up can block computer-use mid-take: turn on Do Not Disturb before shooting.
 
-## State (2026-12-03)
+## State (2026-12-05)
 
 | Task | State |
 |---|---|
 | 0–6 | Done: prerequisites, API (live on Pages), app, capture scripts, storyboard, template, English UI, real photos |
 | 7 — V1 | **Validated by the user.** Rushes `v1` + desktop pickup `v1-headers`; final cut `video/renders/v1-4x5.mp4` (35.6 s), zoom-outs on the scroll and filter shots. Known limit: the show-taps dot is not visible (adb taps last < 1 frame) |
-| 8 — V2 | Edited and rendered (`out/v2-4x5.mp4`, 31 s with end card), waiting for user validation. The V2 sync marker misfired (measured offset -2367 put the paywall change 1.8 s before the click): `deviceOffsetMs` set by hand to -320 (device reacts 0.23-0.33 s after the toggle). Beat "Change it in the app. It updates." dropped: qty 3 was set before `cart_items` was open, needs a pickup with the table open and Auto Update on. |
+| 8 — V2 | **Validated by the user.** Rush `v2`; final cut `video/renders/v2-4x5.mp4` (32.1 s with end card). The sync marker misfired (measured offset -2367 put the paywall change 1.8 s before the click): `deviceOffsetMs` set by hand to -320 (device reacts 0.27-0.33 s after the toggle). Beat "Change it in the app. It updates." dropped (qty changed before `cart_items` was open); the user accepted the cut without it |
 | 9 — V3 | Not started (`flows/v3.sh` terminal take, `flows/v3-flocon.sh`) |
 | 10 — Delivery | 16:9 renders, README, push, GitHub release `videos-v1` with final MP4s **after user OK** |
 
