@@ -4,7 +4,7 @@ import type {ScenesSpec} from "../spec";
 // v1b device: catalog to the Nova tap (9.8 s), product page loading 10.0 s, loaded 10.33 s, photo 10.73 s, scrolled to
 // "You may also like" 14.5–15.5 s, static after (rush ends 16.07 s).
 // v1b desktop: products/1.json row 8.76 s, recommendations/1.json + images/1.jpg 9.67 s, 7 more rows by 10.5 s;
-// detail open: products/1.json body ~18–24 s, recommendations/1.json ~26–31 s, images/1.jpg preview ~32–41 s.
+// detail open: products/1.json body ~18–24 s, recommendations/1.json ~26–31 s.
 // Rects: desktop in rush px (3416×2128), device in device px (1080×2400), proof highlights in crop px.
 const PAGE = {shot: "v1b", atMs: 13000} as const; // product page top: photo, title, €129.90, "Sold by Soniq Official"
 const SCROLLED = {shot: "v1b", atMs: 15900} as const; // scrolled: photo bottom, title · price · seller, "You may also like"
@@ -60,17 +60,6 @@ export const v1: ScenesSpec = {
       card: {shot: "v1b", fromMs: 27000, hold: true, crop: {x: 2450, y: 1033, w: 860, h: 362}, highlight: {x: 45, y: 80, w: 245, h: 242}},
       // "You may also like" and its three products
       screen: {shot: SCROLLED.shot, fromMs: SCROLLED.atMs, hold: true, crop: {x: 0, y: 1582, w: 1080, h: 640}, circle: {x: 20, y: 1588, w: 400, h: 60}},
-      arrow: true,
-    },
-    {
-      kind: "proof",
-      frames: 120,
-      headline: "*Images* too.",
-      layout: "side",
-      // the images/1.jpg preview (600 px square at 2592, 960) and a 15 px margin; no highlight, its tint turns the grey photo olive
-      card: {shot: "v1b", fromMs: 38000, hold: true, crop: {x: 2577, y: 945, w: 630, h: 630}, wide: true},
-      // the whole phone on the product page top, the photo circled
-      screen: {shot: PAGE.shot, fromMs: PAGE.atMs, hold: true, circle: {x: 60, y: 430, w: 1010, h: 1090}},
       arrow: true,
     },
     {kind: "title", frames: 60, text: "No proxy. No certificate."},
