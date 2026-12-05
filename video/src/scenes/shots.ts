@@ -9,7 +9,7 @@ export type Shot = {
   deviceOffsetMs: number;
   desktopMs: number;
   deviceMs: number;
-  /** Device rush white sync flash (ms, padded 100 ms each side): never shown. */
+  /** Whole sync interstitial of the device rush (blank screen + white flash; ms, padded 100 ms each side): never shown. */
   flashMs?: [number, number];
   /** Desktop rush is clean (no setup residue) from this time. */
   cleanFromMs?: number;
@@ -17,8 +17,8 @@ export type Shot = {
 
 export const SHOTS: Partial<Record<ShotId, Shot>> = {
   v2: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 62633, deviceMs: 51167, flashMs: [5967, 7533]},
-  "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [3600, 4133], cleanFromMs: 1850},
-  "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [6167, 6967]},
+  "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [1267, 4133], cleanFromMs: 1850},
+  "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [1700, 6967]},
 };
 
 /** Full desktop rush rect in pixels. */
