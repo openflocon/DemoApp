@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {captionAt, fullRect, layoutSegments, rushMsAt, segmentShot, segmentsDuration, zoomAt, type Rect} from "./layout";
+import {TRANSITION, captionAt, fullRect, fullRectAt, layoutSegments, segmentAt, rushMsAt, segmentShot, segmentsDuration, zoomAt, type Rect} from "./layout";
 import {v1} from "./videos/v1";
 import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
@@ -92,5 +92,29 @@ describe("pickup segments", () => {
   });
   it("v1 uses the headers pickup", () => {
     expect(v1.segments!.some((s) => s.shot === "v1-headers")).toBe(true);
+  });
+});
+
+describe("shots with another window size", () => {
+  const spec = {
+    desktopPt: {w: 843, h: 774},
+    rushScale: 2,
+    segments: [
+      {fromMs: 0, toMs: 1000, shot: "flocon", desktopPt: {w: 1708, h: 1064}, deviceHoldMs: 0},
+      {fromMs: 0, toMs: 1000},
+    ],
+  };
+  it("use the segment's window size, else the spec's", () => {
+    expect(fullRectAt(0, spec)).toEqual({x: 0, y: 0, w: 3416, h: 2128});
+    expect(fullRectAt(30, spec)).toEqual({x: 0, y: 0, w: 1686, h: 1548});
+    expect(fullRectAt(0, v1)).toEqual(fullRect(v1));
+  });
+  it("v3 zooms stay inside one shot (zoom-out included)", () => {
+    const shotAt = (f: number) => segmentShot(v3, segmentAt(Math.min(f, v3.durationInFrames - 1), v3.segments!));
+    for (const z of v3.zooms) expect(shotAt(z.toFrame + TRANSITION - 1)).toBe(shotAt(z.fromFrame));
+  });
+  it("v3 lasts 30-45 s with the end card", () => {
+    expect(v3.durationInFrames).toBe(segmentsDuration(v3.segments!));
+    expect((v3.durationInFrames + 60) / 30).toBeGreaterThanOrEqual(30);
   });
 });

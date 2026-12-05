@@ -12,8 +12,10 @@ export type Segment = {
   fromMs: number;
   toMs: number;
   deviceHoldMs?: number;
-  /** Desktop rush of another shot (pickup, same window size); its device rush is ignored, so set deviceHoldMs. */
+  /** Desktop rush of another shot (pickup); its device rush is ignored, so set deviceHoldMs. */
   shot?: string;
+  /** Window size of that shot's rush when it differs from spec.desktopPt (t0.json windowPt). */
+  desktopPt?: {w: number; h: number};
 };
 
 /** Shot whose desktop rush a segment plays. */
@@ -63,10 +65,21 @@ export const layoutSegments = (segments: Segment[]) => {
 export const segmentsDuration = (segments: Segment[]) =>
   layoutSegments(segments).reduce((n, s) => n + s.frames, 0);
 
+/** Segment shown at an output frame (the last one past the end). */
+export const segmentAt = (frame: number, segments: Segment[]) => {
+  const laid = layoutSegments(segments);
+  return laid.find((x) => frame >= x.startFrame && frame < x.startFrame + x.frames) ?? laid[laid.length - 1];
+};
+
+/** Full desktop rect at an output frame: the window size of the shot on screen. Zoom rects are in that shot's pixels. */
+export const fullRectAt = (frame: number, spec: Pick<VideoSpec, "desktopPt" | "rushScale" | "segments">): Rect => {
+  const pt = spec.segments ? segmentAt(frame, spec.segments).desktopPt : undefined;
+  return fullRect({desktopPt: pt ?? spec.desktopPt, rushScale: spec.rushScale});
+};
+
 /** Desktop rush time (ms) shown at an output frame. */
 export const rushMsAt = (frame: number, segments: Segment[]): number => {
-  const laid = layoutSegments(segments);
-  const s = laid.find((x) => frame >= x.startFrame && frame < x.startFrame + x.frames) ?? laid[laid.length - 1];
+  const s = segmentAt(frame, segments);
   return Math.round(((s.rushFrame + (frame - s.startFrame)) / FPS) * 1000);
 };
 export const TRANSITION = 15;

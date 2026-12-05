@@ -1,7 +1,7 @@
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {loadFont} from "@remotion/google-fonts/Inter";
 import {EndCard, END_CARD_FRAMES} from "./EndCard";
-import {FPS, captionAt, fullRect, layoutSegments, segmentShot, zoomAt, type Rect, type VideoSpec} from "./layout";
+import {FPS, captionAt, fullRectAt, layoutSegments, segmentShot, zoomAt, type Rect, type VideoSpec} from "./layout";
 
 const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
 
@@ -26,7 +26,7 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
   const is45 = format === "4x5";
   // Desktop area: top 1080x900 in 4:5; left 1440x900 (+ caption band below) in 16:9.
   const area = is45 ? {w: 1080, h: 900} : {w: 1440, h: 900};
-  const full: Rect = fullRect(spec);
+  const full: Rect = fullRectAt(frame, spec); // per segment: shots may differ in window size
   const r = zoomAt(frame, spec.zooms, full);
   const k = Math.min(area.w / r.w, area.h / r.h);
   const left = (area.w - r.w * k) / 2 - r.x * k;
