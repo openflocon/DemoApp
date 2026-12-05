@@ -31,12 +31,13 @@ export const v3: ScenesSpec = {
       kind: "window",
       clips: [
         {shot: "v3-terminal", fromMs: 1850, toMs: 7100}, // prompt sent, "Calling flocon 3 times…"
-        {shot: "v3-terminal", fromMs: 15400, toMs: 22100}, // "6 times", the answer lands (16.03 s = frame 177)
+        {shot: "v3-terminal", fromMs: 15400, toMs: 21250}, // "6 times", the answer lands (16.03 s = frame 177)
       ],
+      // Anchored on the text's left margin so lines run off the right edge. "price": null (x 1117–1297) and the URL's end
+      // (x 1445) can't share a readable rect with it: the proof scene shows them.
       camera: [
-        {frame: 66, rect: {x: 31, ...READABLE}}, // line starts: the prompt up to "caused", then the answer's first half
-        {frame: 218, rect: {x: 557, ...READABLE}}, // pan right: https://…/products/27.json, "price": null, €0.00
-        {frame: 316, rect: "full"}, // the whole answer
+        {frame: 66, rect: {x: 31, ...READABLE}}, // the prompt up to "caused", then "The call that caused the €0.00 is GET https://…", "Cause: … a null price"
+        {frame: 290, rect: "full"}, // the whole answer
       ],
       headlines: [
         {fromFrame: 0, text: "It digs through *Flocon* for you."},
@@ -54,6 +55,7 @@ export const v3: ScenesSpec = {
       arrow: true,
     },
     {kind: "title", frames: 66, text: "Not a UI bug.\nA *backend null*."},
+    {kind: "title", frames: 66, text: "Built-in *MCP server*.\nClaude Code\nplugin included."},
     {kind: "end", frames: 105},
   ],
 };
