@@ -1,6 +1,6 @@
 import {spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {XRayScene as Spec} from "../spec";
-import {COLORS, FRAME, XRAY_CARD_W} from "../theme";
+import {COLORS, FRAME, TRANSITION_FRAMES, XRAY_CARD_W} from "../theme";
 import {Background} from "../parts/Background";
 import {drawProgress} from "../parts/draw";
 import {Headline} from "../parts/Headline";
@@ -15,16 +15,19 @@ const PW = 400;
 const PHONE = {x: 40, y: TOP + (BOTTOM - TOP - phoneH(PW)) / 2, w: PW};
 const CARD_X = FRAME.w - 40 - XRAY_CARD_W;
 const GAP = 24;
+/** The first part lights up as the cross-fade in ends; the last one is held HOLD frames past its step. */
+const LEAD = TRANSITION_FRAMES;
+const HOLD = 30;
 
 /** Phone hero; its screen regions light up one by one, each linked by a line to a snippet card of the Flocon row behind it. */
 export const XRayScene: React.FC<{scene: Spec}> = ({scene}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const step = Math.floor(scene.frames / (scene.parts.length + 1));
+  const step = Math.floor((scene.frames - LEAD - HOLD) / scene.parts.length);
   const parts = scene.parts.map((p, i) => {
     const k = XRAY_CARD_W / p.card.crop.w;
     const region = onScreen(PHONE.x, PHONE.y, PHONE.w, p.region);
-    return {...p, i, k, region, h: p.card.crop.h * k, y: 0, at: (i + 1) * step};
+    return {...p, i, k, region, h: p.card.crop.h * k, y: 0, at: LEAD + i * step};
   });
   // cards beside their regions, top to bottom, without overlapping, kept on screen
   let bottom = -Infinity;

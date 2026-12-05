@@ -36,7 +36,7 @@ export type ProofScene = {
   screen: {shot?: ShotId; fromMs?: number; hold?: true; crop?: Rect; circle?: Rect};
   arrow?: true;
 };
-/** `region` in device px; one part revealed every `floor(frames / (parts.length + 1))` frames. */
+/** `region` in device px; parts revealed from frame 12, every `floor((frames − 42) / parts.length)` frames (the last held 30 more). */
 export type XRayScene = {
   kind: "xray";
   frames: number;

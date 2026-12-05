@@ -2,7 +2,7 @@ import type {ScenesSpec} from "../spec";
 
 // V1 "See what your app really sends": what is behind the Nova product page? Every part comes from a call, filmed live in Flocon.
 // v1b device: catalog to the Nova tap (9.8 s), product page loading 10.0 s, loaded 10.33 s, photo 10.73 s, scrolled to
-// "You may also like" 14.5–15.5 s, static after (rush ends 16.07 s).
+// "You may also like" 13.97–15.0 s, static after (rush ends 16.07 s).
 // v1b desktop: products/1.json row 8.76 s, recommendations/1.json + images/1.jpg 9.67 s, 7 more rows by 10.5 s;
 // detail open: products/1.json body ~18–24 s, recommendations/1.json ~26–31 s.
 // Rects: desktop in rush px (3416×2128), device in device px (1080×2400), proof highlights in crop px.
@@ -16,16 +16,16 @@ const row = (i: number, x = 1368) => ({x, y: 503 + 72 * i, w: 520, h: 62});
 export const v1: ScenesSpec = {
   id: "v1",
   scenes: [
-    {kind: "title", frames: 54, text: "Which *calls* does this screen make?"},
+    {kind: "title", frames: 45, text: "Which *calls* does this screen make?"},
     {
       kind: "situation",
-      frames: 120,
-      phone: {shot: "v1b", fromMs: 11900}, // the loaded page, then the scroll to "You may also like"
+      frames: 84,
+      phone: {shot: "v1b", fromMs: 11100}, // the loaded page, ending before the scroll (13.97 s)
       message: {author: "Alex · Backend", text: "Can you list the product page calls?", atFrame: 18},
     },
     {
       kind: "xray",
-      frames: 240, // a part every 2 s, the last one held 1 s
+      frames: 180, // a part every 1.5 s from frame 12
       headline: "Every part comes from a call.",
       phone: SCROLLED,
       parts: [
