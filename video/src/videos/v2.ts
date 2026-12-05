@@ -27,8 +27,8 @@ export const v2: VideoSpec = {
   deviceOffsetMs: -320,
   segments,
   zooms: [
-    {fromFrame: 186, toFrame: 262, rect: {x: 1224, y: 400, w: 1084, h: 903}, wide: true}, // query line (15 pt text, 30 px here) + Run Query
-    {fromFrame: 278, toFrame: 345, rect: {x: 1208, y: 760, w: W, h: H}}, // result rows: id, total, status
+    {fromFrame: 186, toFrame: 270, rect: {x: 1224, y: 400, w: 1084, h: 903}, wide: true}, // query line (15 pt text, 30 px here) + Run Query
+    {fromFrame: 270, toFrame: 345, rect: {x: 1208, y: 760, w: W, h: H}}, // result rows: id, total, status
     // 351-420: whole UI while Preferences opens
     {fromFrame: 420, toFrame: 696, rect: ROW}, // push in on isPremium: false -> true (594)
     {fromFrame: 696, toFrame: 858, rect: ROW}, // isPremium: true -> false (741)
