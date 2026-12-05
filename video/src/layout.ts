@@ -16,6 +16,8 @@ export type Segment = {
   shot?: string;
   /** Window size of that shot's rush when it differs from spec.desktopPt (t0.json windowPt). */
   desktopPt?: {w: number; h: number};
+  /** Title card: only this text, centered on the background (no rushes, no device); lasts toMs - fromMs. */
+  card?: string;
 };
 
 /** Shot whose desktop rush a segment plays. */
@@ -54,7 +56,7 @@ export const layoutSegments = (segments: Segment[]) => {
   return segments.map((s) => {
     const frames = msToFrames(s.toMs) - msToFrames(s.fromMs);
     if (frames <= 0) throw new Error(`empty segment ${s.fromMs}-${s.toMs}`);
-    if (s.shot !== undefined && s.deviceHoldMs === undefined)
+    if (s.shot !== undefined && s.deviceHoldMs === undefined && s.card === undefined)
       throw new Error(`pickup segment ${s.shot} ${s.fromMs}-${s.toMs} needs deviceHoldMs (its device rush is not used)`);
     const out = {...s, startFrame: start, frames, rushFrame: msToFrames(s.fromMs)};
     start += frames;

@@ -10,7 +10,8 @@ const HOLD = 1000;
 const FLOCON = {shot: "v3-flocon", desktopPt: {w: 1708, h: 1064}, deviceHoldMs: HOLD};
 const segments: Segment[] = [
   {fromMs: 9900, toMs: 13000, ...FLOCON}, // 0-93: 100+ calls, fast scroll
-  {fromMs: 2000, toMs: 7000, deviceHoldMs: HOLD}, // 93-243: banner + prompt, Claude starts calling flocon
+  {fromMs: 0, toMs: 1500, card: "Just ask Claude Code."}, // 93-138: title card
+  {fromMs: 2000, toMs: 7000, deviceHoldMs: HOLD}, // 138-288: banner + prompt, Claude starts calling flocon
   {fromMs: 9000, toMs: 12000, deviceHoldMs: HOLD}, // 243-333: "Calling flocon 5-6 times"
   {fromMs: 15600, toMs: 21000, deviceHoldMs: HOLD}, // 333-495: the answer lands (15.9 s)
   {fromMs: 13600, toMs: 20900, ...FLOCON}, // 495-714: Filter products/27, detail panel, JSON body
@@ -23,25 +24,24 @@ const H = 835;
 export const v3: VideoSpec = {
   id: "v3",
   shot: "v3-terminal",
-  durationInFrames: segmentsDuration(segments), // 909 frames = 30.3 s (+ end card)
+  durationInFrames: segmentsDuration(segments), // 954 frames = 31.8 s (+ end card)
   rushScale: 2,
   desktopPt: {w: 843, h: 774}, // terminal window; the Flocon segments carry their own size
   deviceOffsetMs: -1008, // t0.json desktopStartMs - deviceStartMs (unused: the device is held)
   segments,
   // A zoom must end >= TRANSITION frames before a cut to the other shot (rects are in that shot's pixels): layout.test.ts.
   zooms: [
-    {fromFrame: 243, toFrame: 372, rect: {x: 0, y: 130, w: W, h: H}}, // (93-243 whole terminal) prompt, "Calling flocon N times", answer start
-    {fromFrame: 372, toFrame: 480, rect: {x: 436, y: 420, w: W, h: H}}, // GET …/products/27.json + "price": null
-    {fromFrame: 625, toFrame: 699, rect: {x: 2410, y: 640, w: W, h: H}}, // Flocon JSON body: "title": "Aurora Lamp", "price": null
-    {fromFrame: 774, toFrame: 844, rect: {x: 0, y: 440, w: W, h: H}}, // Cause: the server returned a null price…
-    {fromFrame: 844, toFrame: 909, rect: {x: 684, y: 440, w: W, h: H}}, // …The error is in the API data, not in the network layer
+    {fromFrame: 288, toFrame: 417, rect: {x: 0, y: 130, w: W, h: H}}, // (138-288 whole terminal) prompt, "Calling flocon N times", answer start
+    {fromFrame: 417, toFrame: 525, rect: {x: 436, y: 420, w: W, h: H}}, // GET …/products/27.json + "price": null
+    {fromFrame: 670, toFrame: 744, rect: {x: 2410, y: 640, w: W, h: H}}, // Flocon JSON body: "title": "Aurora Lamp", "price": null
+    {fromFrame: 819, toFrame: 889, rect: {x: 0, y: 440, w: W, h: H}}, // Cause: the server returned a null price…
+    {fromFrame: 889, toFrame: 954, rect: {x: 684, y: 440, w: W, h: H}}, // …The error is in the API data, not in the network layer
   ],
   captions: [
     {fromFrame: 0, toFrame: 93, text: "100+ calls. Which one broke this price?"},
-    {fromFrame: 93, toFrame: 243, text: "Just ask Claude Code."},
-    {fromFrame: 243, toFrame: 333, text: "It digs through Flocon via MCP."},
-    {fromFrame: 333, toFrame: 495, text: "The exact call. The exact field."},
-    {fromFrame: 495, toFrame: 714, text: "Same call in Flocon. price: null."},
-    {fromFrame: 714, toFrame: 909, text: "Not a UI bug. A backend null."},
+    {fromFrame: 288, toFrame: 378, text: "It digs through Flocon via MCP."},
+    {fromFrame: 378, toFrame: 540, text: "The exact call. The exact field."},
+    {fromFrame: 540, toFrame: 759, text: "Same call in Flocon. price: null."},
+    {fromFrame: 759, toFrame: 954, text: "Not a UI bug. A backend null."},
   ],
 };

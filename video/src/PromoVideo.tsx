@@ -1,15 +1,33 @@
-import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from "remotion";
-import {loadFont} from "@remotion/google-fonts/Inter";
-import {EndCard, END_CARD_FRAMES} from "./EndCard";
-import {FPS, captionAt, fullRectAt, layoutSegments, segmentShot, zoomAt, type Rect, type VideoSpec} from "./layout";
+import {
+  AbsoluteFill,
+  OffthreadVideo,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import { loadFont } from "@remotion/google-fonts/Inter";
+import { EndCard, END_CARD_FRAMES } from "./EndCard";
+import {
+  FPS,
+  captionAt,
+  fullRectAt,
+  layoutSegments,
+  segmentShot,
+  zoomAt,
+  type Rect,
+  type VideoSpec,
+} from "./layout";
 
-const {fontFamily} = loadFont("normal", {weights: ["700"], subsets: ["latin"]});
+const { fontFamily } = loadFont("normal", {
+  weights: ["700"],
+  subsets: ["latin"],
+});
 
 export type Format = "4x5" | "16x9";
 
-export const DIMENSIONS: Record<Format, {width: number; height: number}> = {
-  "4x5": {width: 1080, height: 1350},
-  "16x9": {width: 1920, height: 1080},
+export const DIMENSIONS: Record<Format, { width: number; height: number }> = {
+  "4x5": { width: 1080, height: 1350 },
+  "16x9": { width: 1920, height: 1080 },
 };
 
 const DEVICE_W = 380;
@@ -18,14 +36,18 @@ const MARGIN = 30;
 /** Device playback rate for held segments: < 1 frame of drift over a 10 s hold. */
 const HOLD_RATE = 0.002;
 
-export const totalFrames = (spec: VideoSpec) => spec.durationInFrames + END_CARD_FRAMES;
+export const totalFrames = (spec: VideoSpec) =>
+  spec.durationInFrames + END_CARD_FRAMES;
 
-const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
+const Main: React.FC<{ spec: VideoSpec; format: Format }> = ({
+  spec,
+  format,
+}) => {
   const frame = useCurrentFrame();
-  const {width, height} = DIMENSIONS[format];
+  const { width, height } = DIMENSIONS[format];
   const is45 = format === "4x5";
   // Desktop area: top 1080x900 in 4:5; left 1440x900 (+ caption band below) in 16:9.
-  const area = is45 ? {w: 1080, h: 900} : {w: 1440, h: 900};
+  const area = is45 ? { w: 1080, h: 900 } : { w: 1440, h: 900 };
   const full: Rect = fullRectAt(frame, spec); // per segment: shots may differ in window size
   const r = zoomAt(frame, spec.zooms, full);
   const k = Math.min(area.w / r.w, area.h / r.h);
@@ -70,13 +92,33 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
 
   const deviceSrc = staticFile(`rushes/${spec.shot}/device.mp4`);
   const desktopSrc = staticFile(`rushes/${spec.shot}/desktop.mov`);
-  const desktopStyle: React.CSSProperties = {position: "absolute", left, top, width: full.w * k, height: full.h * k, maxWidth: "none"};
-  const deviceVideoStyle: React.CSSProperties = {width: "100%", height: "100%", objectFit: "cover"};
+  const desktopStyle: React.CSSProperties = {
+    position: "absolute",
+    left,
+    top,
+    width: full.w * k,
+    height: full.h * k,
+    maxWidth: "none",
+  };
+  const deviceVideoStyle: React.CSSProperties = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  };
 
   // Without segments: both rushes play from 0 (device shifted by deviceOffsetMs).
   const unsegmented = (
     <>
-      <div style={{position: "absolute", left: 0, top: 0, width: area.w, height: area.h, overflow: "hidden"}}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: area.w,
+          height: area.h,
+          overflow: "hidden",
+        }}
+      >
         <OffthreadVideo src={desktopSrc} muted style={desktopStyle} />
       </div>
       <div style={deviceStyle}>
@@ -85,7 +127,12 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
             <OffthreadVideo src={deviceSrc} muted style={deviceVideoStyle} />
           </Sequence>
         ) : (
-          <OffthreadVideo src={deviceSrc} trimBefore={-offsetFrames} muted style={deviceVideoStyle} />
+          <OffthreadVideo
+            src={deviceSrc}
+            trimBefore={-offsetFrames}
+            muted
+            style={deviceVideoStyle}
+          />
         )}
       </div>
     </>
@@ -94,42 +141,84 @@ const Main: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => {
   // With segments: each cut maps desktop rush time (of spec.shot, or of a pickup shot) to output frames; the device follows (rush - offset) or holds a frame.
   const segmented = spec.segments
     ? layoutSegments(spec.segments).map((s) => (
-        <Sequence key={s.startFrame} from={s.startFrame} durationInFrames={s.frames} layout="none">
-          <div style={{position: "absolute", left: 0, top: 0, width: area.w, height: area.h, overflow: "hidden"}}>
-            <OffthreadVideo
-              src={staticFile(`rushes/${segmentShot(spec, s)}/desktop.mov`)}
-              trimBefore={s.rushFrame}
-              muted
-              style={desktopStyle}
-            />
-          </div>
-          <div style={deviceStyle}>
-            {s.deviceHoldMs !== undefined ? (
-              // Hold: start at the held device time and (practically) do not advance.
-              <OffthreadVideo
-                src={deviceSrc}
-                trimBefore={Math.round((s.deviceHoldMs / 1000) * FPS)}
-                playbackRate={HOLD_RATE}
-                muted
-                style={deviceVideoStyle}
-              />
-            ) : (
-              <OffthreadVideo src={deviceSrc} trimBefore={Math.max(0, s.rushFrame - offsetFrames)} muted style={deviceVideoStyle} />
-            )}
-          </div>
+        <Sequence
+          key={s.startFrame}
+          from={s.startFrame}
+          durationInFrames={s.frames}
+          layout="none"
+        >
+          {s.card !== undefined ? (
+            <AbsoluteFill
+              style={{
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 80,
+                textAlign: "center",
+                color: "white",
+                fontFamily,
+                fontWeight: 700,
+                fontSize: 84,
+                lineHeight: 1.15,
+              }}
+            >
+              {s.card}
+            </AbsoluteFill>
+          ) : (
+            <>
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: area.w,
+                  height: area.h,
+                  overflow: "hidden",
+                }}
+              >
+                <OffthreadVideo
+                  src={staticFile(`rushes/${segmentShot(spec, s)}/desktop.mov`)}
+                  trimBefore={s.rushFrame}
+                  muted
+                  style={desktopStyle}
+                />
+              </div>
+              <div style={deviceStyle}>
+                {s.deviceHoldMs !== undefined ? (
+                  // Hold: start at the held device time and (practically) do not advance.
+                  <OffthreadVideo
+                    src={deviceSrc}
+                    trimBefore={Math.round((s.deviceHoldMs / 1000) * FPS)}
+                    playbackRate={HOLD_RATE}
+                    muted
+                    style={deviceVideoStyle}
+                  />
+                ) : (
+                  <OffthreadVideo
+                    src={deviceSrc}
+                    trimBefore={Math.max(0, s.rushFrame - offsetFrames)}
+                    muted
+                    style={deviceVideoStyle}
+                  />
+                )}
+              </div>
+            </>
+          )}
         </Sequence>
       ))
     : null;
 
   return (
-    <AbsoluteFill style={{backgroundColor: "#0f1115"}}>
+    <AbsoluteFill style={{ backgroundColor: "#0f1115" }}>
       {segmented ?? unsegmented}
       {caption && <div style={captionStyle}>{caption}</div>}
     </AbsoluteFill>
   );
 };
 
-export const PromoVideo: React.FC<{spec: VideoSpec; format: Format}> = ({spec, format}) => (
+export const PromoVideo: React.FC<{ spec: VideoSpec; format: Format }> = ({
+  spec,
+  format,
+}) => (
   <AbsoluteFill>
     <Sequence durationInFrames={spec.durationInFrames}>
       <Main spec={spec} format={format} />
