@@ -4,8 +4,15 @@ import {FPS} from "./layout";
 import {v1} from "./videos/v1";
 import {v2} from "./videos/v2";
 import {v3} from "./videos/v3";
+import {ScenesVideo} from "./scenes/ScenesVideo";
+import {sample} from "./scenes/sample";
+import {videoFrames, type ScenesSpec} from "./scenes/spec";
+import {FPS as SCENES_FPS, FRAME} from "./scenes/theme";
 
 const formats: Format[] = ["4x5", "16x9"];
+
+/** Scene-template cuts, registered as `<id>-scenes`. */
+const SCENE_SPECS: ScenesSpec[] = [];
 
 export const Root: React.FC = () => (
   <>
@@ -22,5 +29,8 @@ export const Root: React.FC = () => (
         />
       )),
     )}
+    {[...SCENE_SPECS.map((spec) => [`${spec.id}-scenes`, spec] as const), ["scenes-sample", sample] as const].map(([id, spec]) => (
+      <Composition key={id} id={id} component={ScenesVideo} durationInFrames={videoFrames(spec)} fps={SCENES_FPS} width={FRAME.w} height={FRAME.h} defaultProps={{spec}} />
+    ))}
   </>
 );

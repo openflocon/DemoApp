@@ -26,3 +26,6 @@ export const fullRectOf = (shot: ShotId): Rect => {
   const s = SHOTS[shot]!;
   return {x: 0, y: 0, w: s.pt.w * s.scale, h: s.pt.h * s.scale};
 };
+
+/** Every device rush is 1080×2400 px. */
+export const DEVICE_RECT: Rect = {x: 0, y: 0, w: 1080, h: 2400};
