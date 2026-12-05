@@ -19,7 +19,7 @@ const ROW = {x: 1220, y: 360, w: 984, h: 820}; // the 3 user_prefs rows, isPremi
 export const v2: VideoSpec = {
   id: "v2",
   shot: "v2",
-  durationInFrames: segmentsDuration(segments), // 858 frames = 28.6 s (+ 3.5 s end card); whole UI on frames 0-186 and 351-420
+  durationInFrames: segmentsDuration(segments), // 858 frames = 28.6 s (+ 3.5 s end card); whole UI on frames 0-186 and 345-465
   rushScale: 2,
   desktopPt: {w: 1708, h: 1064},
   // Measured -2367 puts the paywall change 1.8 s BEFORE each isPremium click (both flips agree within 0.1 s): the sync
@@ -29,8 +29,8 @@ export const v2: VideoSpec = {
   zooms: [
     {fromFrame: 186, toFrame: 270, rect: {x: 1224, y: 400, w: 1084, h: 903}, wide: true}, // query line (15 pt text, 30 px here) + Run Query
     {fromFrame: 270, toFrame: 345, rect: {x: 1208, y: 760, w: W, h: H}}, // result rows: id, total, status
-    // 351-420: whole UI while Preferences opens
-    {fromFrame: 420, toFrame: 696, rect: ROW}, // push in on isPremium: false -> true (594)
+    // 345-465: whole UI while Preferences opens (keys appear at 384)
+    {fromFrame: 465, toFrame: 696, rect: ROW}, // push in on isPremium: false -> true (594)
     {fromFrame: 696, toFrame: 858, rect: ROW}, // isPremium: true -> false (741)
   ],
   captions: [
