@@ -1,0 +1,28 @@
+import type {Rect} from "./camera";
+
+export type ShotId = "v1b" | "v2" | "v2-cart" | "v3-terminal" | "v3-flocon";
+export type Shot = {
+  /** Captured window size in points, and pixel density (t0.json windowPt, scale). */
+  pt: {w: number; h: number};
+  scale: number;
+  /** Device time = desktop time - deviceOffsetMs. */
+  deviceOffsetMs: number;
+  desktopMs: number;
+  deviceMs: number;
+  /** Device rush white sync flash (ms, padded 100 ms each side): never shown. */
+  flashMs?: [number, number];
+  /** Desktop rush is clean (no setup residue) from this time. */
+  cleanFromMs?: number;
+};
+
+export const SHOTS: Partial<Record<ShotId, Shot>> = {
+  v2: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 62633, deviceMs: 51167, flashMs: [5967, 7533]},
+  "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [3600, 4133], cleanFromMs: 1850},
+  "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [6167, 6967]},
+};
+
+/** Full desktop rush rect in pixels. */
+export const fullRectOf = (shot: ShotId): Rect => {
+  const s = SHOTS[shot]!;
+  return {x: 0, y: 0, w: s.pt.w * s.scale, h: s.pt.h * s.scale};
+};
