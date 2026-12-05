@@ -30,7 +30,7 @@ export const v3: VideoSpec = {
   segments,
   // A zoom must end >= TRANSITION frames before a cut to the other shot (rects are in that shot's pixels): layout.test.ts.
   zooms: [
-    {fromFrame: 168, toFrame: 372, rect: {x: 0, y: 130, w: W, h: H}}, // banner, prompt, "Calling flocon N times", answer start
+    {fromFrame: 243, toFrame: 372, rect: {x: 0, y: 130, w: W, h: H}}, // (93-243 whole terminal) prompt, "Calling flocon N times", answer start
     {fromFrame: 372, toFrame: 480, rect: {x: 436, y: 420, w: W, h: H}}, // GET …/products/27.json + "price": null
     {fromFrame: 625, toFrame: 699, rect: {x: 2410, y: 640, w: W, h: H}}, // Flocon JSON body: "title": "Aurora Lamp", "price": null
     {fromFrame: 774, toFrame: 844, rect: {x: 0, y: 440, w: W, h: H}}, // Cause: the server returned a null price…
