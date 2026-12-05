@@ -2,6 +2,7 @@ import {describe, expect, it} from "vitest";
 import {sample} from "./sample";
 import {videoFrames, type Scene, type ScenesSpec} from "./spec";
 import {validateSpec} from "./validate";
+import {v3} from "./videos/v3";
 
 const END: Scene = {kind: "end", frames: 105};
 const spec = (...scenes: Scene[]): ScenesSpec => ({id: "v3", scenes: [...scenes, END]});
@@ -21,6 +22,8 @@ const expectOnly = (s: ScenesSpec, rule: string) => {
 
 describe("validateSpec", () => {
   it("accepts the sample", () => expect(validateSpec(sample)).toEqual([]));
+
+  it("accepts v3", () => expect(validateSpec(v3)).toEqual([]));
 
   it("readability: a camera rect too wide to read", () =>
     expectOnly(spec(window("v3-flocon", 10000, 12000, [{frame: 30, rect: {x: 0, y: 0, w: 3000, h: 1800}}])), "readability"));
