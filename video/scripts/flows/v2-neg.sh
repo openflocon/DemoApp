@@ -9,6 +9,7 @@ adb shell settings put system show_touches 1
 resolve CATALOG text "Catalog"
 resolve CART text "Cart"
 resolve CHECKOUT text "Check out"
+resolve ACCOUNT text "Account"
 sync_marker
 cue 1.0 "DESKTOP: Database > shop.db > cart_items, then edit Volt 65W Charger qty 2 -> -2 (Enter)"
 volt_qty() { adb shell "run-as $PKG sqlite3 databases/shop.db 'SELECT qty FROM cart_items WHERE productId = 14'" | tr -d '\r'; }
@@ -22,6 +23,6 @@ print "t=$(elapsed) DEVICE: re-open the cart"; tap_at CATALOG; sleep 0.8; tap_at
 sleep 4.0
 print "t=$(elapsed) DEVICE: tap Check out"; tap_at CHECKOUT
 sleep 1.5
-print "t=$(elapsed) DESKTOP: open the orders table"
-sleep 6.0
+print "t=$(elapsed) DEVICE: open Account (My orders lists the new order first) / DESKTOP: open the orders table"; tap_at ACCOUNT
+sleep 7.0
 print "t=$(elapsed) END"
