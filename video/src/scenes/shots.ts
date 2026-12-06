@@ -20,7 +20,7 @@ export type Shot = {
 // 355 ms later at 10.33 s; recommendations/1.json row 9.67 s → heading 11.3 s;
 // v2-neg (re-take): "Row updated" toast 29.40 s desktop, the flow sees -2 in the DB, waits 2.5 s, re-opens the cart: -2 renders 33.2 s device;
 // same write → render chain as the first take (3.6 s) gives -320, sync-check -2000 minus its usual ~2.2 s overshoot gives +150: -100).
-export const SHOTS: Partial<Record<ShotId, Shot>> = {
+export const SHOTS: Record<ShotId, Shot> = {
   v1b: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1200, desktopMs: 42417, deviceMs: 16067, flashMs: [7133, 8700]},
   "v2-neg": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -100, desktopMs: 52825, deviceMs: 41167, flashMs: [11100, 12967]},
   "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [1267, 4133], cleanFromMs: 1850},
@@ -29,7 +29,7 @@ export const SHOTS: Partial<Record<ShotId, Shot>> = {
 
 /** Full desktop rush rect in pixels. */
 export const fullRectOf = (shot: ShotId): Rect => {
-  const s = SHOTS[shot]!;
+  const s = SHOTS[shot];
   return {x: 0, y: 0, w: s.pt.w * s.scale, h: s.pt.h * s.scale};
 };
 

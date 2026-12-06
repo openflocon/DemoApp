@@ -40,7 +40,7 @@ export const WindowScene: React.FC<{scene: Spec}> = ({scene}) => {
               {clip.phoneHold ? (
                 <RushFrame device shot={clip.phoneHold.shot} fromMs={clip.phoneHold.atMs} hold k={phoneK(PHONE.w)} />
               ) : (
-                <RushFrame device shot={clip.shot} fromMs={clip.fromMs - SHOTS[clip.shot]!.deviceOffsetMs} k={phoneK(PHONE.w)} />
+                <RushFrame device shot={clip.shot} fromMs={clip.fromMs - SHOTS[clip.shot].deviceOffsetMs} k={phoneK(PHONE.w)} />
               )}
             </Sequence>
           ))}

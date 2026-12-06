@@ -1,13 +1,8 @@
 import {Composition} from "remotion";
 import {ScenesVideo} from "./scenes/ScenesVideo";
-import {v1} from "./scenes/videos/v1";
-import {v2} from "./scenes/videos/v2";
-import {v3} from "./scenes/videos/v3";
-import {videoFrames, type ScenesSpec} from "./scenes/spec";
+import {SCENE_SPECS} from "./scenes/videos";
+import {videoFrames} from "./scenes/spec";
 import {FPS, FRAME} from "./scenes/theme";
-
-/** Scene-template cuts, registered as `<id>-scenes`. */
-const SCENE_SPECS: ScenesSpec[] = [v1, v2, v3];
 
 export const Root: React.FC = () => (
   <>

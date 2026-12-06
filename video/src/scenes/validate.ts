@@ -11,13 +11,13 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
   const errors: string[] = [];
   spec.scenes.forEach((scene, i) => {
     const err = (rule: string, msg: string) => errors.push(`${rule}: scene ${i} (${scene.kind}) ${msg}`);
-    const shotOf = (shot: ShotId) => SHOTS[shot] ?? void err("bounds", `${shot} is not in SHOTS`);
+    const shotOf = (shot: ShotId) => SHOTS[shot];
     const durMs = framesToMs(sceneFrames(scene));
     const span = (fromMs: number, hold?: boolean): Span => [fromMs, hold ? fromMs : fromMs + durMs];
 
     const readable = (what: string, shot: ShotId, k: number) => {
       const s = shotOf(shot);
-      const px = s ? k * RUSH_TEXT_PT * s.scale : MIN_TEXT_PX;
+      const px = k * RUSH_TEXT_PT * s.scale;
       if (px < MIN_TEXT_PX) err("readability", `${what}: rush text ${px.toFixed(1)} px < ${MIN_TEXT_PX} px`);
     };
     const inside = (what: string, r: Rect, area: Rect) => {
@@ -26,13 +26,11 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
     };
     const desktop = (what: string, shot: ShotId, [a, b]: Span) => {
       const s = shotOf(shot);
-      if (!s) return;
       if (a < 0 || b > s.desktopMs || a > b) err("bounds", `${what} ${a}–${b} ms outside the ${shot} desktop rush (0–${s.desktopMs} ms)`);
       if (s.cleanFromMs !== undefined && a < s.cleanFromMs) err("clean", `${what} starts at ${a} ms, before ${shot} is clean (${s.cleanFromMs} ms)`);
     };
     const device = (what: string, shot: ShotId, [a, b]: Span) => {
       const s = shotOf(shot);
-      if (!s) return;
       if (a < 0 || b > s.deviceMs || a > b) err("bounds", `${what} ${a}–${b} ms outside the ${shot} device rush (0–${s.deviceMs} ms)`);
       if (s.flashMs && a <= s.flashMs[1] && b >= s.flashMs[0]) err("flash", `${what} ${a}–${b} ms meets the ${shot} sync flash (${s.flashMs.join("–")} ms)`);
     };

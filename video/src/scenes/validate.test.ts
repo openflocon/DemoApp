@@ -1,11 +1,10 @@
 import {describe, expect, it} from "vitest";
 import {videoFrames, type Scene, type ScenesSpec} from "./spec";
 import {validateSpec} from "./validate";
-import {v1} from "./videos/v1";
-import {v2} from "./videos/v2";
-import {v3} from "./videos/v3";
+import {SCENE_SPECS} from "./videos";
+import {END_FRAMES, FPS} from "./theme";
 
-const END: Scene = {kind: "end", frames: 105};
+const END: Scene = {kind: "end", frames: END_FRAMES};
 const spec = (...scenes: Scene[]): ScenesSpec => ({id: "v3", scenes: [...scenes, END]});
 const window = (shot: "v3-flocon" | "v3-terminal", fromMs: number, toMs: number, camera: Extract<Scene, {kind: "window"}>["camera"] = []): Scene => ({
   kind: "window",
@@ -23,11 +22,10 @@ const expectOnly = (s: ScenesSpec, rule: string) => {
 
 describe("validateSpec", () => {
 
-  it("accepts v1", () => expect(validateSpec(v1)).toEqual([]));
+  it.each(SCENE_SPECS.map((s) => [s.id, s] as const))("accepts %s", (_, s) => expect(validateSpec(s)).toEqual([]));
 
-  it("accepts v2", () => expect(validateSpec(v2)).toEqual([]));
-
-  it("accepts v3", () => expect(validateSpec(v3)).toEqual([]));
+  it.each(SCENE_SPECS.map((s) => [s.id, s] as const))("%s is at most 35 s of content plus the end card", (_, s) =>
+    expect(videoFrames(s)).toBeLessThanOrEqual(35 * FPS + END_FRAMES));
 
   it("readability: a camera rect too wide to read", () =>
     expectOnly(spec(window("v3-flocon", 10000, 12000, [{frame: 30, rect: {x: 0, y: 0, w: 3000, h: 1800}}])), "readability"));

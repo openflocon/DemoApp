@@ -60,7 +60,7 @@ RECT=$(osascript -l JavaScript "$HERE/window-rect.js" rect "$OWNER")
 WID=$(osascript -l JavaScript "$HERE/window-rect.js" id "$OWNER")
 [[ -n "$RECT" && -n "$WID" ]] || { print -u2 "$OWNER window not found (is it open and visible?)"; exit 1; }
 WPT=${RECT#*,*,}; PTW=${WPT%,*}; PTH=${WPT#*,}
-[[ "$OWNER" == Flocon && "$WPT" != "1440,900" ]] && print -u2 "NOTE: $OWNER window is ${PTW}x${PTH} pt; set pt to this in the shot's SHOTS entry (video/src/scenes/shots.ts)."
+[[ "$OWNER" == Flocon ]] && print -u2 "NOTE: $OWNER window is ${PTW}x${PTH} pt; set pt to this in the shot's SHOTS entry (video/src/scenes/shots.ts)."
 print "capturing $OWNER window id=$WID rect=$RECT"
 
 ms() { printf '%d' $(( EPOCHREALTIME * 1000 )); }

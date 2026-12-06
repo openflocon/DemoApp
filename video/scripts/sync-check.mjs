@@ -4,9 +4,9 @@
 //                 black first, but that phase is not always encoded), searched only in the first SEARCH_S seconds
 //  - desktop.mov: first frame where the Flocon window changes (new `sync.json` row; Network tab, list emptied
 //                 before the take), (the FIRST change after 0.3 s, no later than 1.5 s after the device flash: the desktop must be idle with an emptied list before the take), via ffmpeg scene scores
-// deviceOffsetMs = desktopSync - deviceSync (ms), authoritative: the template starts the device video that
-// much later (negative = trim the device start). It is written to t0.json (epoch start times are NOT used:
-// they are not first-frame times).
+// deviceOffsetMs = desktopSync - deviceSync (ms), written to t0.json (epoch start times are NOT used:
+// they are not first-frame times). It is only a first estimate: on the v1b / v2-neg takes it came out ~1-2 s too
+// negative. Set `deviceOffsetMs` in SHOTS (src/scenes/shots.ts) by hand from a causal event (see the comments there).
 // Known bias: Flocon renders/captures the row ~FLOCON_LAG_MS after the flash (flash is fired when the response
 // lands); deviceOffsetMs includes it on purpose, so the tap-to-row delay in the final cut matches the footage.
 // Prints OK when both markers were detected, FAIL otherwise.
@@ -51,5 +51,6 @@ if (!flash || !change) {
 const deviceOffsetMs = Math.round((change.t - flash.t) * 1000);
 writeFileSync(t0Path, JSON.stringify({ ...t0, deviceOffsetMs }, null, 2) + '\n');
 console.log(`device flash at ${flash.t.toFixed(3)} s, desktop sync row at ${change.t.toFixed(3)} s`);
-console.log(`deviceOffsetMs = ${deviceOffsetMs} (written to t0.json; apply it in the video spec). Known Flocon render/capture lag included: ~${FLOCON_LAG_MS} ms`);
+console.log(`deviceOffsetMs = ${deviceOffsetMs} (written to t0.json). Known Flocon render/capture lag included: ~${FLOCON_LAG_MS} ms`);
+console.log('CAVEAT: this measure is often ~2 s too negative; set deviceOffsetMs in shots.ts by hand from a causal event, not from this value.');
 console.log('OK');

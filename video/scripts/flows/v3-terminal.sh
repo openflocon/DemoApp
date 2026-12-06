@@ -3,10 +3,10 @@
 # Prep: pm clear, launch, clear Flocon list, BROWSE_ALL (>=100 calls), open floconshop://product/27,
 #       Claude Code open in a clean Terminal window (large font, dark, ~80 cols, MCP Flocon connected).
 # Take 1 (terminal, runs until Claude's answer is complete, then press Enter):
-#   video/scripts/record.sh --window Terminal --stop enter v3-terminal video/scripts/flows/v3.sh
+#   video/scripts/record.sh --window Terminal --stop enter v3-terminal video/scripts/flows/v3-terminal.sh
 # Take 2 (Flocon, list scroll 0-3 s then products/27.json detail):
 #   video/scripts/record.sh v3-flocon video/scripts/flows/v3-flocon.sh
-# NOTE: the terminal rush has no sync row (device flash only); the device is static, so deviceOffsetMs = 0 is fine there.
+# NOTE: the terminal rush has no sync row (device flash only): sync-check.mjs can't set deviceOffsetMs; shots.ts uses -1008, set by hand.
 source "${0:A:h}/lib.sh"
 adb shell am start -a android.intent.action.VIEW -d floconshop://product/27 $PKG >/dev/null
 sleep 2

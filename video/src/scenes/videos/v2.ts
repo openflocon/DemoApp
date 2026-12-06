@@ -19,7 +19,7 @@ export const v2: ScenesSpec = {
     {
       kind: "situation",
       frames: 84,
-      phone: {shot: "v2-neg", fromMs: 14000}, // the cart, Total €128.80, no taps (flash ends 13.87 s)
+      phone: {shot: "v2-neg", fromMs: 14000}, // the cart, Total €128.80, no taps (flash 11.1–12.97 s)
       message: {author: "Sam · QA", text: "A customer sees a negative total. Can you reproduce?", atFrame: 18},
     },
     {

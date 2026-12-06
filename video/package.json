@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "test": "vitest run",
-    "placeholders": "mkdir -p public/rushes/placeholder && ffmpeg -y -f lavfi -i testsrc2=size=3416x2128:rate=30:duration=10 -pix_fmt yuv420p public/rushes/placeholder/desktop.mov && ffmpeg -y -f lavfi -i testsrc2=size=1080x2400:rate=30:duration=10 -pix_fmt yuv420p public/rushes/placeholder/device.mp4"
+    "test": "vitest run"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
