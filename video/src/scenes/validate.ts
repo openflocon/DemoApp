@@ -38,7 +38,7 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
     };
     const copy = (text: string) => {
       const n = wordCount(text);
-      if (n > 7) err("copy", `"${text}" has ${n} words (max 7)`);
+      if (n > 8) err("copy", `"${text}" has ${n} words (max 8)`);
       if ((text.match(/\*/g) ?? []).length % 2 === 1) err("copy", `"${text}" has an odd number of *`);
     };
 

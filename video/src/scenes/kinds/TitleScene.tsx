@@ -1,7 +1,7 @@
 import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {TitleScene as Spec} from "../spec";
 import {parseMarked} from "../text";
-import {COLORS, TRANSITION_FRAMES, serif} from "../theme";
+import {COLORS, TRANSITION_FRAMES, sans, serif} from "../theme";
 import {Background} from "../parts/Background";
 import {Scribble} from "../parts/Scribble";
 
@@ -16,10 +16,10 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
   const enter = spring({frame, fps, durationInFrames: 20, config: {damping: 200}});
   return (
     <Background>
-      <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+      <AbsoluteFill style={{alignItems: "center", justifyContent: scene.columns ? "flex-start" : "center", paddingTop: scene.columns ? 230 : 0}}>
         <div
           style={{
-            maxWidth: 880, textAlign: "center", fontFamily: serif, fontSize: 104, lineHeight: 1.05, color: COLORS.ink, textWrap: "balance", whiteSpace: "pre-line",
+            maxWidth: 880, textAlign: "center", fontFamily: serif, fontSize: scene.columns ? 92 : 104, lineHeight: 1.05, color: COLORS.ink, textWrap: "balance", whiteSpace: "pre-line",
             opacity: enter, transform: `translateY(${(1 - enter) * 24}px)`,
           }}
         >
@@ -34,6 +34,23 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
             ),
           )}
         </div>
+        {scene.columns && (
+          <div style={{display: "flex", gap: 70, marginTop: 110, fontFamily: sans, fontSize: 44, lineHeight: 1.5}}>
+            {scene.columns.map((col, c) => (
+              <div key={c} style={{width: 440}}>
+                {[col.heading, ...col.items].map((text, r) => {
+                  // the whole list is in by ~1 s (frame 30): a row every 5 frames from frame 8
+                  const p = spring({frame: frame - 8 - r * 5, fps, durationInFrames: 12, config: {damping: 200}});
+                  return (
+                    <div key={r} style={{color: r === 0 ? COLORS.accent : COLORS.ink, fontWeight: r === 0 ? 700 : 600, marginBottom: r === 0 ? 14 : 0, opacity: p, transform: `translateY(${(1 - p) * 16}px)`}}>
+                      {text}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        )}
       </AbsoluteFill>
     </Background>
   );

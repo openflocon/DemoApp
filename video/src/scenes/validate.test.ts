@@ -60,7 +60,13 @@ describe("validateSpec", () => {
 
   it("clean: a terminal clip before the clean launch", () => expectOnly(spec(window("v3-terminal", 0, 3000)), "clean"));
 
-  it("copy: a title of 8 words", () => expectOnly(spec({kind: "title", frames: 45, text: "One two three four five six seven eight"}), "copy"));
+  it("copy: a title of 9 words", () => expectOnly(spec({kind: "title", frames: 45, text: "One two three four five six seven eight nine"}), "copy"));
+
+  it("title with columns: accepted, headline rules still apply", () => {
+    const columns = [{heading: "Kotlin", items: ["SQLite"]}, {heading: "Swift", items: ["Core Data"]}];
+    expect(validateSpec(spec({kind: "title", frames: 75, text: "Read your *data*.", columns}))).toEqual([]);
+    expectOnly(spec({kind: "title", frames: 75, text: "Read your *data.", columns}), "copy");
+  });
 
   it("copy: an odd number of *", () => expectOnly(spec({kind: "title", frames: 45, text: "Which call broke *this price?"}), "copy"));
 
