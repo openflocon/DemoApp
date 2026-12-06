@@ -22,6 +22,7 @@ Read `docs/HANDOFF.md` first (context, preferences, state). Storyboard: `video/S
    `video/scripts/record.sh --stop file <shot> video/scripts/flows/<shot>.sh`
    (V3 terminal take: `--window Terminal` or `iTerm2`.)
 3. Read the flow's `cue` lines (seconds from the sync marker, ≈1.5 s after start): those are the desktop actions. Play them with one timed `computer_batch` (`wait` steps between clicks/scrolls/typing). Coordinates are screen points and depend on where the Flocon window sits: take a screenshot first and adjust.
+   Pitfalls: the user must be at the Mac (Remote Control can't approve full control; a locked screen blocks `app_*` clicks). In Flocon, a double-click is two `left_click` in one batch (`double_click` registers as two single clicks). Move the mouse off the content after each click (the capture records the cursor). Typing in a terminal is the user's job (computer use can't). Flows should poll for the desktop action their device beats depend on (see `flows/v2-neg.sh`). More in `docs/HANDOFF.md`.
 4. When the flow prints `END` and the last desktop beat is held ~2 s: `touch video/public/rushes/<shot>/stop`, then `release_full_control`.
 5. `node video/scripts/sync-check.mjs video/public/rushes/<shot>` — writes `deviceOffsetMs` into `t0.json`. Check its verdict.
 
@@ -36,11 +37,14 @@ Same for `device.mp4`. Look for: missed taps (`WARN: node not found` in the take
 
 ## 4. Edit and render
 
-- Spec: `video/src/videos/<shot>.ts` (`deviceOffsetMs`, `desktopPt`, `zooms`, `captions`, `segments`). Use `segments` to cut dead waits (e.g. tap → row appears); freeze the device inside a cut if needed.
-- Zoom rects: fill the frame with the useful part; keep key content out of the lower-right corner (device inset in 4:5).
-- `cd video && npx vitest run && npx remotion render <shot>-4x5 out/<shot>-4x5.mp4`
-- Extract stills at the key beats and look at them before sending the MP4 to the user.
+Scene template (`video/src/scenes/`); the old template (`PromoVideo.tsx`, `src/videos/*`, `<shot>-4x5` compositions) is legacy, don't use it.
+
+- Spec: a `ScenesSpec` in `video/src/scenes/videos/<v>.ts` (v1, v2, v3), a list of scenes of kind `title` (optional `columns`), `situation`, `window`, `proof`, `xray`, `end`. Types in `src/scenes/spec.ts`; headline cap 8 words.
+- Rush entry in the `SHOTS` registry (`src/scenes/shots.ts`): `pt`, `scale`, `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`. Set `deviceOffsetMs` by hand if `sync-check.mjs` is ~2 s too negative: pick a causal event (cause on one rush, effect on the other) and write the reasoning in the `shots.ts` comment.
+- Composition `<v>-scenes` in `src/Root.tsx`.
+- `cd video && npx vitest run` (includes `validateSpec` = `[]`), then `npx remotion render <v>-scenes out/<v>-scenes.mp4`.
+- Extract a still at every scene and look at them before sending the MP4 to the user.
 
 ## 5. Commit
 
-Once the user approves, copy the render to `video/renders/<shot>-4x5.mp4` (versioned). Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md` and the ledger. **Ask before pushing or releasing.**
+Once the user approves, copy the render to `video/renders/<v>-4x5.mp4` (versioned). Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md` and the ledger. **Ask before pushing or releasing.**
