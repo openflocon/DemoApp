@@ -67,6 +67,8 @@ Transitions between scenes: short cross-fade or slide (10–15 frames), never a 
 
 Times are targets; the edit adapts to the real footage. "rush" = `DemoApp/video/public/rushes/<shot>`.
 
+**Pivot (user note 2026-12-06):** between the problem and the solution, every cut says "Just use *Flocon*." (V3: "Just use *Flocon* + *Claude Code*.") with the Flocon app icon above it and the mobile SDKs under it (Android · iOS · Flutter; no KMP, no install code), then shows the Flocon screen the solution uses (V1 Network, V2 Database).
+
 ### V1 — "See what your app really sends"
 
 Idea (the user's): **what is behind what the screen shows?** Every part of a screen comes from a web service: show which one, and what it returned. Re-shooting is fine.
@@ -75,12 +77,14 @@ Idea (the user's): **what is behind what the screen shows?** Every part of a scr
 |---|---|---|---|---|---|
 | 1 | 1.5 | title | — | "Which *calls* does this screen make?" (circle on "calls") | — |
 | 2 | 2.8 | situation | Phone hero on the loaded Nova product page (photo, title, price, "Sold by Soniq Official"). Teammate message: "Alex · Backend — Can you list the product page calls?" | — | `v1b` device |
-| 3 | 6 | x-ray | The phone screen (scrolled to "You may also like") splits into its parts; each is highlighted in turn and linked to the call behind it (snippet card of the real Flocon row): photo ← `images/1.jpg`, title · price · seller ← `products/1.json`, "You may also like" ← `recommendations/1.json`. | "Every part comes from a call." | `v1b` (rows) + device frame |
-| 4 | 5.5 | window | Flocon window card, small phone in front: tap Nova, the rows land live; push-in on the Request column. | "Live, as you tap." | `v1b` |
-| 5 | 5 | proof | `products/1.json` body (`"price": 129.9` highlighted) above the phone snippet (title, €129.90, "Sold by Soniq Official", circled), arrow. | "Exactly what came back." | `v1b` (detail open) |
-| 6 | 4 | proof | `recommendations/1.json` body (`"productIds": [8, 15, 22, 29]` highlighted) above the "You may also like" row, arrow. | "*Recommendations* too." | `v1b` |
-| 7 | 2 | title | — | "No proxy. No certificate." | — |
-| 8 | 3.5 | end | | | |
+| 3 | 2.5 | title + icon + sub | Flocon app icon above the headline | "Just use *Flocon*." (circle), under it "Mobile SDKs: Android · iOS · Flutter" | — |
+| 4 | 3.5 | window | The whole Flocon window on the Network screen, every row landed (overview). | "Open *Network*." | `v1b` |
+| 5 | 6 | x-ray | The phone screen (scrolled to "You may also like") splits into its parts; each is highlighted in turn and linked to the call behind it (snippet card of the real Flocon row): photo ← `images/1.jpg`, title · price · seller ← `products/1.json`, "You may also like" ← `recommendations/1.json`. | "Every part comes from a call." | `v1b` (rows) + device frame |
+| 6 | 5.5 | window | Flocon window card, small phone in front: tap Nova, the rows land live; push-in on the Request column. | "Live, as you tap." | `v1b` |
+| 7 | 5 | proof | `products/1.json` body (`"price": 129.9` highlighted) above the phone snippet (title, €129.90, "Sold by Soniq Official", circled), arrow. | "Exactly what came back." | `v1b` (detail open) |
+| 8 | 4 | proof | `recommendations/1.json` body (`"productIds": [8, 15, 22, 29]` highlighted) above the "You may also like" row, arrow. | "*Recommendations* too." | `v1b` |
+| 9 | 2 | title | — | "No proxy. No certificate." | — |
+| 10 | 3.5 | end | | | |
 
 The V1 cut dropped an "Images too." proof (`images/1.jpg` preview): the photo is only one of the x-ray rows.
 
@@ -94,12 +98,13 @@ Situation: a customer sees a negative total in their cart. The +/− buttons nev
 |---|---|---|---|---|
 | 1 | title | — | "A weird state. How do you *reproduce* it?" (circle on "reproduce") | — |
 | 2 | situation | Phone on the cart (normal, positive total). QA message: "A customer sees a negative total. Can you reproduce?" | — | `v2-neg` device |
-| 3 | title + lists | Two columns of the app storages Flocon reads and edits. Kotlin: SQLite · SharedPreferences · DataStore. Swift: Core Data · UserDefaults · Keychain (Keychain is read-only by default: the headline holds for the list as a whole). | "Read and edit your app's *data*." | — |
-| 4 | window | Flocon Database, `shop.db` → `cart_items`; push-in on the `qty` column, then `qty` of Volt 65W Charger edited 2 → -2 (cell edit). One scene, two headlines. | "Straight into the *database*." then "Edit a cell. *-2.*" | `v2-neg` desktop |
-| 5 | proof | Flocon `qty` -2 ↔ the phone, cart re-opened (Catalog → Cart: Room doesn't see Flocon's separate SQLite connection): "-2" on the row and "Total €-10.80" circled; ends just before the Check out tap. | "Reproduced. *In 10 seconds.*" | `v2-neg` |
-| 6 | proof | Flocon `orders` total -10.799999999999997 (the real stored double) ↔ the phone on Account, "My orders": ord-3945 · €-10.80 circled. | "Reproduce every *state*." | `v2-neg` |
-| 7 | title | — | "No rebuild. No adb shell." | — |
-| 8 | end | | | |
+| 3 | title + icon + sub | Flocon app icon above the headline | "Just use *Flocon*." (circle), under it "Mobile SDKs: Android · iOS · Flutter" | — |
+| 4 | title + lists | Two columns of the app storages Flocon reads and edits. Kotlin: SQLite · SharedPreferences · DataStore. Swift: Core Data · UserDefaults · Keychain (Keychain is read-only by default: the headline holds for the list as a whole). | "Read and edit your app's *data*." | — |
+| 5 | window | Flocon Database screen held wide (~4 s: `shop.db` expands, `cart_items` opens, its rows land), then push-in on the `qty` column, then `qty` of Volt 65W Charger edited 2 → -2 (cell edit). One scene, two headlines. | "Straight into the *database*." then "Edit a cell. *-2.*" | `v2-neg` desktop |
+| 6 | proof | Flocon `qty` -2 ↔ the phone, cart re-opened (Catalog → Cart: Room doesn't see Flocon's separate SQLite connection): "-2" on the row and "Total €-10.80" circled; ends just before the Check out tap. | "Reproduced. *In 10 seconds.*" | `v2-neg` |
+| 7 | proof | Flocon `orders` total -10.799999999999997 (the real stored double) ↔ the phone on Account, "My orders": ord-3945 · €-10.80 circled. | "Reproduce every *state*." | `v2-neg` |
+| 8 | title | — | "No rebuild. No adb shell." | — |
+| 9 | end | | | |
 
 User notes 2026-12-06 on the first cut: new intro and window headlines (picked from proposals), a storage-list screen before Flocon, "Reproduce every state." instead of "And it reaches your orders.". The phone shows Account after checkout (re-take), the check-out wide shot was dropped; 23.8 s before these notes.
 
@@ -114,11 +119,11 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 | 1 | 1.8 | title | — | "Which call broke\n*this price*?" (circle) | — |
 | 2 | 4 | situation | Phone on Aurora Lamp, €0.00 circled. QA message: "Aurora Lamp shows €0.00 in prod 😬 Can you check?" | — | `v3-terminal` device (held frame) |
 | 3 | 3.3 | window | Flocon list, then a fast scroll through 100+ calls. | "*100+ calls.* Good luck." | `v3-flocon` 9.4–12.7 s |
-| 4 | 1.8 | title | — | "Just ask *Claude Code*." | — |
+| 4 | 2.5 | title + icon + sub | Flocon app icon above the headline | "Just use *Flocon*\n+ *Claude Code*." (circles), under it "Mobile SDKs: Android · iOS · Flutter" | — |
 | 5 | 11 | window (terminal) | Claude Code card: the prompt, "Calling flocon N times…", then the answer landing. The camera sits on the text's left margin (the prompt, "The call that caused the €0.00 is GET …", "Cause: … a null price"), then pulls back to the whole answer (an overview, exempt from the readability rule). | "It digs through *Flocon* for you." then "The exact call. *The exact field.*" | `v3-terminal` (clean launch only) |
 | 6 | 5 | proof | Snippet of the Flocon JSON (`"price": null` highlighted) + snippet of the phone (€0.00 circled), arrow. | "€0.00 on screen. *null* in the API." | `v3-flocon` 20 s + `v3-terminal` device frame |
 | 7 | 2.2 | title | — | "Not a UI bug.\nA *backend null*." | — |
-| 8 | 2.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
+| 8 | 3.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
 | 9 | 3.5 | end | | | |
 
 ## Shooting needed

@@ -39,7 +39,7 @@ Same for `device.mp4`. Look for: missed taps (`WARN: node not found` in the take
 
 Scene template (`video/src/scenes/`).
 
-- Spec: a `ScenesSpec` in `video/src/scenes/videos/<v>.ts` (v1, v2, v3), a list of scenes of kind `title` (optional `columns`), `situation`, `window`, `proof`, `xray`, `end`. Types in `src/scenes/spec.ts`; headline cap 8 words.
+- Spec: a `ScenesSpec` in `video/src/scenes/videos/<v>.ts` (v1, v2, v3), a list of scenes of kind `title` (optional `sub`, `columns`), `situation`, `window`, `proof`, `xray`, `end`. Types in `src/scenes/spec.ts`; headline cap 8 words.
 - Rush entry in the `SHOTS` registry (`src/scenes/shots.ts`): `pt`, `scale`, `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`, `cleanFromMs`. Measure `desktopMs`/`deviceMs` with `ffprobe` (durations); `flashMs` is the whole sync interstitial of the device rush (blank screen + white flash): find it with `ffmpeg -i device.mp4 -vf signalstats,metadata=print` (YAVG jumps) and pad 100 ms each side. Set `deviceOffsetMs` by hand if `sync-check.mjs` is ~2 s too negative: pick a causal event (cause on one rush, effect on the other) and write the reasoning in the `shots.ts` comment.
 - Composition `<v>-scenes` in `src/Root.tsx`.
 - `cd video && npx vitest run` (includes `validateSpec` = `[]`), then `npx remotion render <v>-scenes out/<v>-scenes.mp4`.

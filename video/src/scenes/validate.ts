@@ -43,6 +43,7 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
     switch (scene.kind) {
       case "title":
         copy(scene.text);
+        if (scene.sub) copy(scene.sub);
         break;
       case "situation":
         device("phone", scene.phone.shot, span(scene.phone.fromMs, scene.phone.hold));

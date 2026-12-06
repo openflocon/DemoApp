@@ -1,4 +1,4 @@
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Img, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import type {TitleScene as Spec} from "../spec";
 import {parseMarked} from "../text";
 import {COLORS, TRANSITION_FRAMES, sans, serif} from "../theme";
@@ -17,6 +17,9 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
   return (
     <Background>
       <AbsoluteFill style={{alignItems: "center", justifyContent: scene.columns ? "flex-start" : "center", paddingTop: scene.columns ? 230 : 0}}>
+        {scene.icon && (
+          <Img src={staticFile("app_icon_small.png")} style={{width: 180, height: 180, borderRadius: 40, marginBottom: 56, opacity: enter, transform: `scale(${0.9 + 0.1 * enter})`}} />
+        )}
         <div
           style={{
             maxWidth: 880, textAlign: "center", fontFamily: serif, fontSize: scene.columns ? 92 : 104, lineHeight: 1.05, color: COLORS.ink, textWrap: "balance", whiteSpace: "pre-line",
@@ -34,6 +37,11 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
             ),
           )}
         </div>
+        {scene.sub && (
+          <div style={{marginTop: 56, fontFamily: sans, fontWeight: 600, fontSize: 46, color: COLORS.sub, opacity: spring({frame: frame - 10, fps, durationInFrames: 14, config: {damping: 200}})}}>
+            {scene.sub}
+          </div>
+        )}
         {scene.columns && (
           <div style={{display: "flex", gap: 70, marginTop: 110, fontFamily: sans, fontSize: 44, lineHeight: 1.5}}>
             {scene.columns.map((col, c) => (

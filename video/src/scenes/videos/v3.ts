@@ -26,7 +26,7 @@ export const v3: ScenesSpec = {
       camera: [],
       headlines: [{fromFrame: 0, text: "*100+ calls.* Good luck."}],
     },
-    {kind: "title", frames: 54, text: "Just ask *Claude Code*."},
+    {kind: "title", frames: 75, icon: true, text: "Just use *Flocon*\n+ *Claude Code*.", sub: "Mobile SDKs: Android · iOS · Flutter"},
     {
       kind: "window",
       clips: [
@@ -55,7 +55,7 @@ export const v3: ScenesSpec = {
       arrow: true,
     },
     {kind: "title", frames: 66, text: "Not a UI bug.\nA *backend null*."},
-    {kind: "title", frames: 66, text: "Built-in *MCP server*.\nClaude Code\nplugin included."},
+    {kind: "title", frames: 96, text: "Built-in *MCP server*.\nClaude Code\nplugin included."}, // 3.2 s (user note: read longer)
     {kind: "end", frames: 105},
   ],
 };

@@ -9,8 +9,8 @@ export type TimedText = {fromFrame: number; text: string};
 /** Desktop rush ms, played 1×, back to back. */
 export type WindowClip = {shot: ShotId; fromMs: number; toMs: number; phoneHold?: Held};
 
-/** `*…*` words get the hand-drawn circle; `\n` forces a line break. `columns`: the headline moves up, the lists sit side by side below. */
-export type TitleScene = {kind: "title"; frames: number; text: string; columns?: {heading: string; items: string[]}[]};
+/** `*…*` words get the hand-drawn circle; `\n` forces a line break. `icon`: the Flocon app icon above the headline. `sub`: one plain line under it. `columns`: the headline moves up, the lists sit side by side below. */
+export type TitleScene = {kind: "title"; frames: number; text: string; icon?: true; sub?: string; columns?: {heading: string; items: string[]}[]};
 /** `fromMs` / `rect` in device rush ms / device px (1080×2400). */
 export type SituationScene = {
   kind: "situation";

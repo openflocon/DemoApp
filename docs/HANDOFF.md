@@ -27,7 +27,7 @@ Each video: 4:5 (1080×1350), 25–35 s of content + a 3.5 s end card, English h
 
 | Path | What |
 |---|---|
-| `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `feat/demo-app`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
+| `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `main`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
 | `app/` | Android Compose app "Flocon Shop" (`io.openflocon.demoshop`). Flocon SDK **2.0.0** (2.0.1–2.0.3 are not on Maven Central). OkHttp/Retrofit/Coil share one client with `FloconOkhttpInterceptor`. Room `shop.db` (`cart_items`, `orders`), prefs `user_prefs` (`isPremium`…) |
 | `app/src/debug/` | Debug-only helpers: `SyncActivity` (deeplink `floconshop://sync`, white flash + GET `sync.json`), broadcast `io.openflocon.demoshop.BROWSE_ALL` (≈124 calls, app process must be running) |
 | `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3}.ts`, compositions `v{1,2,3}-scenes` in `src/Root.tsx`). |
@@ -49,7 +49,7 @@ Deeplinks: `floconshop://catalog | product/{id} | cart | account | sync`.
 
 A video is a `ScenesSpec` (types in `spec.ts`): a list of scenes, each of one kind.
 
-- Kinds: `title` (headline, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
+- Kinds: `title` (headline, optional `sub` = one plain line under it, used by the "Just use Flocon" pivot, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
 - Rush timing and framing live in the `SHOTS` registry (`shots.ts`): `pt` (desktop window size in points), `scale` (2, Retina), `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`, `cleanFromMs` (desktop is clean from this time). Measure `desktopMs`/`deviceMs` with `ffprobe` (durations); `flashMs` is the whole sync interstitial (blank screen + white flash), found as the YAVG jumps of `ffmpeg ... signalstats`, padded 100 ms each side.
 - `validateSpec` (`validate.ts`, tested) must return `[]`.
 - Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`.
@@ -86,9 +86,9 @@ All three cuts are made with the scene template and **approved by the user**. Re
 
 | Video | Cut (spec `src/scenes/videos/<v>.ts`, composition `<v>-scenes`) | Rushes (`video/public/rushes/`) |
 |---|---|---|
-| V1 | "Which *calls* does this screen make?", 27.5 s | `v1b` |
-| V2 | "A weird state. How do you *reproduce* it?", 28.9 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
-| V3 | "Which call broke this price?", 31.7 s | `v3-terminal` + `v3-flocon` |
+| V1 | "Which *calls* does this screen make?", 32.7 s | `v1b` |
+| V2 | "A weird state. How do you *reproduce* it?", 33.5 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
+| V3 | "Which call broke this price?", 33.4 s | `v3-terminal` + `v3-flocon` |
 
 Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
 
