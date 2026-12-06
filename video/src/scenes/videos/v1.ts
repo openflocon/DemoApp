@@ -23,10 +23,10 @@ export const v1: ScenesSpec = {
       phone: {shot: "v1b", fromMs: 11100}, // the loaded page, ending before the scroll (13.97 s)
       message: {author: "Alex · Backend", text: "Can you list the product page calls?", atFrame: 18},
     },
-    {kind: "title", frames: 75, text: "Just use *Flocon*.", sub: "Mobile SDKs: Android · iOS · Flutter"},
+    {kind: "title", frames: 75, icon: true, text: "Just use *Flocon*.", sub: "Mobile SDKs: Android · iOS · Flutter"},
     {
       kind: "window",
-      clips: [{shot: "v1b", fromMs: LIST_MS, toMs: LIST_MS + 1500}], // the Network screen, every row landed
+      clips: [{shot: "v1b", fromMs: LIST_MS, toMs: LIST_MS + 3500}], // the Network screen, every row landed (static to ~18 s)
       camera: [],
       headlines: [{fromFrame: 0, text: "Open *Network*."}],
     },
