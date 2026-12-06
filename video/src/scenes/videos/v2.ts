@@ -34,12 +34,12 @@ export const v2: ScenesSpec = {
     },
     {
       kind: "window",
-      clips: [{shot: "v2-neg", fromMs: 23300, toMs: 30900}], // cart_items opens (frame 6), edit field 27.27 s (frame 119), -2 at 29.3 s (frame 180)
+      clips: [{shot: "v2-neg", fromMs: 20800, toMs: 30900}], // Database screen (frame 0), shop.db expands ~22.3 s, cart_items opens 23.5 s (frame 81), rows ~24.2 s, edit field 27.27 s (frame 194), -2 at 29.3 s (frame 255)
       // title · qty · unitPrice (productId stays left of the frame, so the edit field has room)
-      camera: [{frame: 24, rect: {x: 1400, y: 800, w: 900, h: 380}}],
+      camera: [{frame: 132, rect: {x: 1400, y: 800, w: 900, h: 380}}], // wide on the whole Database screen first (user note), push-in at 25.2 s
       headlines: [
         {fromFrame: 0, text: "Straight into the *database*."},
-        {fromFrame: 110, text: "Edit a cell. *-2.*"},
+        {fromFrame: 185, text: "Edit a cell. *-2.*"},
       ],
     },
     {

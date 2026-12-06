@@ -100,7 +100,7 @@ Situation: a customer sees a negative total in their cart. The +/− buttons nev
 | 2 | situation | Phone on the cart (normal, positive total). QA message: "A customer sees a negative total. Can you reproduce?" | — | `v2-neg` device |
 | 3 | title + icon + sub | Flocon app icon above the headline | "Just use *Flocon*." (circle), under it "Mobile SDKs: Android · iOS · Flutter" | — |
 | 4 | title + lists | Two columns of the app storages Flocon reads and edits. Kotlin: SQLite · SharedPreferences · DataStore. Swift: Core Data · UserDefaults · Keychain (Keychain is read-only by default: the headline holds for the list as a whole). | "Read and edit your app's *data*." | — |
-| 5 | window | Flocon Database, `shop.db` → `cart_items`; push-in on the `qty` column, then `qty` of Volt 65W Charger edited 2 → -2 (cell edit). One scene, two headlines. | "Straight into the *database*." then "Edit a cell. *-2.*" | `v2-neg` desktop |
+| 5 | window | Flocon Database screen held wide (~4 s: `shop.db` expands, `cart_items` opens, its rows land), then push-in on the `qty` column, then `qty` of Volt 65W Charger edited 2 → -2 (cell edit). One scene, two headlines. | "Straight into the *database*." then "Edit a cell. *-2.*" | `v2-neg` desktop |
 | 6 | proof | Flocon `qty` -2 ↔ the phone, cart re-opened (Catalog → Cart: Room doesn't see Flocon's separate SQLite connection): "-2" on the row and "Total €-10.80" circled; ends just before the Check out tap. | "Reproduced. *In 10 seconds.*" | `v2-neg` |
 | 7 | proof | Flocon `orders` total -10.799999999999997 (the real stored double) ↔ the phone on Account, "My orders": ord-3945 · €-10.80 circled. | "Reproduce every *state*." | `v2-neg` |
 | 8 | title | — | "No rebuild. No adb shell." | — |
