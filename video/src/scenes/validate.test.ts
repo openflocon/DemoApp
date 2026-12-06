@@ -1,5 +1,4 @@
 import {describe, expect, it} from "vitest";
-import {sample} from "./sample";
 import {videoFrames, type Scene, type ScenesSpec} from "./spec";
 import {validateSpec} from "./validate";
 import {v1} from "./videos/v1";
@@ -23,7 +22,6 @@ const expectOnly = (s: ScenesSpec, rule: string) => {
 };
 
 describe("validateSpec", () => {
-  it("accepts the sample", () => expect(validateSpec(sample)).toEqual([]));
 
   it("accepts v1", () => expect(validateSpec(v1)).toEqual([]));
 

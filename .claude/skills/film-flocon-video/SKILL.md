@@ -5,7 +5,7 @@ description: Use when shooting, re-shooting or editing one of the Flocon promo v
 
 # Film a Flocon promo video
 
-Read `docs/HANDOFF.md` first (context, preferences, state). Storyboard: `video/STORYBOARD.md`.
+Read `docs/HANDOFF.md` first (context, preferences, state). Storyboard: `docs/plans/2026-12-05-promo-videos-scenes-design.md`.
 
 ## 1. Stage
 
@@ -37,7 +37,7 @@ Same for `device.mp4`. Look for: missed taps (`WARN: node not found` in the take
 
 ## 4. Edit and render
 
-Scene template (`video/src/scenes/`); the old template (`PromoVideo.tsx`, `src/videos/*`, `<shot>-4x5` compositions) is legacy, don't use it.
+Scene template (`video/src/scenes/`).
 
 - Spec: a `ScenesSpec` in `video/src/scenes/videos/<v>.ts` (v1, v2, v3), a list of scenes of kind `title` (optional `columns`), `situation`, `window`, `proof`, `xray`, `end`. Types in `src/scenes/spec.ts`; headline cap 8 words.
 - Rush entry in the `SHOTS` registry (`src/scenes/shots.ts`): `pt`, `scale`, `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`. Set `deviceOffsetMs` by hand if `sync-check.mjs` is ~2 s too negative: pick a causal event (cause on one rush, effect on the other) and write the reasoning in the `shots.ts` comment.

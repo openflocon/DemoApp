@@ -41,5 +41,5 @@ describe("shots", () => {
       expect(s!.scale).toBe(t0.scale);
     }
   });
-  it("fullRectOf is the window in pixels", () => expect(fullRectOf("v2")).toEqual({x: 0, y: 0, w: 3416, h: 2128}));
+  it("fullRectOf is the window in pixels", () => expect(fullRectOf("v2-neg")).toEqual({x: 0, y: 0, w: 3416, h: 2128}));
 });

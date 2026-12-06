@@ -6,9 +6,6 @@ build/
 local.properties
 node_modules/
 video/public/rushes/*
-!video/public/rushes/v1/
-!video/public/rushes/v1-headers/
-!video/public/rushes/v2/
 !video/public/rushes/v1b/
 !video/public/rushes/v2-neg/
 !video/public/rushes/v3-terminal/

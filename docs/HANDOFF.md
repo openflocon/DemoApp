@@ -5,9 +5,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 ## Context
 
 - **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. Device and desktop are shown together.
-- **Design (authoritative):** `openflocon/Flocon` → `internal-docs/plans/2026-12-02-tutorial-videos-design.md`
-- **Plan (Tasks 0–10):** same folder, `2026-12-02-tutorial-videos-plan.md`
-- **Storyboard (validated by the user):** `video/STORYBOARD.md`
+- **Design and storyboard (authoritative):** `docs/plans/2026-12-05-promo-videos-scenes-design.md`, plan next to it. The first template's design and plan (`2026-12-02-tutorial-videos-*`) are in the same folder, for history.
 - **Progress ledger** (local, git-ignored): `.superpowers/sdd/2026-12-05-promo-videos-scenes-plan/progress.md` (scene cuts; the older `2026-12-02-tutorial-videos-plan` ledger covers the first template). It holds every ruling and deferred minor finding. Trust it and `git log` over memory.
 
 | Video | Title | Climax |
@@ -33,7 +31,7 @@ Each video: 4:5 (1080×1350), 30–45 s, burned-in English captions, no voice-ov
 | `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `feat/demo-app`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
 | `app/` | Android Compose app "Flocon Shop" (`io.openflocon.demoshop`). Flocon SDK **2.0.0** (2.0.1–2.0.3 are not on Maven Central). OkHttp/Retrofit/Coil share one client with `FloconOkhttpInterceptor`. Room `shop.db` (`cart_items`, `orders`), prefs `user_prefs` (`isPremium`…) |
 | `app/src/debug/` | Debug-only helpers: `SyncActivity` (deeplink `floconshop://sync`, white flash + GET `sync.json`), broadcast `io.openflocon.demoshop.BROWSE_ALL` (≈124 calls, app process must be running) |
-| `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3}.ts`, compositions `v{1,2,3}-scenes` in `src/Root.tsx`). Legacy template (`src/PromoVideo.tsx`, `src/layout.ts` + test, `src/EndCard.tsx`, `src/videos/*`) still present until the user decides to delete it |
+| `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3}.ts`, compositions `v{1,2,3}-scenes` in `src/Root.tsx`). |
 | `video/scripts/` | Capture: `prepare-stage.sh`, `record.sh`, `sync-check.mjs`, `flows/*.sh` |
 | `video/public/rushes/<shot>/` | Raw takes: `desktop.mov`, `device.mp4` (30 fps CFR), `t0.json`. The rushes a final cut uses are versioned (un-ignored one by one in `.gitignore`, plain git, files < 25 MB); backups and `device-vfr.mp4` stay local |
 | `video/out/` | Working renders and stills (git-ignored) |
@@ -58,8 +56,6 @@ A video is a `ScenesSpec` (types in `spec.ts`): a list of scenes, each of one ki
 - Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`.
 
 Render: `cd video && npx remotion render v1-scenes out/v1-scenes.mp4`. Tests: `npx vitest run`.
-
-Legacy template (`PromoVideo.tsx`, `layout.ts`, `EndCard.tsx`, `src/videos/*`: `desktopPt`, `zooms`, `captions`, `segments`, `<shot>-4x5` compositions): no longer used by the kept cuts, kept until the user decides to delete it.
 
 Design and plans: `docs/plans/2026-12-05-promo-videos-scenes-{design,plan}.md` (V4 idea under "Ideas for later": reproduce a bug through the Flocon MCP with an HTTP mock).
 
@@ -95,13 +91,12 @@ All three cuts are made with the scene template and **approved by the user**. Re
 | V2 | "A weird state. How do you *reproduce* it?", 28.9 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
 | V3 | "Which call broke this price?", 31.7 s | `v3-terminal` + `v3-flocon` |
 
-Older rushes `v1`, `v1-headers`, `v2` belong to the legacy template. Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
+Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
 
 Known limit (V1): the show-taps dot is not visible on the device rush (adb taps last < 1 frame).
 
 | Next | State |
 |---|---|
-| Legacy template deletion | Waiting for the user's decision (`PromoVideo.tsx`, `layout.ts` + test, `EndCard.tsx`, `src/videos/`) |
 | Delivery | 16:9 renders (not produced by the scene template), README, push, GitHub release `videos-v1` with final MP4s **after user OK** |
 | V4 idea | Reproduce a bug through the Flocon MCP with an HTTP mock (see the design doc) |
 
