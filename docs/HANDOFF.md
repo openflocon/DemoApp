@@ -49,7 +49,7 @@ Deeplinks: `floconshop://catalog | product/{id} | cart | account | sync`.
 
 A video is a `ScenesSpec` (types in `spec.ts`): a list of scenes, each of one kind.
 
-- Kinds: `title` (headline, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
+- Kinds: `title` (headline, optional `sub` = one plain line under it, used by the "Just use Flocon" pivot, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
 - Rush timing and framing live in the `SHOTS` registry (`shots.ts`): `pt` (desktop window size in points), `scale` (2, Retina), `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`, `cleanFromMs` (desktop is clean from this time). Measure `desktopMs`/`deviceMs` with `ffprobe` (durations); `flashMs` is the whole sync interstitial (blank screen + white flash), found as the YAVG jumps of `ffmpeg ... signalstats`, padded 100 ms each side.
 - `validateSpec` (`validate.ts`, tested) must return `[]`.
 - Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`.

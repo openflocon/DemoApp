@@ -26,7 +26,7 @@ export const v3: ScenesSpec = {
       camera: [],
       headlines: [{fromFrame: 0, text: "*100+ calls.* Good luck."}],
     },
-    {kind: "title", frames: 54, text: "Just ask *Claude Code*."},
+    {kind: "title", frames: 75, text: "Just use *Flocon*\n+ *Claude Code*.", sub: "Mobile SDKs: Android · iOS · Flutter"},
     {
       kind: "window",
       clips: [

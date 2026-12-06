@@ -22,6 +22,7 @@ export const v2: ScenesSpec = {
       phone: {shot: "v2-neg", fromMs: 14000}, // the cart, Total €128.80, no taps (flash 11.1–12.97 s)
       message: {author: "Sam · QA", text: "A customer sees a negative total. Can you reproduce?", atFrame: 18},
     },
+    {kind: "title", frames: 75, text: "Just use *Flocon*.", sub: "Mobile SDKs: Android · iOS · Flutter"},
     {
       kind: "title",
       frames: 135, // 4.5 s: the lists are in by frame ~35, then held so they are read (user note)

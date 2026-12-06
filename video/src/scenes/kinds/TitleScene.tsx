@@ -34,6 +34,11 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
             ),
           )}
         </div>
+        {scene.sub && (
+          <div style={{marginTop: 56, fontFamily: sans, fontWeight: 600, fontSize: 46, color: COLORS.sub, opacity: spring({frame: frame - 10, fps, durationInFrames: 14, config: {damping: 200}})}}>
+            {scene.sub}
+          </div>
+        )}
         {scene.columns && (
           <div style={{display: "flex", gap: 70, marginTop: 110, fontFamily: sans, fontSize: 44, lineHeight: 1.5}}>
             {scene.columns.map((col, c) => (
