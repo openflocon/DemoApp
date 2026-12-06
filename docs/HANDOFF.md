@@ -4,7 +4,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 
 ## Context
 
-- **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. Device and desktop are shown together.
+- **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
 - **Design and storyboard (authoritative):** `docs/plans/2026-12-05-promo-videos-scenes-design.md`, plan next to it. The first template's design and plan (`2026-12-02-tutorial-videos-*`) are in the same folder, for history.
 - **Progress ledger** (local, git-ignored): `.superpowers/sdd/2026-12-05-promo-videos-scenes-plan/progress.md` (scene cuts; the older `2026-12-02-tutorial-videos-plan` ledger covers the first template). It holds every ruling and deferred minor finding. Trust it and `git log` over memory.
 
@@ -14,7 +14,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 | V2 | A weird state. How do you reproduce it? | Edit a cart qty to -2 in Flocon's Database screen → total €-10.80 in the app, the order lands in `orders` |
 | V3 | Which call broke this price? | Claude Code + Flocon MCP finds why "Aurora Lamp" shows €0.00 (`products/27.json` has `price: null`) |
 
-Each video: 4:5 (1080×1350), 30–45 s, burned-in English captions, no voice-over, 2 s end card with the Flocon logo and `github.com/openflocon/Flocon`.
+Each video: 4:5 (1080×1350), 25–35 s of content + a 3.5 s end card, English headlines (no caption box), no voice-over, end card with the Flocon logo and `github.com/openflocon/Flocon`.
 
 ## User preferences (binding)
 
@@ -42,7 +42,7 @@ Deeplinks: `floconshop://catalog | product/{id} | cart | account | sync`.
 ## Environment
 
 - AVD `FloconDemo` (pixel_8, android-35 google_apis arm64). See `docs/PREREQUISITES.md`.
-- Flocon Desktop 2.0.3, UI in English, window ≈1708×1064 pt (not resizable by script: AppleScript has no Accessibility grant, so the template adapts via `desktopPt`).
+- Flocon Desktop 2.0.3, UI in English, window ≈1708×1064 pt (not resizable by script: AppleScript has no Accessibility grant, so each shot's `SHOTS[shot].pt` records the real size).
 - `scrcpy`, `ffmpeg` (no `drawtext` filter; no PIL), Node for Remotion.
 - Screen-recording permission is granted to the terminal.
 
@@ -51,7 +51,7 @@ Deeplinks: `floconshop://catalog | product/{id} | cart | account | sync`.
 A video is a `ScenesSpec` (types in `spec.ts`): a list of scenes, each of one kind.
 
 - Kinds: `title` (headline, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
-- Rush timing and framing live in the `SHOTS` registry (`shots.ts`): `pt` (desktop window size in points), `scale` (2, Retina), `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`.
+- Rush timing and framing live in the `SHOTS` registry (`shots.ts`): `pt` (desktop window size in points), `scale` (2, Retina), `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`, `cleanFromMs` (desktop is clean from this time). Measure `desktopMs`/`deviceMs` with `ffprobe` (durations); `flashMs` is the whole sync interstitial (blank screen + white flash), found as the YAVG jumps of `ffmpeg ... signalstats`, padded 100 ms each side.
 - `validateSpec` (`validate.ts`, tested) must return `[]`.
 - Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`.
 

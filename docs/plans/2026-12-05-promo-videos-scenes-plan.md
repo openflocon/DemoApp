@@ -8,16 +8,16 @@
 
 **Tech Stack:** Remotion 4.0.548 (`remotion`, `@remotion/cli`, `@remotion/google-fonts`, new `@remotion/transitions` at the same version), React 19, TypeScript 5.8, vitest 3.2. Capture scripts in zsh (`video/scripts/`), ffmpeg/ffprobe, adb, scrcpy.
 
-**Spec:** `docs/plans/2026-12-05-promo-videos-scenes-design.md` (same folder). Code lives in the other repo: `openflocon/DemoApp`, branch `feat/demo-app`, local checkout `~/Flocon/DemoApp`. All paths below are relative to `DemoApp/video/` unless they start with `DemoApp/`.
+**Spec:** `docs/plans/2026-12-05-promo-videos-scenes-design.md` (same folder). Code lives in this repo (`openflocon/DemoApp`, branch `feat/demo-app`). All paths below are relative to `DemoApp/video/` unless they start with `DemoApp/`.
 
 ## Global Constraints
 
 - Format 4:5, 1080×1350, 30 fps; 25–35 s + end card.
 - Background: radial gradient `#3b2a6e` top glow → `#1a1331` → `#120d22`. Accent `#ffc53d`. Headline ink `#f5f0e8`.
-- Headlines: Instrument Serif regular, 70–104 px, ≤ 7 words, centred near the top; no caption box. UI chrome (message card) in Inter.
+- Headlines: Instrument Serif regular, 70–104 px, ≤ 8 words, centred near the top; no caption box. UI chrome (message card) in Inter.
 - Window cards: radius 22–26 px, soft shadow + 1 px light border. Phone: black bezel, 64 px radius, real `device.mp4`.
 - One thing on screen at a time; the phone appears only when the app matters. Hold ~2 s on arrival on a new window/screen before any push-in; consecutive moments on the same window are one continuous camera move.
-- Text readable on a phone: rush text (13 pt × rush scale) must render ≥ 28 px unless the camera key is marked `wide`.
+- Text readable on a phone: rush text (13 pt × rush scale) must render ≥ 28 px unless the camera key is marked `wide` or is `"full"` (an overview).
 - English on screen; never a `/Users/…` path, an employer reference, French text, or the white sync flash.
 - Real product only: overlays (titles, message card, circles, highlights, arrows) are drawn by us; app and Flocon pixels come from rushes.
 - Never the word "snapshot" in code. Commits: author `champigny.florent@gmail.com`, format `feat: [VIDEO] …`, no Claude attribution lines. Ask the user before any push or release.
@@ -99,7 +99,7 @@ it("registry matches every t0.json", () => {
     - `{kind: "end"; frames: number}` — night background, `app_icon_small.png` (220 px, radius 48), "Flocon" (serif), "Open source · Android, iOS, KMP, Flutter" and `REPO_URL` (Inter, `COLORS.sub`), fade in over 12 frames.
   - `type Scene` (the union), `type ScenesSpec = {id: "v1" | "v2" | "v3"; scenes: Scene[]}`.
   - `sceneFrames(scene: Scene): number`; `videoFrames(spec: ScenesSpec): number` = Σ sceneFrames − `TRANSITION_FRAMES` × (n − 1).
-- Produces (`validate.ts`): `validateSpec(spec: ScenesSpec): string[]` (empty = valid). Rules: (a) readability — every non-`wide`, non-`"full"` camera key: `min(WINDOW_VIEWPORT.w / r.w, WINDOW_VIEWPORT.h / r.h) × RUSH_TEXT_PT × scale ≥ MIN_TEXT_PX`; every proof card: `PROOF_CARD_W / crop.w × RUSH_TEXT_PT × scale ≥ MIN_TEXT_PX`; every x-ray card: same with `XRAY_CARD_W`; (b) bounds — every clip/held/crop time within `[0, desktopMs]` or `[0, deviceMs]` of its shot, crops within the rush pixels; (c) flash — no device time shown (situation, proof screen, window phone, held frames) inside the shot's `flashMs`; (d) clean — no desktop time of a shot before its `cleanFromMs`; (e) copy — every headline/title `wordCount ≤ 7`; (f) the last scene is `end`.
+- Produces (`validate.ts`): `validateSpec(spec: ScenesSpec): string[]` (empty = valid). Rules: (a) readability — every non-`wide`, non-`"full"` camera key: `min(WINDOW_VIEWPORT.w / r.w, WINDOW_VIEWPORT.h / r.h) × RUSH_TEXT_PT × scale ≥ MIN_TEXT_PX`; every proof card: `PROOF_CARD_W / crop.w × RUSH_TEXT_PT × scale ≥ MIN_TEXT_PX`; every x-ray card: same with `XRAY_CARD_W`; (b) bounds — every clip/held/crop time within `[0, desktopMs]` or `[0, deviceMs]` of its shot, crops within the rush pixels; (c) flash — no device time shown (situation, proof screen, window phone, held frames) inside the shot's `flashMs`; (d) clean — no desktop time of a shot before its `cleanFromMs`; (e) copy — every headline/title `wordCount ≤ 8`; (f) the last scene is `end`.
 - Produces (`ScenesVideo.tsx`): `ScenesVideo: React.FC<{spec: ScenesSpec}>` (TransitionSeries, `fade()` with `linearTiming({durationInFrames: TRANSITION_FRAMES})`). `Root.tsx` registers `${spec.id}-scenes` (1080×1350, 30 fps, `videoFrames(spec)`) for every spec in a `SCENE_SPECS` array, plus `scenes-sample`.
 - `sample.ts`: one scene of each kind from `v3-terminal`, `v3-flocon` and `v2` rushes (a living fixture for the studio and the validator; not a deliverable).
 

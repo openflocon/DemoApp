@@ -16,7 +16,7 @@ Three short videos for LinkedIn and X (later reused in the docs) that make mobil
 ## Goals
 
 - Every video: situation (0–6 s) → solution (real recordings) → payoff line → end card.
-- Readable on a phone in the LinkedIn feed with sound off.
+- Readable on a phone in the LinkedIn feed with sound off. Rush text (13 pt × rush scale) must render at 28 px or more (`validateSpec` readability rule). A camera key on `"wide"` or `"full"` is an overview with no text to read and is exempt.
 - Real product, filmed (no faked UI). The device and the desktop show the same real session.
 
 ## Non-goals
@@ -40,12 +40,10 @@ Three short videos for LinkedIn and X (later reused in the docs) that make mobil
 
 ## Look (approved by the user from style frames, palette "night")
 
-Reference stills (throwaway spike, uncommitted): `DemoApp/video/out/style/night-sheet.png`, code `DemoApp/video/src/StyleFrames.tsx`.
-
 - **Format:** 4:5, 1080×1350, 30 fps. 25–35 s + end card.
 - **Background:** deep violet radial gradient (`#3b2a6e` top glow → `#1a1331` → `#120d22`), matching Flocon's own UI.
 - **Accent:** Flocon yellow `#ffc53d` for hand-drawn circles, highlight boxes, arrows, key words in headlines.
-- **Type:** headlines in Instrument Serif (regular), cream `#f5f0e8`, 70–104 px, ≤ 7 words, centred near the top. UI chrome (QA message card) in Inter.
+- **Type:** headlines in Instrument Serif (regular), cream `#f5f0e8`, 70–104 px, ≤ 8 words, centred near the top. UI chrome (QA message card) in Inter.
 - **Window cards:** rounded corners (22–26 px), soft shadow + 1 px light border. Flocon window, terminal window, and crops of them ("snippet cards", e.g. just the JSON body) are all cards.
 - **Phone:** device frame (black bezel, 64 px radius) with the real `device.mp4`; appears only when the app matters on screen (situation, effect moments), not permanently.
 - **Annotations:** hand-drawn ellipse (draws itself on, ~12 frames), highlight box around a JSON line, curved arrow linking phone ↔ payload.
@@ -75,14 +73,16 @@ Idea (the user's): **what is behind what the screen shows?** Every part of a scr
 
 | # | s | Scene | On screen | Headline / text | Source |
 |---|---|---|---|---|---|
-| 1 | 0–1.5 | title | — | "What's *behind* this screen?" (circle on "behind") | — |
-| 2 | 1.5–5 | situation | Phone hero on the Nova product page (photo, title, price, "Sold by Soniq Official", "You may also like"). Teammate message: "Alex · Backend — Which endpoints feed the product page?" | — | new rush `v1b` device |
-| 3 | 5–11 | x-ray | The phone screen splits into its parts; each part is highlighted in turn and linked to the call behind it (snippet card of the real Flocon row): photo ← `images/1-1.png`, title · price · seller ← `products/1.json`, "You may also like" ← `recommendations/1.json`. | "Every part comes from a call." | new rush `v1b` (rows) + device frame |
-| 4 | 11–16 | window | Flocon window card, small phone in front: tap Nova → the rows land live. | "Live, as you tap." | new rush `v1b` |
-| 5 | 16–22 | proof | `products/1.json` body (`"price": 129.9`, `"seller": {"name": "Soniq Official"}`) next to the phone snippet (€129.90, "Sold by Soniq Official"), arrows. | "Exactly what came back." | new rush `v1b` (detail open) |
-| 6 | 22–26 | proof | `recommendations/1.json` body next to the "You may also like" row; then the `images/1-1.png` row whose preview shows the same photo. | "Images too." | new rush `v1b` |
-| 7 | 26–28 | title | — | "No proxy. No certificate." | — |
-| 8 | 28–31.5 | end | | | |
+| 1 | 1.5 | title | — | "Which *calls* does this screen make?" (circle on "calls") | — |
+| 2 | 2.8 | situation | Phone hero on the loaded Nova product page (photo, title, price, "Sold by Soniq Official"). Teammate message: "Alex · Backend — Can you list the product page calls?" | — | `v1b` device |
+| 3 | 6 | x-ray | The phone screen (scrolled to "You may also like") splits into its parts; each is highlighted in turn and linked to the call behind it (snippet card of the real Flocon row): photo ← `images/1.jpg`, title · price · seller ← `products/1.json`, "You may also like" ← `recommendations/1.json`. | "Every part comes from a call." | `v1b` (rows) + device frame |
+| 4 | 5.5 | window | Flocon window card, small phone in front: tap Nova, the rows land live; push-in on the Request column. | "Live, as you tap." | `v1b` |
+| 5 | 5 | proof | `products/1.json` body (`"price": 129.9` highlighted) above the phone snippet (title, €129.90, "Sold by Soniq Official", circled), arrow. | "Exactly what came back." | `v1b` (detail open) |
+| 6 | 4 | proof | `recommendations/1.json` body (`"productIds": [8, 15, 22, 29]` highlighted) above the "You may also like" row, arrow. | "*Recommendations* too." | `v1b` |
+| 7 | 2 | title | — | "No proxy. No certificate." | — |
+| 8 | 3.5 | end | | | |
+
+The V1 cut dropped an "Images too." proof (`images/1.jpg` preview): the photo is only one of the x-ray rows.
 
 ### V2 — "Reproduce a bug from the database" (re-designed 2026-12-06 with the user)
 
@@ -95,12 +95,11 @@ Situation: a customer sees a negative total in their cart. The +/− buttons nev
 | 1 | title | — | "A weird state. How do you *reproduce* it?" (circle on "reproduce") | — |
 | 2 | situation | Phone on the cart (normal, positive total). QA message: "A customer sees a negative total. Can you reproduce?" | — | `v2-neg` device |
 | 3 | title + lists | Two columns of the app storages Flocon reads and edits. Kotlin: SQLite · SharedPreferences · DataStore. Swift: Core Data · UserDefaults · Keychain (Keychain is read-only by default: the headline holds for the list as a whole). | "Read and edit your app's *data*." | — |
-| 4 | window | Flocon Database, `shop.db` → `cart_items`; push-in on the `qty` column. | "Straight into the *database*." | `v2-neg` desktop |
-| 5 | window (cont.) | In Flocon, `qty` of Volt 65W Charger edited 2 → -2 (cell edit). | "Edit a cell. *-2*." | `v2-neg` desktop |
-| 6 | proof | Flocon `qty` -2 ↔ the phone, cart re-opened (Catalog → Cart: Room doesn't see Flocon's separate SQLite connection): "-2" on the row and "Total €-10.80" circled; ends just before the Check out tap. | "Reproduced. *In 10 seconds.*" | `v2-neg` |
-| 7 | proof | Flocon `orders` total -10.799999999999997 (the real stored double) ↔ the phone on Account, "My orders": ord-3945 · €-10.80 circled. | "Reproduce every *state*." | `v2-neg` |
-| 8 | title | — | "No rebuild. No adb shell." | — |
-| 9 | end | | | |
+| 4 | window | Flocon Database, `shop.db` → `cart_items`; push-in on the `qty` column, then `qty` of Volt 65W Charger edited 2 → -2 (cell edit). One scene, two headlines. | "Straight into the *database*." then "Edit a cell. *-2.*" | `v2-neg` desktop |
+| 5 | proof | Flocon `qty` -2 ↔ the phone, cart re-opened (Catalog → Cart: Room doesn't see Flocon's separate SQLite connection): "-2" on the row and "Total €-10.80" circled; ends just before the Check out tap. | "Reproduced. *In 10 seconds.*" | `v2-neg` |
+| 6 | proof | Flocon `orders` total -10.799999999999997 (the real stored double) ↔ the phone on Account, "My orders": ord-3945 · €-10.80 circled. | "Reproduce every *state*." | `v2-neg` |
+| 7 | title | — | "No rebuild. No adb shell." | — |
+| 8 | end | | | |
 
 User notes 2026-12-06 on the first cut: new intro and window headlines (picked from proposals), a storage-list screen before Flocon, "Reproduce every state." instead of "And it reaches your orders.". The phone shows Account after checkout (re-take), the check-out wide shot was dropped; 23.8 s before these notes.
 
@@ -112,34 +111,34 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 
 | # | s | Scene | On screen | Headline / text | Source |
 |---|---|---|---|---|---|
-| 1 | 0–1.5 | title | — | "Which call broke *this price*?" (circle) | — |
-| 2 | 1.5–5 | situation | Phone on Aurora Lamp, €0.00 circled. QA message: "Aurora Lamp shows €0.00 in prod 😬 Can you check?" | — | rush `v3-terminal` device (held frame) |
-| 3 | 5–8 | window (wide) | Flocon list scrolling fast through 100+ calls. | "100+ calls. Good luck." | rush `v3-flocon` 10.9–12.5 s |
-| 4 | 8–9.5 | title | — | "Just ask Claude Code." | — |
-| 5 | 9.5–17 | window (terminal) | Claude Code card: the prompt, "Calling flocon N times…", the answer landing; push-in on `GET …/products/27.json` and `"price": null`. | "It digs through Flocon for you." | rush `v3-terminal` (clean launch only) |
-| 6 | 17–23 | proof | Snippet of the Flocon JSON (`"price": null` highlighted) + snippet of the phone (€0.00 circled) + arrow. | "The app shows €0.00. The API sends *null*." | rush `v3-flocon` ~20 s + device frame |
-| 7 | 23–25 | title | — | "Not a UI bug. A backend null." | — |
-| 8 | 25–28.5 | end | | | |
+| 1 | 1.8 | title | — | "Which call broke\n*this price*?" (circle) | — |
+| 2 | 4 | situation | Phone on Aurora Lamp, €0.00 circled. QA message: "Aurora Lamp shows €0.00 in prod 😬 Can you check?" | — | `v3-terminal` device (held frame) |
+| 3 | 3.3 | window | Flocon list, then a fast scroll through 100+ calls. | "*100+ calls.* Good luck." | `v3-flocon` 9.4–12.7 s |
+| 4 | 1.8 | title | — | "Just ask *Claude Code*." | — |
+| 5 | 11 | window (terminal) | Claude Code card: the prompt, "Calling flocon N times…", then the answer landing. The camera sits on the text's left margin (the prompt, "The call that caused the €0.00 is GET …", "Cause: … a null price"), then pulls back to the whole answer (an overview, exempt from the readability rule). | "It digs through *Flocon* for you." then "The exact call. *The exact field.*" | `v3-terminal` (clean launch only) |
+| 6 | 5 | proof | Snippet of the Flocon JSON (`"price": null` highlighted) + snippet of the phone (€0.00 circled), arrow. | "€0.00 on screen. *null* in the API." | `v3-flocon` 20 s + `v3-terminal` device frame |
+| 7 | 2.2 | title | — | "Not a UI bug.\nA *backend null*." | — |
+| 8 | 2.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
+| 9 | 3.5 | end | | | |
 
 ## Shooting needed
 
 - **V1, new take `v1b`:** pm clear, catalog, Flocon Network empty; tap Nova; let every row land; scroll the phone to show "You may also like"; in Flocon open `products/1.json` (Response body), then `recommendations/1.json`, then `images/1-1.png` (preview). Device and desktop synced.
-- **V2 pickup `v2-cart`:** Flocon Database with `cart_items` open and Auto Update on **before** the device tap on "+", then the `orders` SQL query. Same stage as V2 (pm clear, seed cart). Device and desktop synced (sync marker on the Network list, which must be empty).
 - Everything else reuses existing rushes. Optional re-shoot of the V3 terminal with the prompt typed by the user (the current rush shows it already sent).
 - The QA message card is an overlay drawn in Remotion (fictional "Maya · QA", generic chat card, no real product branding).
 
 ## Constraints (carried over)
 
-- English everywhere on screen; talk to the user in French.
+- English everywhere on screen.
 - Commits in `openflocon/DemoApp`, author `champigny.florent@gmail.com`, no Claude attribution, no employer reference; ask before any push or release.
 - Never the word "snapshot" in code. Rushes of final cuts versioned in git (< 25 MB each).
-- Validation with the user: V3 first cut in the new style first (all its rushes exist), then V1, then V2 (needs the pickup).
+- All three cuts (V1, V2, V3) were approved by the user on their renders; the tables above describe those cuts.
 
 ## Left to the builder
 
 - Exact clip times, push-in rects, easing curves, transition style per cut.
 - How the scene list is expressed in code (new spec type next to the old `VideoSpec`, or a new composition), as long as the old cuts still render until they are replaced.
-- Exact headline wording may be tightened, ≤ 7 words, same meaning.
+- Exact headline wording may be tightened, ≤ 8 words, same meaning.
 
 ## Ideas for later
 
