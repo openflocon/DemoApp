@@ -27,7 +27,7 @@ Each video: 4:5 (1080×1350), 25–35 s of content + a 3.5 s end card, English h
 
 | Path | What |
 |---|---|
-| `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `feat/demo-app`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
+| `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `main`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
 | `app/` | Android Compose app "Flocon Shop" (`io.openflocon.demoshop`). Flocon SDK **2.0.0** (2.0.1–2.0.3 are not on Maven Central). OkHttp/Retrofit/Coil share one client with `FloconOkhttpInterceptor`. Room `shop.db` (`cart_items`, `orders`), prefs `user_prefs` (`isPremium`…) |
 | `app/src/debug/` | Debug-only helpers: `SyncActivity` (deeplink `floconshop://sync`, white flash + GET `sync.json`), broadcast `io.openflocon.demoshop.BROWSE_ALL` (≈124 calls, app process must be running) |
 | `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3}.ts`, compositions `v{1,2,3}-scenes` in `src/Root.tsx`). |
