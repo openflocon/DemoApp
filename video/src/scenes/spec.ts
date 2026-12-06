@@ -34,7 +34,7 @@ export type ProofScene = {
   layout?: "side";
   card: {shot: ShotId; fromMs: number; hold?: true; crop: Rect; highlight?: Rect; wide?: true};
   screen: {shot?: ShotId; fromMs?: number; hold?: true; crop?: Rect; circle?: Rect};
-  arrow?: true;
+  arrow?: true | "left"; // stacked proof: route the arrow around the left edge
 };
 /** `region` in device px; parts revealed from frame 12, every `floor((frames − 42) / parts.length)` frames (the last held 30 more). */
 export type XRayScene = {
@@ -47,7 +47,7 @@ export type XRayScene = {
 export type EndScene = {kind: "end"; frames: number};
 
 export type Scene = TitleScene | SituationScene | WindowScene | ProofScene | XRayScene | EndScene;
-export type ScenesSpec = {id: "v1" | "v2" | "v3"; scenes: Scene[]};
+export type ScenesSpec = {id: "v1" | "v2" | "v3" | "v4"; scenes: Scene[]};
 
 export const msToFrames = (ms: number) => Math.round((ms / 1000) * FPS);
 export const framesToMs = (frames: number) => (frames / FPS) * 1000;

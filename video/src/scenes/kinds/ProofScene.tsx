@@ -90,6 +90,11 @@ export const ProofScene: React.FC<{scene: Spec}> = ({scene}) => {
       : {x: cardRect.x + cardRect.w + 14, y: Math.min(Math.max(b.y, cardRect.y + 40), cardRect.y + cardRect.h - 40)};
     const mid = (a.x + b.x) / 2;
     arrow = <Arrow a={a} b={b} from={T.arrow} controls={[{x: mid, y: a.y}, {x: mid, y: b.y}]} />;
+  } else if (scene.arrow === "left" && circleRect && highlight) {
+    const a = {x: circleRect.x - 12, y: circleRect.y + circleRect.h / 2};
+    const b = {x: highlight.x - 12, y: highlight.y + highlight.h / 2};
+    const x = Math.max(12, Math.min(a.x, b.x) - 78);
+    arrow = <Arrow a={a} b={b} from={T.arrow} controls={[{x, y: a.y}, {x, y: b.y}]} />;
   } else if (scene.arrow) {
     const a = circleRect ? {x: circleRect.x + circleRect.w, y: circleRect.y + circleRect.h / 2} : {x: screenRect.x + screenRect.w / 2, y: screenRect.y};
     const b = highlight ? {x: highlight.x + highlight.w + 14, y: highlight.y + highlight.h / 2} : {x: cardRect.x + cardRect.w / 2, y: cardRect.y + cardRect.h + 14};

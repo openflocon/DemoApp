@@ -4,7 +4,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 
 ## Context
 
-- **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
+- **Goal:** Short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
 - **Design and storyboard (authoritative):** `docs/plans/2026-12-05-promo-videos-scenes-design.md`, plan next to it. The first template's design and plan (`2026-12-02-tutorial-videos-*`) are in the same folder, for history.
 
 | Video | Title | Climax |
@@ -12,6 +12,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 | V1 | Which calls does this screen make? | Open a product; every part of the page maps to a captured call (x-ray), bodies as proof |
 | V2 | A weird state. How do you reproduce it? | Edit a cart qty to -2 in Flocon's Database screen → total €-10.80 in the app, the order lands in `orders` |
 | V3 | Which call broke this price? | Claude Code + Flocon MCP finds why "Aurora Lamp" shows €0.00 (`products/27.json` has `price: null`) |
+| V4 | How do you reproduce this? | Claude Code mocks the Nova response via Flocon MCP. The whole phone shows the product reopen with a 9.0 rating. |
 
 Each video: 4:5 (1080×1350), 25–35 s of content + a 3.5 s end card, English headlines (no caption box), no voice-over, end card with the Flocon logo and `github.com/openflocon/Flocon`.
 
@@ -30,7 +31,7 @@ Each video: 4:5 (1080×1350), 25–35 s of content + a 3.5 s end card, English h
 | `api/` | `generate.mjs` builds the static JSON API into `api/dist/` (no npm deps). Photos in `api/photos/`, copied to `api/dist/images/`. Served by GitHub Pages from branch `main`, root `/`: `https://openflocon.github.io/DemoApp/api/dist/` |
 | `app/` | Android Compose app "Flocon Shop" (`io.openflocon.demoshop`). Flocon SDK **2.0.0** (2.0.1–2.0.3 are not on Maven Central). OkHttp/Retrofit/Coil share one client with `FloconOkhttpInterceptor`. Room `shop.db` (`cart_items`, `orders`), prefs `user_prefs` (`isPremium`…) |
 | `app/src/debug/` | Debug-only helpers: `SyncActivity` (deeplink `floconshop://sync`, white flash + GET `sync.json`), broadcast `io.openflocon.demoshop.BROWSE_ALL` (≈124 calls, app process must be running) |
-| `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3}.ts`, compositions `v{1,2,3}-scenes` in `src/Root.tsx`). |
+| `video/` | Remotion 4 project. Scene template in `src/scenes/` (specs `src/scenes/videos/v{1,2,3,4}.ts`, compositions `v{1,2,3,4}-scenes` in `src/Root.tsx`). |
 | `video/scripts/` | Capture: `prepare-stage.sh`, `record.sh`, `sync-check.mjs`, `flows/*.sh` |
 | `video/public/rushes/<shot>/` | Raw takes: `desktop.mov`, `device.mp4` (30 fps CFR), `t0.json`. The rushes a final cut uses are versioned (un-ignored one by one in `.gitignore`, plain git, files < 25 MB); backups and `device-vfr.mp4` stay local |
 | `video/out/` | Working renders and stills (git-ignored) |
@@ -52,11 +53,11 @@ A video is a `ScenesSpec` (types in `spec.ts`): a list of scenes, each of one ki
 - Kinds: `title` (headline, optional `sub` = one plain line under it, used by the "Just use Flocon" pivot, optional `columns` = two lists under it, used by V2's storage screen), `situation`, `window`, `proof`, `xray`, `end`. Headline cap: 8 words.
 - Rush timing and framing live in the `SHOTS` registry (`shots.ts`): `pt` (desktop window size in points), `scale` (2, Retina), `deviceOffsetMs`, `desktopMs`, `deviceMs`, `flashMs`, `cleanFromMs` (desktop is clean from this time). Measure `desktopMs`/`deviceMs` with `ffprobe` (durations); `flashMs` is the whole sync interstitial (blank screen + white flash), found as the YAVG jumps of `ffmpeg ... signalstats`, padded 100 ms each side.
 - `validateSpec` (`validate.ts`, tested) must return `[]`.
-- Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`.
+- Specs: `src/scenes/videos/v1.ts`, `v2.ts`, `v3.ts`, `v4.ts`. Compositions: `v1-scenes`, `v2-scenes`, `v3-scenes`, `v4-scenes`.
 
 Render: `cd video && npx remotion render v1-scenes out/v1-scenes.mp4`. Tests: `npx vitest run`.
 
-Design and plans: `docs/plans/2026-12-05-promo-videos-scenes-{design,plan}.md` (V4 idea under "Ideas for later": reproduce a bug through the Flocon MCP with an HTTP mock).
+Design and plans: `docs/plans/2026-12-05-promo-videos-scenes-{design,plan}.md`.
 
 ## Filming: what bit us
 
@@ -82,22 +83,22 @@ Design and plans: `docs/plans/2026-12-05-promo-videos-scenes-{design,plan}.md` (
 
 ## State (2026-12-06)
 
-All three cuts are made with the scene template and **approved by the user**. Renders: `video/renders/v{1,2,3}-4x5.mp4` (4:5, 1080×1350, 30 fps).
+All four cuts are made with the scene template and **approved by the user**. Renders: `video/renders/v{1,2,3,4}-4x5.mp4` (4:5, 1080×1350, 30 fps).
 
 | Video | Cut (spec `src/scenes/videos/<v>.ts`, composition `<v>-scenes`) | Rushes (`video/public/rushes/`) |
 |---|---|---|
 | V1 | "Which *calls* does this screen make?", 32.7 s | `v1b` |
 | V2 | "A weird state. How do you *reproduce* it?", 33.5 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
 | V3 | "Which call broke this price?", 33.4 s | `v3-terminal` + `v3-flocon` |
+| V4 | "How do you reproduce this?", 34.2 s. Mock the Nova rating from 4.5 to 9.0, show the full phone as the product reopens, then zoom in on the rating. | `v4-terminal` + `v4-flocon` |
 
-Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
+Flow scripts: `video/scripts/flows/*.sh`. V3 and V4 use `flows/v3-claude.sh ["prompt"]` for the clean iTerm session. The V4 device flow waits for the enabled mock before reopening Nova. The mock is disabled after shooting.
 
 Known limit (V1): the show-taps dot is not visible on the device rush (adb taps last < 1 frame).
 
 | Next | State |
 |---|---|
-| Delivery | Done: merged to `main` (PR #1), GitHub release `videos-v1` with the three 4:5 MP4s |
+| Delivery | V1–V3 shipped in GitHub release `videos-v2`. V4 is approved and ready for PR review. |
 | Open | 16:9 renders (not produced by the scene template), a repo README |
-| V4 idea | Reproduce a bug through the Flocon MCP with an HTTP mock (see the design doc) |
 
 Then a final whole-branch review.

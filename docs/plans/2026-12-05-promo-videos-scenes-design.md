@@ -63,7 +63,7 @@ Transitions between scenes: short cross-fade or slide (10–15 frames), never a 
 
 **Camera and pacing (my call, from the user's feedback on the first cuts):** the ~2 s hold before a push-in applies when the viewer **arrives on a new window or screen**, not at every scene. Consecutive `window` scenes on the same card (e.g. V1 #3 → #6) are one continuous camera move; only the headline changes. So the camera is a track that can span several scenes, not a property of each scene. The storyboard times below are targets: if the holds make a cut longer, it may grow to ~35 s + end card (the "Look" range is 25–35 s + end card).
 
-## The three storyboards
+## Storyboards
 
 Times are targets; the edit adapts to the real footage. "rush" = `DemoApp/video/public/rushes/<shot>`.
 
@@ -126,6 +126,28 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 | 8 | 3.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
 | 9 | 3.5 | end | | | |
 
+### V4 — "Reproduce a bug with an HTTP mock" (approved)
+
+A customer reports a 9.0 rating on a five-star scale. Flocon Shop shows the number directly. The live `GET products/1.json` returns `"rating": 4.5` for Nova ANC Headphones. Claude Code uses Flocon's MCP to create a mock from that captured call, changing only `rating` to `9.0`.
+
+The rating is visible next to the star and can be reproduced with a one-field mock. We also considered sending a string for `stock` in an HTTP 200 response. That makes the product page show a generic error, so the viewer needs to read the payload to understand the symptom.
+
+| # | s | Scene | On screen | Headline / text | Source |
+|---|---|---|---|---|---|
+| 1 | 1.6 | title | — | "How do you *reproduce* this?" | — |
+| 2 | 2.6 | situation | Nova product page with ★ 9.0 circled as the message arrives. | Maya · QA — "Nova shows 9 stars out of 5. Can you reproduce it?" | `v4-terminal` device, held on the reproduced state |
+| 3 | 2.0 | title + icon + sub | Flocon app icon above the headline. | "Just use *Flocon* + *Claude Code*." / "Mobile SDKs: Android · iOS · Flutter" | — |
+| 4 | 13.2 | window | Clean Claude Code session. Show the submitted prompt and initial Flocon activity in the wide shot for ~3.5 s, then push in. Claude finds the captured Nova GET and creates a mock from it using the original response with only the rating changed. Hold the confirmation when it lands. | "Ask Claude to *mock* the response." | `v4-terminal` desktop |
+| 5 | 5.2 | window | Hold the Flocon Network window wide for 3.5 s, then push in on the mocked Nova GET and its MOCK badge. | "Open the product *again*." | `v4-flocon` desktop |
+| 6 | 3.2 | proof | The whole phone sits beside the mocked response. It opens Nova from the catalog. A highlight and an arrow connect `"rating": 9.0` to ★ 9.0 on the phone. | "Same product. *Nine stars.*" | `v4-flocon` response + `v4-terminal` device |
+| 7 | 3.7 | proof | Punch in on the response and Nova's title and rating. The arrow runs around the left of the phone crop to keep the title readable. | "The mocked *rating* makes it through." | `v4-flocon` response + `v4-terminal` device |
+| 8 | 2.4 | title | — | "Reproduce it *without a rebuild*." | — |
+| 9 | 3.5 | end | Standard Flocon end card. | — | — |
+
+The approved 34.2 s cut uses 12-frame overlaps at 30 fps. The terminal arrives at 5.0 s, the full-phone proof at 22.6 s, and the end card at 30.7 s. The render is `video/renders/v4-4x5.mp4`.
+
+Spike verified on FloconDemo with Flocon Desktop 2.0.3 and the debug app's Flocon SDK 2.0.0. The phone displayed 4.5, then 9.0 after the MCP mock, then 4.5 again after disabling it. Flocon marked the mocked response HTTP 200. The spike and both take mocks are disabled. After filming, Nova was back at 4.5.
+
 ## Shooting needed
 
 - **V1, new take `v1b`:** pm clear, catalog, Flocon Network empty; tap Nova; let every row land; scroll the phone to show "You may also like"; in Flocon open `products/1.json` (Response body), then `recommendations/1.json`, then `images/1-1.png` (preview). Device and desktop synced.
@@ -144,7 +166,3 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 - Exact clip times, push-in rects, easing curves, transition style per cut.
 - How the scene list is expressed in code (new spec type next to the old `VideoSpec`, or a new composition), as long as the old cuts still render until they are replaced.
 - Exact headline wording may be tightened, ≤ 8 words, same meaning.
-
-## Ideas for later
-
-- **V4 — reproduce a bug through the Flocon MCP, with an HTTP mock** (user idea, 2026-12-06, preferred over a DB edit): same "a customer sees a weird state" story as V2, but Claude reproduces it from the terminal (V3 style) by mocking the API response with the Flocon MCP (`create_network_mock` from a captured call, then `update_network_mock` / disable), and the phone shows the broken state. The scenario (which call, which bad payload) is still to brainstorm. A DB-edit version would first need a write-capable database MCP tool (`query_database` is read-only).
