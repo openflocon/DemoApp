@@ -15,7 +15,7 @@ const NEW_ORDER = {x: 760, y: 1322, w: 290, h: 100}; // Account: "€-10.80" of 
 export const v2: ScenesSpec = {
   id: "v2",
   scenes: [
-    {kind: "title", frames: 45, text: "A weird state. How do you *reproduce* it?"},
+    {kind: "title", frames: 75, text: "A weird state. How do you *reproduce* it?"},
     {
       kind: "situation",
       frames: 84,
@@ -24,7 +24,7 @@ export const v2: ScenesSpec = {
     },
     {
       kind: "title",
-      frames: 84, // 2.8 s: the lists are in by frame 30, then held
+      frames: 135, // 4.5 s: the lists are in by frame ~35, then held so they are read (user note)
       text: "Read and edit your app's *data*.",
       columns: [
         {heading: "Kotlin", items: ["SQLite", "SharedPreferences", "DataStore"]},
