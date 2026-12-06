@@ -6,12 +6,11 @@ import type {ScenesSpec} from "../spec";
 // v2-neg device (offset -100): cart qty 2 / 2, Total €128.80 to 33.1 s (flash 11.1–12.97 s never shown), cart re-opened 33.2 s (Volt -2, €-10.80),
 // Check out tap ~37.6 s, empty cart 37.97 s, Account "My orders" 39.8 s (ord-3945 · €-10.80), rush ends 41.17 s (held after).
 // Rects: desktop in rush px (3416×2128), device in device px (1080×2400), proof highlight in crop px.
-// qty column (x 2030), both rows (y 942, 1008); the 440 px side crop is the widest readable one, so it holds qty and unitPrice.
-// qty column (x 2030); the 440 px side crop is the widest readable one, so the proof holds qty and unitPrice, the orders crop the total column.
+// qty column (x 2030); the 440 px side crop is the widest readable one: the proof shows qty only, the orders crop the total column.
 const QTY_ROWS = {x: 1990, y: 840, w: 440, h: 200};
 const TOTAL = {x: 860, y: 1795, w: 200, h: 80}; // "€-10.80"
 const ORDERS_TOTAL = {x: 1990, y: 840, w: 440, h: 340}; // header … 4th row, total -10.799999999999997 (x 2032–2304)
-const NEW_ORDER = {x: 40, y: 1285, w: 1000, h: 175}; // Account: ord-3945 · €-10.80 card
+const NEW_ORDER = {x: 760, y: 1322, w: 290, h: 100}; // Account: "€-10.80" of the ord-3945 card (a row-wide ellipse would cross the card's text)
 
 export const v2: ScenesSpec = {
   id: "v2",
