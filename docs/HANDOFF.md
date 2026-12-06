@@ -96,7 +96,8 @@ Known limit (V1): the show-taps dot is not visible on the device rush (adb taps 
 
 | Next | State |
 |---|---|
-| Delivery | 16:9 renders (not produced by the scene template), README, push, GitHub release `videos-v1` with final MP4s **after user OK** |
+| Delivery | Done: merged to `main` (PR #1), GitHub release `videos-v1` with the three 4:5 MP4s |
+| Open | 16:9 renders (not produced by the scene template), a repo README |
 | V4 idea | Reproduce a bug through the Flocon MCP with an HTTP mock (see the design doc) |
 
 Then a final whole-branch review.
