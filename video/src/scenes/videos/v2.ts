@@ -15,7 +15,7 @@ const NEW_ORDER = {x: 760, y: 1322, w: 290, h: 100}; // Account: "€-10.80" of 
 export const v2: ScenesSpec = {
   id: "v2",
   scenes: [
-    {kind: "title", frames: 45, text: "How is this total *negative*?"},
+    {kind: "title", frames: 45, text: "A weird state. How do you *reproduce* it?"},
     {
       kind: "situation",
       frames: 84,
@@ -23,12 +23,21 @@ export const v2: ScenesSpec = {
       message: {author: "Sam · QA", text: "A customer sees a negative total. Can you reproduce?", atFrame: 18},
     },
     {
+      kind: "title",
+      frames: 84, // 2.8 s: the lists are in by frame 30, then held
+      text: "Read and edit your app's *data*.",
+      columns: [
+        {heading: "Kotlin", items: ["SQLite", "SharedPreferences", "DataStore"]},
+        {heading: "Swift", items: ["Core Data", "UserDefaults", "Keychain"]},
+      ],
+    },
+    {
       kind: "window",
       clips: [{shot: "v2-neg", fromMs: 23300, toMs: 30900}], // cart_items opens (frame 6), edit field 27.27 s (frame 119), -2 at 29.3 s (frame 180)
       // title · qty · unitPrice (productId stays left of the frame, so the edit field has room)
       camera: [{frame: 24, rect: {x: 1400, y: 800, w: 900, h: 380}}],
       headlines: [
-        {fromFrame: 0, text: "Put their data in your app."},
+        {fromFrame: 0, text: "Straight into the *database*."},
         {fromFrame: 110, text: "Edit a cell. *-2.*"},
       ],
     },
@@ -44,7 +53,7 @@ export const v2: ScenesSpec = {
       kind: "proof",
       frames: 120,
       layout: "side",
-      headline: "And it reaches your *orders*.",
+      headline: "Reproduce every *state*.",
       card: {shot: "v2-neg", fromMs: 41500, hold: true, crop: ORDERS_TOTAL, highlight: {x: 30, y: 278, w: 295, h: 44}},
       screen: {shot: "v2-neg", fromMs: 41100, hold: true, circle: NEW_ORDER}, // Account, held on the last frame
     },
