@@ -1,6 +1,6 @@
 import type {Rect} from "./camera";
 
-export type ShotId = "v1b" | "v2" | "v2-cart" | "v3-terminal" | "v3-flocon";
+export type ShotId = "v1b" | "v2" | "v2-cart" | "v2-neg" | "v3-terminal" | "v3-flocon";
 export type Shot = {
   /** Captured window size in points, and pixel density (t0.json windowPt, scale). */
   pt: {w: number; h: number};
@@ -17,10 +17,12 @@ export type Shot = {
 
 // v1b, v2-cart and v2: sync-check measures ~1–2 s too negative on these takes; offsets set by hand from causal events
 // (v1b: products/1.json row lands 8.76 s desktop as the Nova page opens 10.0 s device, its response renders the title
-// 355 ms later at 10.33 s; recommendations/1.json row 9.67 s → heading 11.3 s; v2-cart: + tap → qty cell, within Auto Update's 3 s poll).
+// 355 ms later at 10.33 s; recommendations/1.json row 9.67 s → heading 11.3 s; v2-cart: + tap → qty cell, within Auto Update's 3 s poll;
+// v2-neg: "Row updated" toast 27.64 s desktop, the flow sees -2 in the DB, waits 2.5 s, Catalog tab renders 30.97 s device; sync-check said -2358).
 export const SHOTS: Partial<Record<ShotId, Shot>> = {
   v1b: {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1200, desktopMs: 42417, deviceMs: 16067, flashMs: [7133, 8700]},
   "v2-cart": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 45965, deviceMs: 23800, flashMs: [5767, 6600]},
+  "v2-neg": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -200, desktopMs: 49502, deviceMs: 37400, flashMs: [11400, 13867]},
   v2:{pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -320, desktopMs: 62633, deviceMs: 51167, flashMs: [5967, 7533]},
   "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [1267, 4133], cleanFromMs: 1850},
   "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [1700, 6967]},
