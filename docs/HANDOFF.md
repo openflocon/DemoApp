@@ -86,9 +86,9 @@ All three cuts are made with the scene template and **approved by the user**. Re
 
 | Video | Cut (spec `src/scenes/videos/<v>.ts`, composition `<v>-scenes`) | Rushes (`video/public/rushes/`) |
 |---|---|---|
-| V1 | "Which *calls* does this screen make?", 27.5 s | `v1b` |
-| V2 | "A weird state. How do you *reproduce* it?", 28.9 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
-| V3 | "Which call broke this price?", 31.7 s | `v3-terminal` + `v3-flocon` |
+| V1 | "Which *calls* does this screen make?", 30.7 s | `v1b` |
+| V2 | "A weird state. How do you *reproduce* it?", 31.0 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
+| V3 | "Which call broke this price?", 32.4 s | `v3-terminal` + `v3-flocon` |
 
 Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
 
