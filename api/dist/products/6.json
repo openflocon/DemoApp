@@ -1,0 +1,16 @@
+{
+  "id": 6,
+  "title": "Slate 10 Tablet",
+  "brand": "Tabula",
+  "price": 329,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 18,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/6.jpg"
+  ],
+  "seller": {
+    "id": "sel-tabula",
+    "name": "Tabula Official"
+  }
+}

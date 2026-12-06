@@ -1,0 +1,16 @@
+{
+  "id": 12,
+  "title": "Echo Studio Microphone",
+  "brand": "Optia",
+  "price": 149,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 22,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/12.jpg"
+  ],
+  "seller": {
+    "id": "sel-optia",
+    "name": "Optia Official"
+  }
+}

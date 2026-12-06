@@ -1,0 +1,16 @@
+{
+  "id": 30,
+  "title": "Dock 3-in-1 Charging Station",
+  "brand": "Voltaic",
+  "price": 79.9,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 66,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/30.jpg"
+  ],
+  "seller": {
+    "id": "sel-voltaic",
+    "name": "Voltaic Official"
+  }
+}

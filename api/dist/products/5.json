@@ -1,0 +1,16 @@
+{
+  "id": 5,
+  "title": "Fit Loop Band",
+  "brand": "Chronex",
+  "price": 49.9,
+  "currency": "EUR",
+  "rating": 3.9,
+  "stock": 210,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/5.jpg"
+  ],
+  "seller": {
+    "id": "sel-chronex",
+    "name": "Chronex Official"
+  }
+}

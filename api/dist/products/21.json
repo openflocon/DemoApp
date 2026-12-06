@@ -1,0 +1,16 @@
+{
+  "id": 21,
+  "title": "Breeze Air Purifier",
+  "brand": "Aeris",
+  "price": 159,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 36,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/21.jpg"
+  ],
+  "seller": {
+    "id": "sel-aeris",
+    "name": "Aeris Official"
+  }
+}

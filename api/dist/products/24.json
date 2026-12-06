@@ -1,0 +1,16 @@
+{
+  "id": 24,
+  "title": "Barista One Coffee Maker",
+  "brand": "Fornelo",
+  "price": 139,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 29,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/24.jpg"
+  ],
+  "seller": {
+    "id": "sel-fornelo",
+    "name": "Fornelo Official"
+  }
+}

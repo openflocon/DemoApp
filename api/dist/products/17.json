@@ -1,0 +1,16 @@
+{
+  "id": 17,
+  "title": "Prism RGB Bulb",
+  "brand": "Lumio",
+  "price": 14.9,
+  "currency": "EUR",
+  "rating": 4.1,
+  "stock": 350,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/17.jpg"
+  ],
+  "seller": {
+    "id": "sel-lumio",
+    "name": "Lumio Official"
+  }
+}

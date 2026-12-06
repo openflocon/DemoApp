@@ -1,0 +1,16 @@
+{
+  "id": 8,
+  "title": "Kairo Mechanical Keyboard",
+  "brand": "Keyra",
+  "price": 99,
+  "currency": "EUR",
+  "rating": 4.7,
+  "stock": 54,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/8.jpg"
+  ],
+  "seller": {
+    "id": "sel-keyra",
+    "name": "Keyra Official"
+  }
+}

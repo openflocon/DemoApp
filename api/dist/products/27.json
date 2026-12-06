@@ -1,0 +1,16 @@
+{
+  "id": 27,
+  "title": "Aurora Lamp",
+  "brand": "Lumio",
+  "price": null,
+  "currency": "EUR",
+  "rating": 4.8,
+  "stock": 12,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/27.jpg"
+  ],
+  "seller": {
+    "id": "sel-lumio",
+    "name": "Lumio Official"
+  }
+}

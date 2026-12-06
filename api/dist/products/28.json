@@ -1,0 +1,16 @@
+{
+  "id": 28,
+  "title": "Halo Desk Lamp",
+  "brand": "Lumio",
+  "price": 64,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 52,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/28.jpg"
+  ],
+  "seller": {
+    "id": "sel-lumio",
+    "name": "Lumio Official"
+  }
+}

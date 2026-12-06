@@ -1,0 +1,16 @@
+{
+  "id": 7,
+  "title": "Page Light E-Reader",
+  "brand": "Tabula",
+  "price": 119,
+  "currency": "EUR",
+  "rating": 4.6,
+  "stock": 60,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/7.jpg"
+  ],
+  "seller": {
+    "id": "sel-tabula",
+    "name": "Tabula Official"
+  }
+}

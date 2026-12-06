@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug only: adb shell am broadcast -a io.openflocon.demoshop.BROWSE_ALL -->
+        <receiver
+            android:name=".BrowseAllReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.openflocon.demoshop.BROWSE_ALL" />
+            </intent-filter>
+        </receiver>
+        <!-- Debug only: registers BrowseAllReceiver dynamically so the plain implicit
+             `adb shell am broadcast -a ...` reaches it (manifest receivers don't get implicit broadcasts). -->
+        <provider
+            android:name=".DebugReceiverInstaller"
+            android:authorities="${applicationId}.debuginstaller"
+            android:exported="false" />
+        <!-- Debug only. Sync marker for filming (white flash + GET sync.json). -->
+        <activity
+            android:name=".SyncActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.FloconShop">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="floconshop" android:host="sync" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

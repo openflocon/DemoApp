@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- shopping bag -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,42 L76,42 L79,80 L29,80 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M42,48 L42,38 A12,12 0 0 1 66,38 L66,48" />
+    <path
+        android:fillColor="#FF4338CA"
+        android:pathData="M54,52 L56,57 L61,57.5 L57.2,61 L58.4,66 L54,63.4 L49.6,66 L50.8,61 L47,57.5 L52,57 Z" />
+</vector>

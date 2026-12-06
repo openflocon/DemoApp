@@ -1,0 +1,16 @@
+{
+  "id": 3,
+  "title": "Drift Air Earbuds",
+  "brand": "Soniq",
+  "price": 89.9,
+  "currency": "EUR",
+  "rating": 4.4,
+  "stock": 75,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/3.jpg"
+  ],
+  "seller": {
+    "id": "sel-soniq",
+    "name": "Soniq Official"
+  }
+}

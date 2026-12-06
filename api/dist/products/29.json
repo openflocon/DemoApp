@@ -1,0 +1,16 @@
+{
+  "id": 29,
+  "title": "Wall Sound Frame",
+  "brand": "Soniq",
+  "price": 189,
+  "currency": "EUR",
+  "rating": 4,
+  "stock": 14,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/29.jpg"
+  ],
+  "seller": {
+    "id": "sel-soniq",
+    "name": "Soniq Official"
+  }
+}

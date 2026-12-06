@@ -1,0 +1,16 @@
+{
+  "id": 9,
+  "title": "Glide Pro Mouse",
+  "brand": "Keyra",
+  "price": 45.5,
+  "currency": "EUR",
+  "rating": 4.3,
+  "stock": 140,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/9.jpg"
+  ],
+  "seller": {
+    "id": "sel-keyra",
+    "name": "Keyra Official"
+  }
+}

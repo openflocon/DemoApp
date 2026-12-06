@@ -1,0 +1,16 @@
+{
+  "id": 26,
+  "title": "Whirlwind Blender",
+  "brand": "Fornelo",
+  "price": 69.9,
+  "currency": "EUR",
+  "rating": 4.4,
+  "stock": 70,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/26.jpg"
+  ],
+  "seller": {
+    "id": "sel-fornelo",
+    "name": "Fornelo Official"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 11,
+  "title": "Clarity 4K Webcam",
+  "brand": "Optia",
+  "price": 109,
+  "currency": "EUR",
+  "rating": 4.2,
+  "stock": 28,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/11.jpg"
+  ],
+  "seller": {
+    "id": "sel-optia",
+    "name": "Optia Official"
+  }
+}

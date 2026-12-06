@@ -1,0 +1,95 @@
+{
+  "page": 2,
+  "products": [
+    {
+      "id": 11,
+      "title": "Clarity 4K Webcam",
+      "brand": "Optia",
+      "price": 109,
+      "currency": "EUR",
+      "rating": 4.2,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/11-thumb.jpg"
+    },
+    {
+      "id": 12,
+      "title": "Echo Studio Microphone",
+      "brand": "Optia",
+      "price": 149,
+      "currency": "EUR",
+      "rating": 4.6,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/12-thumb.jpg"
+    },
+    {
+      "id": 13,
+      "title": "Vista 27\" Monitor",
+      "brand": "Optia",
+      "price": 279,
+      "currency": "EUR",
+      "rating": 4.4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/13-thumb.jpg"
+    },
+    {
+      "id": 14,
+      "title": "Volt 65W Charger",
+      "brand": "Voltaic",
+      "price": 34.9,
+      "currency": "EUR",
+      "rating": 4.5,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/14-thumb.jpg"
+    },
+    {
+      "id": 15,
+      "title": "Reserve 20K Power Bank",
+      "brand": "Voltaic",
+      "price": 44,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/15-thumb.jpg"
+    },
+    {
+      "id": 16,
+      "title": "Spark Smart Plug",
+      "brand": "Hexa Home",
+      "price": 19.9,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/16-thumb.jpg"
+    },
+    {
+      "id": 17,
+      "title": "Prism RGB Bulb",
+      "brand": "Lumio",
+      "price": 14.9,
+      "currency": "EUR",
+      "rating": 4.1,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/17-thumb.jpg"
+    },
+    {
+      "id": 18,
+      "title": "Zen Thermostat",
+      "brand": "Hexa Home",
+      "price": 89,
+      "currency": "EUR",
+      "rating": 4.4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/18-thumb.jpg"
+    },
+    {
+      "id": 19,
+      "title": "Cocoon Indoor Camera",
+      "brand": "Hexa Home",
+      "price": 59.9,
+      "currency": "EUR",
+      "rating": 4.2,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/19-thumb.jpg"
+    },
+    {
+      "id": 20,
+      "title": "Nimbus Robot Vacuum",
+      "brand": "Hexa Home",
+      "price": 249,
+      "currency": "EUR",
+      "rating": 4.5,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/20-thumb.jpg"
+    }
+  ]
+}

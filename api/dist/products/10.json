@@ -1,0 +1,16 @@
+{
+  "id": 10,
+  "title": "Nexus 7 USB-C Hub",
+  "brand": "Keyra",
+  "price": 39.9,
+  "currency": "EUR",
+  "rating": 4,
+  "stock": 300,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/10.jpg"
+  ],
+  "seller": {
+    "id": "sel-keyra",
+    "name": "Keyra Official"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "page": 3,
+  "products": [
+    {
+      "id": 21,
+      "title": "Breeze Air Purifier",
+      "brand": "Aeris",
+      "price": 159,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/21-thumb.jpg"
+    },
+    {
+      "id": 22,
+      "title": "Mist Humidifier",
+      "brand": "Aeris",
+      "price": 54.9,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/22-thumb.jpg"
+    },
+    {
+      "id": 23,
+      "title": "Calm Tower Fan",
+      "brand": "Aeris",
+      "price": 79,
+      "currency": "EUR",
+      "rating": 4.1,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/23-thumb.jpg"
+    },
+    {
+      "id": 24,
+      "title": "Barista One Coffee Maker",
+      "brand": "Fornelo",
+      "price": 139,
+      "currency": "EUR",
+      "rating": 4.6,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/24-thumb.jpg"
+    },
+    {
+      "id": 25,
+      "title": "Ember Kettle",
+      "brand": "Fornelo",
+      "price": 49,
+      "currency": "EUR",
+      "rating": 4.2,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/25-thumb.jpg"
+    },
+    {
+      "id": 26,
+      "title": "Whirlwind Blender",
+      "brand": "Fornelo",
+      "price": 69.9,
+      "currency": "EUR",
+      "rating": 4.4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/26-thumb.jpg"
+    },
+    {
+      "id": 27,
+      "title": "Aurora Lamp",
+      "brand": "Lumio",
+      "price": null,
+      "currency": "EUR",
+      "rating": 4.8,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/27-thumb.jpg"
+    },
+    {
+      "id": 28,
+      "title": "Halo Desk Lamp",
+      "brand": "Lumio",
+      "price": 64,
+      "currency": "EUR",
+      "rating": 4.3,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/28-thumb.jpg"
+    },
+    {
+      "id": 29,
+      "title": "Wall Sound Frame",
+      "brand": "Soniq",
+      "price": 189,
+      "currency": "EUR",
+      "rating": 4,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/29-thumb.jpg"
+    },
+    {
+      "id": 30,
+      "title": "Dock 3-in-1 Charging Station",
+      "brand": "Voltaic",
+      "price": 79.9,
+      "currency": "EUR",
+      "rating": 4.5,
+      "thumbnail": "https://openflocon.github.io/DemoApp/api/dist/images/30-thumb.jpg"
+    }
+  ]
+}

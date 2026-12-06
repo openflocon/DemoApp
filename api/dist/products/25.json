@@ -1,0 +1,16 @@
+{
+  "id": 25,
+  "title": "Ember Kettle",
+  "brand": "Fornelo",
+  "price": 49,
+  "currency": "EUR",
+  "rating": 4.2,
+  "stock": 110,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/25.jpg"
+  ],
+  "seller": {
+    "id": "sel-fornelo",
+    "name": "Fornelo Official"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 14,
+  "title": "Volt 65W Charger",
+  "brand": "Voltaic",
+  "price": 34.9,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 400,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/14.jpg"
+  ],
+  "seller": {
+    "id": "sel-voltaic",
+    "name": "Voltaic Official"
+  }
+}

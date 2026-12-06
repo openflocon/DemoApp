@@ -1,0 +1,16 @@
+{
+  "id": 22,
+  "title": "Mist Humidifier",
+  "brand": "Aeris",
+  "price": 54.9,
+  "currency": "EUR",
+  "rating": 4,
+  "stock": 88,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/22.jpg"
+  ],
+  "seller": {
+    "id": "sel-aeris",
+    "name": "Aeris Official"
+  }
+}

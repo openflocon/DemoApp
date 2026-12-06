@@ -1,0 +1,16 @@
+{
+  "id": 20,
+  "title": "Nimbus Robot Vacuum",
+  "brand": "Hexa Home",
+  "price": 249,
+  "currency": "EUR",
+  "rating": 4.5,
+  "stock": 20,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/20.jpg"
+  ],
+  "seller": {
+    "id": "sel-hexa-home",
+    "name": "Hexa Home Official"
+  }
+}

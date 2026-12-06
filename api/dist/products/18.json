@@ -1,0 +1,16 @@
+{
+  "id": 18,
+  "title": "Zen Thermostat",
+  "brand": "Hexa Home",
+  "price": 89,
+  "currency": "EUR",
+  "rating": 4.4,
+  "stock": 47,
+  "images": [
+    "https://openflocon.github.io/DemoApp/api/dist/images/18.jpg"
+  ],
+  "seller": {
+    "id": "sel-hexa-home",
+    "name": "Hexa Home Official"
+  }
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ord-5001",
+    "date": "2026-10-04",
+    "status": "DELIVERED",
+    "currency": "EUR",
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 1,
+        "unitPrice": 129.9
+      }
+    ],
+    "total": 129.9
+  },
+  {
+    "id": "ord-5002",
+    "date": "2026-11-18",
+    "status": "SHIPPED",
+    "currency": "EUR",
+    "items": [
+      {
+        "productId": 9,
+        "quantity": 1,
+        "unitPrice": 45.5
+      },
+      {
+        "productId": 14,
+        "quantity": 2,
+        "unitPrice": 34.9
+      }
+    ],
+    "total": 115.3
+  },
+  {
+    "id": "ord-5003",
+    "date": "2026-11-29",
+    "status": "PROCESSING",
+    "currency": "EUR",
+    "items": [
+      {
+        "productId": 24,
+        "quantity": 1,
+        "unitPrice": 139
+      }
+    ],
+    "total": 139
+  }
+]
