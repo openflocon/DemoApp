@@ -35,18 +35,11 @@ export const v2: ScenesSpec = {
     },
     {
       kind: "proof",
-      frames: 130, // desktop 32.9–37.2 s, device 33.0–37.3 s: the cart re-opens at 33.2 s (frame 6), before the Check out tap
+      frames: 143, // desktop 32.9–37.67 s, device 33.0–37.77 s: cart re-opens 33.2 s (frame 6), Check out tap ~37.6 s (frame 138), cut before the cart empties (37.97 s)
       layout: "side",
       headline: "Reproduced. *In 10 seconds.*",
       card: {shot: "v2-neg", fromMs: 32900, crop: QTY_ROWS, highlight: {x: 20, y: 146, w: 110, h: 46}},
       screen: {circle: TOTAL},
-    },
-    {
-      kind: "window",
-      clips: [{shot: "v2-neg", fromMs: 37300, toMs: 40900}], // Check out tap 37.6 s (frame 9), empty cart, Account 39.8 s (frame 75); device 37.4–41.0 s
-      camera: [],
-      headlines: [{fromFrame: 0, text: "Tap *Check out*."}],
-      phone: true,
     },
     {
       kind: "proof",
