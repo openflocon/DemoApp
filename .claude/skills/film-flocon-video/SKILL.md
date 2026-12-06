@@ -47,4 +47,4 @@ Scene template (`video/src/scenes/`).
 
 ## 5. Commit
 
-Once the user approves, copy the render to `video/renders/<v>-4x5.mp4` (versioned). Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md` and the ledger. **Ask before pushing or releasing.**
+Once the user approves, copy the render to `video/renders/<v>-4x5.mp4` (versioned). Local commit, author `champigny.florent@gmail.com`, no attribution lines, e.g. `feat: [VIDEO] v1 network`. Update the State table in `docs/HANDOFF.md`. **Ask before pushing or releasing.**

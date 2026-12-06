@@ -6,7 +6,6 @@ Everything another agent session needs to pick up the video work. The step-by-st
 
 - **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
 - **Design and storyboard (authoritative):** `docs/plans/2026-12-05-promo-videos-scenes-design.md`, plan next to it. The first template's design and plan (`2026-12-02-tutorial-videos-*`) are in the same folder, for history.
-- **Progress ledger** (local, git-ignored): `.superpowers/sdd/2026-12-05-promo-videos-scenes-plan/progress.md` (scene cuts; the older `2026-12-02-tutorial-videos-plan` ledger covers the first template). It holds every ruling and deferred minor finding. Trust it and `git log` over memory.
 
 | Video | Title | Climax |
 |---|---|---|
