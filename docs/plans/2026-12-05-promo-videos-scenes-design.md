@@ -123,7 +123,7 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 | 5 | 11 | window (terminal) | Claude Code card: the prompt, "Calling flocon N times…", then the answer landing. The camera sits on the text's left margin (the prompt, "The call that caused the €0.00 is GET …", "Cause: … a null price"), then pulls back to the whole answer (an overview, exempt from the readability rule). | "It digs through *Flocon* for you." then "The exact call. *The exact field.*" | `v3-terminal` (clean launch only) |
 | 6 | 5 | proof | Snippet of the Flocon JSON (`"price": null` highlighted) + snippet of the phone (€0.00 circled), arrow. | "€0.00 on screen. *null* in the API." | `v3-flocon` 20 s + `v3-terminal` device frame |
 | 7 | 2.2 | title | — | "Not a UI bug.\nA *backend null*." | — |
-| 8 | 2.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
+| 8 | 3.2 | title | — | "Built-in *MCP server*.\nClaude Code\nplugin included." | — |
 | 9 | 3.5 | end | | | |
 
 ## Shooting needed
