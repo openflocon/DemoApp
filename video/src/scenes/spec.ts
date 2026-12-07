@@ -26,7 +26,8 @@ export type WindowScene = {
   camera: CameraKey[];
   headlines: TimedText[];
   phone?: true;
-  transcript?: {fromFrame: number; label: string; lines: string[]}[];
+  transcriptLabelSize?: number;
+  transcript?: {fromFrame: number; label: string; icon?: string; lines: string[]}[];
   circle?: {atFrame: number; rect: Rect}; // desktop rush pixels
 };
 /**
