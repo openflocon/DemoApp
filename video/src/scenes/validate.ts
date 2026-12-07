@@ -2,7 +2,7 @@ import {fitRect, type Rect} from "./camera";
 import {DEVICE_RECT, SHOTS, fullRectOf, type ShotId} from "./shots";
 import {clipFrames, framesToMs, proofScreen, sceneFrames, type ScenesSpec} from "./spec";
 import {wordCount} from "./text";
-import {MIN_TEXT_PX, PROOF_CARD_W, PROOF_SIDE_CARD_W, RUSH_TEXT_PT, WINDOW_VIEWPORT, XRAY_CARD_W} from "./theme";
+import {MIN_TEXT_PX, PROOF_CARD_W, PROOF_SIDE_CARD_W, RUSH_TEXT_PT, TRANSCRIPT_VIEWPORT, WINDOW_VIEWPORT, XRAY_CARD_W} from "./theme";
 
 type Span = [number, number];
 
@@ -64,13 +64,19 @@ export const validateSpec = (spec: ScenesSpec): string[] => {
           }
           return start + clipFrames(c);
         }, 0);
+        const {circle} = scene;
+        if (circle) {
+          const clip = scene.clips[Math.max(0, starts.filter((start) => start <= circle.atFrame).length - 1)];
+          if (clip && shotOf(clip.shot)) inside("circle", circle.rect, fullRectOf(clip.shot));
+        }
+        const viewport = scene.transcript ? TRANSCRIPT_VIEWPORT : WINDOW_VIEWPORT;
         scene.camera.forEach((key, j) => {
           if (j > 0 && key.frame <= scene.camera[j - 1].frame) err("order", `camera key ${j} (frame ${key.frame}) not after key ${j - 1} (frame ${scene.camera[j - 1].frame})`);
           if (key.rect === "full") return;
           const clip = scene.clips[Math.max(0, starts.filter((s) => s <= key.frame).length - 1)];
           if (!clip || !shotOf(clip.shot)) return;
           inside(`camera key ${j}`, key.rect, fullRectOf(clip.shot));
-          if (!key.wide) readable(`camera key ${j}`, clip.shot, fitRect(key.rect, WINDOW_VIEWPORT).k);
+          if (!key.wide) readable(`camera key ${j}`, clip.shot, fitRect(key.rect, viewport).k);
         });
         break;
       }

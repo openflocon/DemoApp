@@ -10,6 +10,8 @@ video/public/rushes/*
 !video/public/rushes/v2-neg/
 !video/public/rushes/v3-terminal/
 !video/public/rushes/v3-flocon/
+!video/public/rushes/v5-desktop/
+!video/public/rushes/v5-terminal/
 video/public/rushes/**/device-vfr.mp4
 video/public/rushes/**/stop
 video/node_modules/

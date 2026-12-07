@@ -132,6 +132,29 @@ Situation: a wrong price in prod, 100+ calls to dig through.
 - Everything else reuses existing rushes. Optional re-shoot of the V3 terminal with the prompt typed by the user (the current rush shows it already sent).
 - The QA message card is an overlay drawn in Remotion (fictional "Maya · QA", generic chat card, no real product branding).
 
+## V5 storyboard
+
+### V5 — "Does your app survive a bad network?" (approved)
+
+A customer taps Pulse on the subway. A spinner gives way to the product error and Retry. Desktop reproduces that report on the full phone. The terminal then shows the same Metro profile being enabled through Flocon MCP.
+
+The spike verified both activation paths on FloconDemo with Flocon Desktop 2.0.3 and Android SDK 2.0.0. Metro adds 2.2–2.8 s of latency to every request and returns HTTP 503 for 30% of requests. A failed primary request can show Retry on Catalog or Pulse. When Pulse loads and its recommendations request fails, the recommendations section is absent. Metro was disabled after filming.
+
+| # | s | Scene | On screen | Headline / text | Source |
+|---|---|---|---|---|---|
+| 1 | 2.5 | title | — | "Does your app survive a *bad network*?" | — |
+| 2 | 2.6 | situation | Whole phone on the Pulse product error. Retry is circled. | Maya · QA — "Pulse won't open on the subway. Can you reproduce it?" | `v5-desktop` device |
+| 3 | 2.0 | title + icon + sub | Flocon app icon above the headline. | "Just use *Flocon*." / "Mobile SDKs: Android · iOS · Flutter" | — |
+| 4 | 3.0 | title + bullets | Two conditions for the test. | "Let's add some *bad network conditions*." / "Add 2.2–2.8 s to every request" / "30% of requests return HTTP 503" | — |
+| 5 | 7.8 | window | Hold the Flocon Bad network panel wide, zoom into the profile names, move down to Metro, show its switch turn on, then pan right and circle the latency, error rate and status. | "Choose a *network profile*." / "Turn on the *Metro profile*." | `v5-desktop` desktop |
+| 6 | 4.7 | proof | Whole phone goes from the spinner to "Unable to load this product." and Retry. Flocon shows HTTP 503 after 2.8 s beside it. | "The request fails. *What does the app do?*" | `v5-desktop` device and matching Network detail |
+| 7 | 2.2 | title | — | "Or just ask *Claude Code*." | — |
+| 8 | 6.7 | window + transcript | iTerm stays wide. Below it, the prompt is followed by the activation confirmation. | "Turn it on via *MCP*." / "The Metro profile is on for Flocon Shop." | `v5-terminal` desktop |
+| 9 | 2.4 | title | — | "Test the *connection* your users get." | — |
+| 10 | 3.5 | end | Standard Flocon end card. | — | — |
+
+The approved 33.8 s cut uses 12-frame overlaps at 30 fps. Desktop starts at 8.5 s, the terminal at 22.0 s, and the 105-frame end card at 30.3 s. The render is `video/renders/v5-4x5.mp4`.
+
 ## Constraints (carried over)
 
 - English everywhere on screen.

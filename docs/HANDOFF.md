@@ -4,7 +4,7 @@ Everything another agent session needs to pick up the video work. The step-by-st
 
 ## Context
 
-- **Goal:** 3 short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
+- **Goal:** Short videos (LinkedIn / X, later the docs) that make mobile devs want to try Flocon. A situation a dev recognises, then the solution filmed for real in Flocon (a phone appears only when the app matters).
 - **Design and storyboard (authoritative):** `docs/plans/2026-12-05-promo-videos-scenes-design.md`, plan next to it. The first template's design and plan (`2026-12-02-tutorial-videos-*`) are in the same folder, for history.
 
 | Video | Title | Climax |
@@ -80,23 +80,24 @@ Design and plans: `docs/plans/2026-12-05-promo-videos-scenes-{design,plan}.md` (
 - Make device beats wait for the desktop action they depend on (poll the DB/state in the flow script, see `flows/v2-neg.sh`), so the operator's lag can't reorder them.
 - Re-shoot rather than patch.
 
-## State (2026-12-06)
+## State (2026-12-07)
 
-All three cuts are made with the scene template and **approved by the user**. Renders: `video/renders/v{1,2,3}-4x5.mp4` (4:5, 1080×1350, 30 fps).
+The cuts below use the scene template and are **approved by the user**. Their 4:5 renders are in `video/renders/` (1080×1350, 30 fps).
 
 | Video | Cut (spec `src/scenes/videos/<v>.ts`, composition `<v>-scenes`) | Rushes (`video/public/rushes/`) |
 |---|---|---|
 | V1 | "Which *calls* does this screen make?", 32.7 s | `v1b` |
 | V2 | "A weird state. How do you *reproduce* it?", 33.5 s. Edit a cart qty to -2 in Flocon's Database screen, re-open the cart (total €-10.80), check out, order shows in Flocon `orders` and in the app's Account | `v2-neg` (flow `flows/v2-neg.sh`) |
 | V3 | "Which call broke this price?", 33.4 s | `v3-terminal` + `v3-flocon` |
+| V5 | "Does your app survive a bad network?", 33.8 s. Enable Metro in Desktop, show Pulse fail with Retry, then enable Metro again via MCP with the prompt and answer below iTerm. | `v5-desktop` + `v5-terminal` |
 
-Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself).
+Flow scripts: `video/scripts/flows/*.sh`; launcher `flows/v3-claude.sh ["prompt"]` (clean session, Flocon MCP only; the user types in iTerm himself). V5 uses the same launcher. The device flow waits for Metro, and the profile is disabled after filming.
 
 Known limit (V1): the show-taps dot is not visible on the device rush (adb taps last < 1 frame).
 
 | Next | State |
 |---|---|
-| Delivery | Done: merged to `main` (PR #1), GitHub release `videos-v1` with the three 4:5 MP4s |
+| Delivery | V1–V3 shipped in `videos-v2`. V5 is approved and ready for PR review. |
 | Open | 16:9 renders (not produced by the scene template), a repo README |
 | V4 idea | Reproduce a bug through the Flocon MCP with an HTTP mock (see the design doc) |
 
