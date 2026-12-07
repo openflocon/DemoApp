@@ -1,4 +1,4 @@
-import {Sequence, useCurrentFrame} from "remotion";
+import {Img, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {cameraAt, fitRect} from "../camera";
 import {SHOTS, fullRectOf} from "../shots";
 import {clipFrames, type WindowScene as Spec} from "../spec";
@@ -46,7 +46,11 @@ export const WindowScene: React.FC<{scene: Spec}> = ({scene}) => {
       </WindowCard>
       {transcript && (
         <div style={{position: "absolute", left: 90, right: 90, top: 925, fontFamily: sans, color: COLORS.ink}}>
-          <div style={{fontSize: 24, fontWeight: 700, letterSpacing: 1, color: COLORS.accent, marginBottom: 16}}>
+          <div style={{
+            display: "flex", alignItems: "center", gap: 14,
+            fontSize: scene.transcriptLabelSize ?? 24, fontWeight: 700, letterSpacing: 1, color: COLORS.accent, marginBottom: 16,
+          }}>
+            {transcript.icon && <Img src={staticFile(transcript.icon)} alt="" style={{height: "0.85em", imageRendering: "pixelated"}} />}
             {transcript.label}
           </div>
           <div style={{fontSize: 42, fontWeight: 600, lineHeight: 1.2}}>

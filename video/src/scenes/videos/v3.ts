@@ -2,12 +2,12 @@ import type {ScenesSpec} from "../spec";
 
 // V3 "Ask Claude about your network calls": a QA reports €0.00, 100+ calls to dig through, Claude Code finds products/27.json via Flocon's MCP.
 // v3-terminal desktop (rush px 1686×1548): prompt sent and "Forging…" from 1.85 s, "Calling flocon…" 5.0 s, "3 times" 7.0 s, "6 times" 9.5 s,
-// the whole answer lands at once at 16.03 s, static after. Text starts at x 38; the prompt (y 337) ends at x 988, wider than a readable rect.
+// the whole answer lands at once at 16.03 s, static after.
 // v3-flocon desktop: list static to 10.9 s, scroll 10.9–12.5 s; products/27.json detail with the JSON body at 20 s.
 // Devices: Aurora Lamp at €0.00, held at 1.0 s (before the sync flash).
 const LAMP = {shot: "v3-terminal", atMs: 1000} as const;
-// Widest readable terminal rect (text ≥ 28 px), y 250–930: below the banner, above the "Sautéed for 14s" line.
-const READABLE = {y: 250, w: 908, h: 680};
+const ANSWER_FRAME = 186;
+const CLAUDE_ICON = "claude-code.png";
 
 export const v3: ScenesSpec = {
   id: "v3",
@@ -33,15 +33,17 @@ export const v3: ScenesSpec = {
         {shot: "v3-terminal", fromMs: 1850, toMs: 7100}, // prompt sent, "Calling flocon 3 times…"
         {shot: "v3-terminal", fromMs: 15400, toMs: 21250}, // "6 times", the answer lands (16.03 s = frame 177)
       ],
-      // Anchored on the text's left margin so lines run off the right edge. "price": null (x 1117–1297) and the URL's end
-      // (x 1445) can't share a readable rect with it: the proof scene shows them.
-      camera: [
-        {frame: 66, rect: {x: 31, ...READABLE}}, // the prompt up to "caused", then "The call that caused the €0.00 is GET https://…", "Cause: … a null price"
-        {frame: 290, rect: "full"}, // the whole answer
-      ],
+      // Trim the unused bottom of the terminal to leave room for the transcript.
+      camera: [{frame: 0, rect: {x: 0, y: 0, w: 1686, h: 1040}, wide: true}],
       headlines: [
         {fromFrame: 0, text: "It digs through *Flocon* for you."},
-        {fromFrame: 186, text: "The exact call. *The exact field.*"},
+        {fromFrame: ANSWER_FRAME, text: "The exact call. *The exact field.*"},
+      ],
+      transcriptLabelSize: 48,
+      transcript: [
+        {fromFrame: 0, label: "Prompt", lines: ["The product 'Aurora Lamp' shows €0.00.", "Find the call that caused it."]},
+        {fromFrame: 96, label: "Flocon MCP", icon: CLAUDE_ICON, lines: ["Calling Flocon…"]},
+        {fromFrame: ANSWER_FRAME, label: "Claude’s answer", icon: CLAUDE_ICON, lines: ["GET …/products/27.json", 'The API returned "price": null.']},
       ],
     },
     {
