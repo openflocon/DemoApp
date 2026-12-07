@@ -22,7 +22,7 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
         )}
         <div
           style={{
-            maxWidth: 880, textAlign: "center", fontFamily: serif, fontSize: scene.columns ? 92 : 104, lineHeight: 1.05, color: COLORS.ink, textWrap: "balance", whiteSpace: "pre-line",
+            maxWidth: 880, textAlign: "center", fontFamily: serif, fontSize: scene.columns || scene.bullets ? 92 : 104, lineHeight: 1.05, color: COLORS.ink, textWrap: "balance", whiteSpace: "pre-line",
             opacity: enter, transform: `translateY(${(1 - enter) * 24}px)`,
           }}
         >
@@ -41,6 +41,14 @@ export const TitleScene: React.FC<{scene: Spec}> = ({scene}) => {
           <div style={{marginTop: 56, fontFamily: sans, fontWeight: 600, fontSize: 46, color: COLORS.sub, opacity: spring({frame: frame - 10, fps, durationInFrames: 14, config: {damping: 200}})}}>
             {scene.sub}
           </div>
+        )}
+        {scene.bullets && (
+          <ul style={{
+            maxWidth: 855, margin: "66px 0 0", paddingLeft: 44, fontFamily: sans, fontSize: 44,
+            lineHeight: 1.4, fontWeight: 600, color: COLORS.ink, opacity: enter,
+          }}>
+            {scene.bullets.map((item) => <li key={item} style={{paddingLeft: 8, marginBottom: 16}}>{item}</li>)}
+          </ul>
         )}
         {scene.columns && (
           <div style={{display: "flex", gap: 70, marginTop: 110, fontFamily: sans, fontSize: 44, lineHeight: 1.5}}>

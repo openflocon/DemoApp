@@ -24,6 +24,7 @@ export const CARD_RADIUS = 24;
 export const CARD_SHADOW = "0 30px 80px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08)";
 export const HEADLINE_BOX = {top: 70, height: 170};
 export const WINDOW_VIEWPORT = {x: 50, y: 260, w: 980, h: 800};
+export const TRANSCRIPT_VIEWPORT = {x: 90, y: 245, w: 900, h: 620};
 export const PROOF_CARD_W = 936;
 /** Side-by-side proof: the whole phone on the right (phoneH(480) = 1037 px, the most that fits from y 260 to the 40 px bottom margin). */
 export const PROOF_SIDE_PHONE_W = 480;

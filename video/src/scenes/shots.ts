@@ -1,6 +1,6 @@
 import type {Rect} from "./camera";
 
-export type ShotId = "v1b" | "v2-neg" | "v3-terminal" | "v3-flocon";
+export type ShotId = "v1b" | "v2-neg" | "v3-terminal" | "v3-flocon" | "v5-desktop" | "v5-terminal";
 export type Shot = {
   /** Captured window size in points, and pixel density (t0.json windowPt, scale). */
   pt: {w: number; h: number};
@@ -25,6 +25,12 @@ export const SHOTS: Record<ShotId, Shot> = {
   "v2-neg": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -100, desktopMs: 52825, deviceMs: 41167, flashMs: [11100, 12967]},
   "v3-terminal": {pt: {w: 843, h: 774}, scale: 2, deviceOffsetMs: -1008, desktopMs: 40517, deviceMs: 5233, flashMs: [1267, 4133], cleanFromMs: 1850},
   "v3-flocon": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -1008, desktopMs: 20992, deviceMs: 8167, flashMs: [1700, 6967]},
+  // The pending Pulse GET appears at 20.487 s desktop, then the spinner appears at 20.867 s device.
+  "v5-desktop": {pt: {w: 1708, h: 1064}, scale: 2, deviceOffsetMs: -380, desktopMs: 42066, deviceMs: 27033, flashMs: [1750, 2500]},
+  // The first Catalog GET after activation started at 18:49:01.652 UTC. Using the desktop
+  // recorder's ~1 s startup correction, it maps to 27.25 s desktop; the device spinner starts
+  // at 27.83 s.
+  "v5-terminal": {pt: {w: 808, h: 615}, scale: 2, deviceOffsetMs: -580, desktopMs: 145215, deviceMs: 135566, flashMs: [1566, 2367], cleanFromMs: 17500},
 };
 
 /** Full desktop rush rect in pixels. */

@@ -10,7 +10,7 @@ export type TimedText = {fromFrame: number; text: string};
 export type WindowClip = {shot: ShotId; fromMs: number; toMs: number; phoneHold?: Held};
 
 /** `*…*` words get the hand-drawn circle; `\n` forces a line break. `icon`: the Flocon app icon above the headline. `sub`: one plain line under it. `columns`: the headline moves up, the lists sit side by side below. */
-export type TitleScene = {kind: "title"; frames: number; text: string; icon?: true; sub?: string; columns?: {heading: string; items: string[]}[]};
+export type TitleScene = {kind: "title"; frames: number; text: string; icon?: true; sub?: string; columns?: {heading: string; items: string[]}[]; bullets?: string[]};
 /** `fromMs` / `rect` in device rush ms / device px (1080×2400). */
 export type SituationScene = {
   kind: "situation";
@@ -20,7 +20,15 @@ export type SituationScene = {
   circle?: {atFrame: number; rect: Rect};
 };
 /** Length = sum of its clips. With `phone`, a small phone plays `clip.shot`'s device at rushMs − deviceOffsetMs, or `phoneHold`. */
-export type WindowScene = {kind: "window"; clips: WindowClip[]; camera: CameraKey[]; headlines: TimedText[]; phone?: true};
+export type WindowScene = {
+  kind: "window";
+  clips: WindowClip[];
+  camera: CameraKey[];
+  headlines: TimedText[];
+  phone?: true;
+  transcript?: {fromFrame: number; label: string; lines: string[]}[];
+  circle?: {atFrame: number; rect: Rect}; // desktop rush pixels
+};
 /**
  * card = desktop crop (rush px), top; screen = phone snippet (`crop`, device px) or the whole phone (no `crop`), below.
  * `layout: "side"`: card on the left, the whole phone on the right (`screen.crop` unused).
@@ -47,7 +55,7 @@ export type XRayScene = {
 export type EndScene = {kind: "end"; frames: number};
 
 export type Scene = TitleScene | SituationScene | WindowScene | ProofScene | XRayScene | EndScene;
-export type ScenesSpec = {id: "v1" | "v2" | "v3"; scenes: Scene[]};
+export type ScenesSpec = {id: "v1" | "v2" | "v3" | "v5"; scenes: Scene[]};
 
 export const msToFrames = (ms: number) => Math.round((ms / 1000) * FPS);
 export const framesToMs = (frames: number) => (frames / FPS) * 1000;
